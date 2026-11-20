@@ -217,15 +217,24 @@ function selectTab(next: string) {
         <div v-if="settings.draft" class="fact-strip">
           <div>
             <small>Oven threshold</small
-            ><strong>{{ settings.draft.oven.threshold }} <span>°C</span></strong>
+            ><strong
+              >{{ settings.draft.oven.threshold || 'Not recorded' }}
+              <span v-if="settings.draft.oven.threshold">°C</span></strong
+            >
           </div>
           <div>
             <small>Stable holding time</small
-            ><strong>{{ settings.draft.oven.holding }} <span>s</span></strong>
+            ><strong
+              >{{ settings.draft.oven.holding || 'Not recorded' }}
+              <span v-if="settings.draft.oven.holding">s</span></strong
+            >
           </div>
           <div>
             <small>Press force</small
-            ><strong>{{ settings.draft.press.force }} <span>kN</span></strong>
+            ><strong
+              >{{ settings.draft.press.force || 'Not recorded' }}
+              <span v-if="settings.draft.press.force">kN</span></strong
+            >
           </div>
           <div>
             <small>Grippers</small><strong>{{ settings.draft.grippers.length }}</strong>

@@ -22,7 +22,7 @@ beforeAll(async () => {
   source = await initializationSource()
 })
 afterEach(() => vi.restoreAllMocks())
-it('shows saved parameters and missing atomic execution records before shop-floor initialization', async () => {
+it('shows partial planned settings and missing atomic execution records', async () => {
   const pinia = createPinia()
   setActivePinia(pinia)
   const knowledge = useKnowledgeStore()
@@ -33,6 +33,13 @@ it('shows saved parameters and missing atomic execution records before shop-floo
   draft.laminateConfirmed = true
   draft.press.force = '912.0'
   const graph = buildInitialization(draft, refs)
+  const ids = initializationIris(draft)
+  graph.removeQuads(
+    graph.getQuads(n(ids.plan('heating')), n(NS.oven + 'thresholdTemperature'), null, null),
+  )
+  graph.removeQuads(
+    graph.getQuads(n(ids.plan('gripping')), n(NS.frame + 'gripperPosition'), null, null),
+  )
   vi.spyOn(repository, 'getRunContext').mockResolvedValue(graph)
   const router = createRouter({
     history: createMemoryHistory(),
@@ -46,6 +53,11 @@ it('shows saved parameters and missing atomic execution records before shop-floo
   const wrapper = mount(RunView, { global: { plugins: [pinia, router] } })
   await flushPromises()
   expect(wrapper.text()).toContain('912')
+  expect(wrapper.text()).toContain('280 °C')
+  const threshold = wrapper
+    .findAll('.number-field')
+    .find((f) => f.text().includes('Threshold temperature'))
+  expect(threshold!.get('.read-value').text()).toContain('Not recorded')
   expect(wrapper.text()).toContain('No used settings recorded.')
   expect(wrapper.text()).not.toContain('exactly one')
   await router.push({ query: { ...router.currentRoute.value.query, tab: 'process' } })

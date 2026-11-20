@@ -169,7 +169,7 @@ describe('initialization contract', () => {
     graph.addQuad(n(BASE + 'plan/extra'), n(NS.oven + 'thresholdTemperature'), df.blankNode())
     expect(() => copySettings(graph, ids.run, refs)).toThrow('exactly one heating')
     graph.removeQuads(
-      graph.getQuads(n(ids.plan('heating')), n(NS.oven + 'thresholdTemperature'), null, null),
+      graph.getQuads(collection, n(NS.prov + 'hadMember'), n(ids.plan('heating')), null),
     )
     graph.removeQuads(graph.getQuads(n(BASE + 'plan/extra'), null, null, null))
     expect(() => copySettings(graph, ids.run, refs)).toThrow('exactly one heating')

@@ -30,13 +30,23 @@ export const MODEL = BASE + 'workflow#stampForming'
 export const REFERENCE = BASE + 'system/frame#referencePoint'
 
 const PLAN_PREDICATES = {
-  gripping: NS.frame + 'gripperPosition',
-  heating: NS.oven + 'thresholdTemperature',
-  pressing: NS.press + 'force',
+  gripping: [NS.frame + 'gripperPosition', NS.frame + 'gripperSetpoint'],
+  heating: [
+    NS.oven + 'thresholdTemperature',
+    NS.oven + 'stableHoldingTime',
+    NS.oven + 'fieldTargetTemperature',
+  ],
+  pressing: [
+    NS.press + 'force',
+    NS.press + 'moldCoolingTime',
+    NS.press + 'remainingPath',
+    NS.press + 'moldTemperature',
+    NS.press + 'closingSteps',
+  ],
 }
 export function planStages(g: Store, plan: Term): (keyof typeof SHAPES)[] {
-  return (Object.keys(PLAN_PREDICATES) as (keyof typeof SHAPES)[]).filter(
-    (stage) => objects(g, plan, PLAN_PREDICATES[stage]).length > 0,
+  return (Object.keys(PLAN_PREDICATES) as (keyof typeof SHAPES)[]).filter((stage) =>
+    PLAN_PREDICATES[stage].some((predicate) => objects(g, plan, predicate).length > 0),
   )
 }
 
