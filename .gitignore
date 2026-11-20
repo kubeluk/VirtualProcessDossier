@@ -26,3 +26,6 @@ coverage/
 *.njsproj
 *.sln
 *.sw?
+
+# Local campaign source workbook
+/data/campaign-2026-01/KI-FOR_Kampagne 2026 01_Protokoll Umformung.xlsx
