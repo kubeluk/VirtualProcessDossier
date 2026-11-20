@@ -5,8 +5,7 @@ import { NS, Store, df, n, parse, serialize, typed } from '../src/domain/rdf'
 import { SHAPES, planStages, validatePlans } from '../src/domain/initialization'
 import { runLaminate } from '../src/domain/model'
 
-// Load these data/ files unchanged. The two run snapshots describe the same identity;
-// use only the completed snapshot rather than merging states or inventing another run.
+// Seed the reference data and the completed-run example.
 export const seedFiles = [
   'workflow.ttl',
   'system.ttl',

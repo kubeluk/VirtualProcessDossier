@@ -9,11 +9,11 @@ Run `npm test` and `npm run test:integration` as described in the root README.
 | 1–8: material and laminate traceability | Laminates → laminate → material/layup/needle points → run      | Source parsing, material SHACL including SPARQL, reference graph reads, RDF-list validation                                                                                                   |
 | 9–15: workflow structure and execution  | Run → Process; linked process definition                       | 43 model nodes, five initialized composite instances, 38 shop-floor-owned atomic activities, 29 planned observation activities, list order, initialization and completion states                                                                 |
 | 16–18: equipment and sensors            | Equipment → system/subsystem/sensor; observation → equipment   | Exact equipment references, supplied observation-binding query, recorded sensor and feature assertions                                                                                        |
-| 19–26: initialization settings          | Prepare run; Run → Parameters; equipment → accepted parameters | Full graph equivalence against initialization snapshot plus plans, explicit targetless shape validation, defaults, datatypes, units, component cardinalities, ordered profile, copy isolation |
+| 19–26: initialization settings          | Prepare run; Run → Parameters; equipment → accepted parameters | Plan graph equivalence and run initialization checks, explicit targetless shape validation, defaults, datatypes, units, component cardinalities, ordered profile, copy isolation |
 | 27–32: observations                     | Run → Observations & datasets → observation                    | Supplied read queries, 29 completed observations, shop-floor templates creating atomic identities, independent named/anonymous used plans, and observation datasets                                                              |
 | 33–38: datasets and provenance          | Datasets → dataset → observation/run/laminate/equipment        | Observation-mediated filters, standalone records, multiple distributions without duplicate counts, direct laminate versus equipment observations                                              |
 
-The graph-equivalence oracle comes from the supplied RDF files, not the writer under test. Blank-node labels are canonicalized; named run/activity/plan identities are remapped by their semantic relationships. Existing graph data must remain unchanged after initialization.
+The plan comparison uses the supplied `plan.ttl` and canonicalizes blank nodes. Separate assertions check the initialized run and its five composite activities. Integration tests verify that initialization preserves existing graph data.
 
 ## Manual browser checks
 
@@ -47,5 +47,5 @@ First follow the README's [direct UI route test](../../README.md#test-the-ui-rou
 - Empty dataset: validate the seed graph, then load the bundle in one Graph Store request before starting the UI.
 - Nonempty dataset: preserve all triples and skip loading.
 - Invalid fixture or failed upload: the seed exits unsuccessfully; Compose must not start the UI through its seed dependency.
-- The seed graph contains exactly the selected `data/` files, with no generated records or rewritten identities, values, or URLs. Only the completed run snapshot is loaded; the earlier initialized snapshot describes the same identity. Connected synthetic datasets are declared alongside the standalone records in `data/catalog.ttl`.
+- The seed graph contains exactly the selected `data/` files, with no generated records or rewritten identities, values, or URLs. The seeded workflow comes from the completed-run example. Connected synthetic datasets are declared alongside the standalone records in `data/catalog.ttl`.
 - Validate named and anonymous plans against equipment shapes without replacing their RDF term types. Existing nonempty stores are preserved; older heater/link constraints are adapted locally for validation, without migrating stored shapes.

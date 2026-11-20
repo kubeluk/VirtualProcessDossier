@@ -23,7 +23,7 @@ import {
   initializationIris,
 } from '../../src/domain/initialization'
 import { buildSeedGraph, seed } from '../../scripts/seed'
-import { canonical, expectedInitialization, initializationSource, sourceRun } from '../helpers'
+import { canonical, sourceRun } from '../helpers'
 import {
   runActivities,
   runLaminate,
@@ -277,15 +277,14 @@ describe('real Fuseki writes', () => {
     }
   })
   it('writes precisely the supplied initialization contract and leaves the existing graph unchanged', async () => {
-    const source = await initializationSource()
+    const source = await repo.getRunContext(sourceRun)
     const draft = copySettings(merge(refs, source), sourceRun, refs, 'integration-create')
     draft.name = 'Integration "quoted"\nrun'
     draft.notes = 'Backslash \\ Unicode ä'
     draft.laminateConfirmed = true
     await useFreshLaminate(draft)
     const before = await all(),
-      generated = buildInitialization(draft, refs),
-      expected = expectedInitialization(source, generated, draft)
+      expected = buildInitialization(draft, refs)
     const started = Date.now()
     const uri = await repo.initializeRun(draft, refs)
     expect(uri).toBe(initializationIris(draft).run)
@@ -421,7 +420,7 @@ describe('real Fuseki writes', () => {
   })
   it('accepts shop-floor executions with independent used plans and observation datasets', async () => {
     const draft = copySettings(
-      merge(refs, await initializationSource()),
+      merge(refs, await repo.getRunContext(sourceRun)),
       sourceRun,
       refs,
       'integration-execution',

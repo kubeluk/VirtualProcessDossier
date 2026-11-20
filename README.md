@@ -13,7 +13,7 @@ docker compose up --build
 - UI: http://localhost:8080
 - Fuseki: http://localhost:3030 (development credentials: admin / admin)
 
-On an empty store, the seed service validates and loads only the Turtle statements from the `data/` files listed in [`scripts/seed.ts`](scripts/seed.ts), preserving their identities, values, and URLs. The bundle contains the supplied completed run, its laminate and plans, the reference models and shapes, the standalone catalog records, and the three synthetic datasets declared in [`data/catalog.ttl`](data/catalog.ttl). Seeding generates no additional records. The alternative `run-view-after-ui.ttl` snapshot is excluded because it describes the same run identity in an earlier state.
+On an empty store, the seed service validates and loads only the Turtle statements from the `data/` files listed in [`scripts/seed.ts`](scripts/seed.ts), preserving their identities, values, and URLs. The bundle contains the supplied completed run, its laminate and plans, the reference models and shapes, the standalone catalog records, and the three synthetic datasets declared in [`data/catalog.ttl`](data/catalog.ttl). Seeding generates no additional records.
 
 Existing nonempty stores are preserved. The seed does not migrate older models or replace existing records. To explicitly reset this project's development data:
 
@@ -130,13 +130,13 @@ docker compose -p vpd-tests -f docker-compose.test.yml down
 
 The test Fuseki listens on localhost:3330. Set `FUSEKI_URL` to use another test instance and `ADMIN_PASSWORD` if needed.
 
-Tests compare the UI's generated RDF with the supplied initialization snapshot and plans using RDF dataset canonicalization, independently query the resulting triples, verify retry safety, execute shop-floor templates that create atomic instances with independent used plans and observation datasets, and check provenance-aware discovery.
+Tests compare the UI’s generated plans with `data/plan.ttl` using RDF dataset canonicalization and check the new run’s state, laminate, plan collection, and five composite activities. Integration tests query the saved triples, verify retry safety, execute shop-floor templates, and check dataset provenance.
 
 Browser end-to-end testing is intentionally left to the user. See [the competency coverage and manual checks](data/docs/ui-verification.md).
 
 ## Model and implementation
 
-The authoritative model is under [data](data), including the parameter shapes, material shapes, example snapshots, and SPARQL templates. Seeding uses an explicit file list so alternative snapshots and older models are not loaded together.
+The authoritative model is under [data](data), including the parameter shapes, material shapes, the completed-run example, and SPARQL templates. The seed file list selects the reference data to load.
 
 - A run selects its laminate through `for:workflowInitialization/for:laminate`.
 - UI-created laminates use `laminate/{id}#it`, with stable child fragments such as `#layup`, `#tape-0`, and `#length`. Ordered list cells also have stable fragments, such as `#tape-stack-list-0` and `#position-0-list-0`. Copies receive a fresh laminate ID. Edits replace exclusively owned resources; shared resources that would be overwritten require creating a copy. Existing records are not automatically migrated.

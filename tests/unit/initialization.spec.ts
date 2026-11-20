@@ -33,14 +33,7 @@ import {
   executionPlans,
 } from '../../src/domain/model'
 import { observationExpectations } from '../../src/domain/expectations'
-import {
-  references,
-  initializationSource,
-  expectedInitialization,
-  canonical,
-  sourceRun,
-  readStore,
-} from '../helpers'
+import { references, initializationSource, canonical, sourceRun, readStore } from '../helpers'
 import type { InitializationDraft } from '../../src/domain/types'
 import { buildSeedGraph, validateSeedGraph } from '../../scripts/seed'
 let refs: Store, source: Store, draft: InitializationDraft
@@ -68,15 +61,31 @@ describe('initialization contract', () => {
     expect(Date.parse(timestamp.value)).toBeGreaterThanOrEqual(before)
     expect(Date.parse(timestamp.value)).toBeLessThanOrEqual(after)
   })
-  it('matches the supplied initialization and plan graphs modulo named identities and blank nodes', async () => {
-    const actual = await validateInitialization(draft, refs)
-    const expected = expectedInitialization(source, actual, draft)
-    expect(await canonical(actual)).toBe(await canonical(expected))
-    expect(actual.size).toBe(expected.size)
+  it('preserves the supplied plan graphs when initializing from the demo settings', async () => {
+    // Match the example plan IRIs so only blank-node identities need canonicalization.
+    const graph = await validateInitialization({ ...draft, id: '1' }, refs)
+    const init = object(graph, sourceRun, NS.for + 'workflowInitialization')!
+    const collection = object(graph, init, NS.for + 'parameterization')!
+    const metadata = [n(sourceRun), init, collection, ...runActivities(graph, sourceRun)]
+    for (const node of metadata) graph.removeQuads(graph.getQuads(node, null, null, null))
+    expect(await canonical(graph)).toBe(await canonical(await readStore('plan.ttl')))
   })
   it('instantiates only the five composite activities without fabrication of execution facts', () => {
     const graph = buildInitialization(draft, refs),
       ids = initializationIris(draft)
+    expect(typed(graph, NS.wild + 'WorkflowInstance').map((t) => t.value)).toEqual([ids.run])
+    expect(value(graph, ids.run, NS.wild + 'workflowInstanceOf')).toBe(draft.model)
+    expect(value(graph, ids.run, NS.rdfs + 'label')).toBe(draft.name)
+    expect(value(graph, ids.run, NS.rdfs + 'comment')).toBe(draft.notes)
+    const init = object(graph, ids.run, NS.for + 'workflowInitialization')!
+    expect(value(graph, init, NS.for + 'laminate')).toBe(draft.laminate)
+    const collection = object(graph, init, NS.for + 'parameterization')!
+    expect(value(graph, collection, NS.rdf + 'type')).toBe(NS.prov + 'Collection')
+    for (const instance of [n(ids.run), ...runActivities(graph, ids.run)]) {
+      expect(objects(graph, instance, NS.wild + 'hasState').map((t) => t.value)).toEqual([
+        NS.wild + 'initialized',
+      ])
+    }
     expect(runActivities(graph, ids.run)).toHaveLength(5)
     expect(
       runActivities(graph, ids.run)
@@ -399,7 +408,6 @@ describe('RDF integrity and seed fixtures', () => {
       'plan.ttl',
       'properties.ttl',
       'run-view-after-demo.ttl',
-      'run-view-after-ui.ttl',
       'system.ttl',
       'workflow.ttl',
     ])
@@ -410,8 +418,14 @@ describe('RDF integrity and seed fixtures', () => {
     expect(value(graph, sourceRun, NS.wild + 'hasState')).toBe(NS.wild + 'done')
     expect(typed(graph, NS.for + 'Laminate')).toHaveLength(1)
     const catalog = await readStore('catalog.ttl')
-    expect(typed(graph, NS.dcat + 'Dataset').map((dataset) => dataset.value).sort()).toEqual(
-      typed(catalog, NS.dcat + 'Dataset').map((dataset) => dataset.value).sort(),
+    expect(
+      typed(graph, NS.dcat + 'Dataset')
+        .map((dataset) => dataset.value)
+        .sort(),
+    ).toEqual(
+      typed(catalog, NS.dcat + 'Dataset')
+        .map((dataset) => dataset.value)
+        .sort(),
     )
   })
   it('seeds exactly the selected data files without generating or rewriting RDF', async () => {

@@ -21,7 +21,6 @@
 
 # Completed-run example with synthetic, sequence-consistent timestamps.
 # These intervals illustrate the model; they are not measured execution times.
-# Do not load this snapshot together with run-view-after-ui.ttl into one graph.
 
 ## Workflow instance
 

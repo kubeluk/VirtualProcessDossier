@@ -25,7 +25,7 @@ Example data: [laminate.ttl](../laminate.ttl), [run-view-after-demo.ttl](../run-
 14. When did a workflow run and its activities start and end, and what durations follow from those timestamps?
 15. Which activities have a recorded completed execution in a given run, and which have no such record?
 
-Example data: [workflow.ttl](../workflow.ttl), [run-view-after-ui.ttl](../run-view-after-ui.ttl), [run-view-after-demo.ttl](../run-view-after-demo.ttl).
+Example data: [workflow.ttl](../workflow.ttl), [run-view-after-demo.ttl](../run-view-after-demo.ttl).
 
 ## Equipment and system context
 

@@ -59,7 +59,7 @@ Never automatically clear, migrate, or reseed nonempty application data. Use `.e
 - The explicit mapping in `src/domain/expectations.ts` is demonstrator configuration, not recorded observation metadata.
 - Parameter shapes are targetless: validate each plan against its equipment shape explicitly. Laminate shapes include SHACL-SPARQL.
 - New run identities and plan identities are fresh; repeated submission of one draft is guarded and verifies the saved settings.
-- The two supplied run snapshots describe the same identity. Never seed both unchanged into one graph.
+- Seed only the reference files listed in `scripts/seed.ts`. Each seeded workflow instance has a single state.
 
 ## User Flows
 
