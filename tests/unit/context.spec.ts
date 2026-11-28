@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { BASE, NS, label, value } from '../../src/domain/rdf'
+import { BASE, NS, label, objects, value } from '../../src/domain/rdf'
 import {
   datasetRun,
   datasetsOfStep,
@@ -7,7 +7,6 @@ import {
   instanceFor,
   journalMeasurements,
   loggingStart,
-  provenance,
   readDataset,
   relevantSlices,
   runData,
@@ -215,16 +214,20 @@ describe('data in context of aplus-37', () => {
   })
 })
 
-describe('provenance (CQ10)', () => {
-  it('leads settings, laminate and channels to their journal cells and source files', async () => {
+// Provenance stays in the knowledge graph (CQ10 query); the UI does not show it.
+describe('provenance in the knowledge graph (CQ10)', () => {
+  it('keeps journal cells and source files for settings, laminate, run and channels', async () => {
     const g = await dataGraph()
+    const derived = (entity: string) =>
+      objects(g, entity, NS.prov + 'wasDerivedFrom').map((t) => t.value)
     const pressForce = BASE + 'workflow/instance/aplus-37#setting-pressForce'
     expect(value(g, pressForce, NS.dct + 'source')).toBe('aktuell!AD87')
-    expect(provenance(g, pressForce).map((o) => o.uri)).toEqual([NS.vpd + 'journal-2026-01'])
-    expect(provenance(g, pressForce)[0]!.downloads[0]).toMatch(/Protokoll%20Umformung\.xlsx$/)
-    expect(provenance(g, exampleLaminate).map((o) => o.uri)).toContain(NS.vpd + 'journal-2026-01')
-    const origin = provenance(g, topTemperature)
-    expect(origin.map((o) => o.uri)).toEqual([NS.vpd + 'aplus-37-source'])
-    expect(origin[0]!.downloads[0]).toMatch(/_142533\.txt$/)
+    expect(derived(pressForce)).toEqual([NS.vpd + 'journal-2026-01'])
+    expect(derived(run)).toContain(NS.vpd + 'journal-2026-01')
+    expect(objects(g, exampleLaminate, NS.dct + 'source').map((t) => t.value)).toEqual([
+      'aktuell!G87',
+      'aktuell!I87',
+    ])
+    expect(derived(topTemperature)).toEqual([NS.vpd + 'aplus-37-source'])
   })
 })

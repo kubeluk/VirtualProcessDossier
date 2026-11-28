@@ -13,7 +13,6 @@ import WindowChip from '../components/WindowChip.vue'
 const SIZE = 25
 const KEYS = [
   'search',
-  'kind',
   'run',
   'study',
   'laminate',
@@ -37,7 +36,7 @@ let facetsLoaded = false
 const { loading, error, reload } = useLoad(async () => {
   await knowledge.loadReferences()
   const [result, values] = await Promise.all([
-    repository.listDatasets({ ...filters.value, page: page.value }, SIZE),
+    repository.listDatasets({ ...filters.value, kind: 'channel', page: page.value }, SIZE),
     facetsLoaded ? Promise.resolve(facets.value) : repository.datasetFacets(),
   ])
   items.value = result.items
@@ -88,8 +87,6 @@ const example = () =>
     film: '1',
     quantityKind: 'http://qudt.org/vocab/quantitykind/Temperature',
   })
-const kindLabel = (kind: string) =>
-  kind === 'channel' ? 'Channel' : kind === 'series' ? 'Source export' : 'Record'
 </script>
 <template>
   <div class="page-head">
@@ -159,14 +156,6 @@ const kindLabel = (kind: string) =>
           @change="onInput('search', $event)"
       /></label>
       <label class="field"
-        >Kind<select :value="filters.kind" @change="onInput('kind', $event)">
-          <option value="">All kinds</option>
-          <option value="channel">Channels</option>
-          <option value="series">Source exports</option>
-          <option value="dataset">Records (journals)</option>
-        </select></label
-      >
-      <label class="field"
         >Study<select :value="filters.study" @change="onInput('study', $event)">
           <option value="">All studies</option>
           <option v-for="s in studies" :key="s.uri" :value="s.uri">{{ s.label }}</option>
@@ -202,7 +191,7 @@ const kindLabel = (kind: string) =>
           <option v-for="s in steps" :key="s.uri" :value="s.uri">{{ s.label }}</option>
         </select></label
       >
-      <label class="field"
+      <label v-if="facets.media.length > 1 || filters.media" class="field"
         >Format<select :value="filters.media" @change="onInput('media', $event)">
           <option value="">All formats</option>
           <option v-for="m in facets.media" :key="m" :value="m">{{ m }}</option>
@@ -245,7 +234,6 @@ const kindLabel = (kind: string) =>
               <th>Property</th>
               <th>Unit</th>
               <th>Of interest during</th>
-              <th>Kind</th>
             </tr>
           </thead>
           <tbody>
@@ -278,9 +266,6 @@ const kindLabel = (kind: string) =>
                   class="muted"
                   >–</span
                 >
-              </td>
-              <td>
-                <span class="badge">{{ kindLabel(d.kind) }}</span>
               </td>
             </tr>
           </tbody>

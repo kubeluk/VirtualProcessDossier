@@ -21,10 +21,7 @@ import {
   settingsForChannel,
   runStudy,
   runLaminate,
-  provenance,
-  downloads,
   mediaType,
-  sourceCells,
 } from '../domain/model'
 import { readLaminate } from '../domain/laminate'
 import { repository } from '../services/repository'
@@ -36,7 +33,6 @@ import EntityLink from '../components/EntityLink.vue'
 import RunTimeline from '../components/RunTimeline.vue'
 import SettingsTable from '../components/SettingsTable.vue'
 import WindowChip from '../components/WindowChip.vue'
-import SourceCells from '../components/SourceCells.vue'
 import AllMetadata from '../components/AllMetadata.vue'
 
 const route = useRoute(),
@@ -116,7 +112,6 @@ const hostParent = computed(() =>
     ? (subjects(g.value, NS.ssn + 'hasSubSystem', channel.value.host)[0]?.value ?? '')
     : '',
 )
-const chain = computed(() => provenance(g.value, uri.value))
 const resolution = computed(
   () =>
     value(g.value, uri.value, NS.dcat + 'temporalResolution') ||
@@ -151,106 +146,68 @@ const resolution = computed(
       </div>
     </div>
 
-    <div class="grid two">
-      <section class="card">
-        <div class="card-head">
-          <h2>What it contains</h2>
-          <span class="cq">CQ6</span>
-        </div>
-        <dl class="facts">
-          <template v-if="channel.sensor">
-            <dt>Sensor</dt>
-            <dd>
-              <EntityLink :uri="channel.sensor" :graph="g" kind="equipment" />
-              <span
-                v-if="value(g, channel.sensor, NS.dct + 'identifier')"
-                class="chip"
-                title="Channel header"
-                >{{ value(g, channel.sensor, NS.dct + 'identifier') }}</span
-              >
-            </dd>
-            <dt>Hosted by</dt>
-            <dd>
-              <EntityLink :uri="channel.host" :graph="g" kind="equipment" /><template
-                v-if="hostParent"
-              >
-                on <EntityLink :uri="hostParent" :graph="g" kind="equipment"
-              /></template>
-            </dd>
-          </template>
-          <template v-else-if="kind === 'Channel'">
-            <dt>Sensor</dt>
-            <dd class="not-recorded">No sensor is described for this channel yet.</dd>
-          </template>
-          <template v-if="channel.property">
-            <dt>Observed property</dt>
-            <dd><EntityLink :uri="channel.property" :graph="g" /></dd>
-          </template>
-          <template v-if="feature">
-            <dt>Feature of interest</dt>
-            <dd><EntityLink :uri="feature" :text="featureText" :graph="g" /></dd>
-          </template>
-          <template v-if="channel.unit || channel.quantityKind">
-            <dt>Unit</dt>
-            <dd>
-              {{ channel.unit || '–'
-              }}<span v-if="channel.quantityKind" class="muted">
-                · {{ human(channel.quantityKind) }}</span
-              >
-            </dd>
-          </template>
-          <template v-if="resolution">
-            <dt>Sampling</dt>
-            <dd>every {{ resolution.replace(/^PT/, '').toLowerCase() }}</dd>
-          </template>
-          <dt>Format</dt>
-          <dd>{{ mediaType(g, uri) || 'Not recorded' }}</dd>
-          <template v-if="recording.start">
-            <dt>Recorded</dt>
-            <dd>
-              {{ seconds(recording.from) }}–{{ seconds(recording.to) }} s ·
-              {{ clockTime(recording.start) }}–{{ clockTime(recording.end) }}
-            </dd>
-          </template>
-        </dl>
-      </section>
-      <section class="card">
-        <div class="card-head">
-          <h2>Where it comes from</h2>
-          <span class="cq">CQ10</span>
-        </div>
-        <ol class="link-list">
-          <li class="row-link">
-            <strong>{{ channel.name }}</strong>
-            <a
-              v-for="url in channel.downloads"
-              :key="url"
-              :href="url"
-              rel="noopener"
-              target="_blank"
-              >{{ url.split('/').pop() }}</a
+    <section class="card">
+      <div class="card-head">
+        <h2>What it contains</h2>
+        <span class="cq">CQ6</span>
+      </div>
+      <dl class="facts">
+        <template v-if="channel.sensor">
+          <dt>Sensor</dt>
+          <dd>
+            <EntityLink :uri="channel.sensor" :graph="g" kind="equipment" />
+            <span
+              v-if="value(g, channel.sensor, NS.dct + 'identifier')"
+              class="chip"
+              title="Channel header"
+              >{{ value(g, channel.sensor, NS.dct + 'identifier') }}</span
             >
-          </li>
-          <li v-for="o in chain" :key="o.uri" class="row-link">
-            <span class="muted">derived from</span>
-            <RouterLink :to="{ path: '/dataset', query: { uri: o.uri } }">{{
-              label(g, o.uri)
-            }}</RouterLink>
-            <span class="badge">{{ mediaType(g, o.uri) || 'file' }}</span>
-            <a
-              v-for="url in downloads(g, o.uri)"
-              :key="url"
-              :href="url"
-              rel="noopener"
-              target="_blank"
-              >download</a
+          </dd>
+          <dt>Hosted by</dt>
+          <dd>
+            <EntityLink :uri="channel.host" :graph="g" kind="equipment" /><template
+              v-if="hostParent"
             >
-          </li>
-        </ol>
-        <p v-if="!chain.length" class="muted small">No further origin is recorded.</p>
-        <p v-if="sourceCells(g, uri).length"><SourceCells :cells="sourceCells(g, uri)" /></p>
-      </section>
-    </div>
+              on <EntityLink :uri="hostParent" :graph="g" kind="equipment"
+            /></template>
+          </dd>
+        </template>
+        <template v-else-if="kind === 'Channel'">
+          <dt>Sensor</dt>
+          <dd class="not-recorded">No sensor is described for this channel yet.</dd>
+        </template>
+        <template v-if="channel.property">
+          <dt>Observed property</dt>
+          <dd><EntityLink :uri="channel.property" :graph="g" /></dd>
+        </template>
+        <template v-if="feature">
+          <dt>Feature of interest</dt>
+          <dd><EntityLink :uri="feature" :text="featureText" :graph="g" /></dd>
+        </template>
+        <template v-if="channel.unit || channel.quantityKind">
+          <dt>Unit</dt>
+          <dd>
+            {{ channel.unit || '–'
+            }}<span v-if="channel.quantityKind" class="muted">
+              · {{ human(channel.quantityKind) }}</span
+            >
+          </dd>
+        </template>
+        <template v-if="resolution">
+          <dt>Sampling</dt>
+          <dd>every {{ resolution.replace(/^PT/, '').toLowerCase() }}</dd>
+        </template>
+        <dt>Format</dt>
+        <dd>{{ mediaType(g, uri) || 'Not recorded' }}</dd>
+        <template v-if="recording.start">
+          <dt>Recorded</dt>
+          <dd>
+            {{ seconds(recording.from) }}–{{ seconds(recording.to) }} s ·
+            {{ clockTime(recording.start) }}–{{ clockTime(recording.end) }}
+          </dd>
+        </template>
+      </dl>
+    </section>
 
     <section v-if="run" class="card">
       <div class="card-head">

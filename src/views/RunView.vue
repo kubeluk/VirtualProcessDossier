@@ -26,12 +26,8 @@ import {
   journalMeasurements,
   loggingStart,
   machineOf,
-  provenance,
-  sourceCells,
   timeline,
   workflowTree,
-  downloads,
-  mediaType,
   type Channel,
 } from '../domain/model'
 import { readLaminate } from '../domain/laminate'
@@ -48,7 +44,6 @@ import SettingsTable from '../components/SettingsTable.vue'
 import GripperFramePlot from '../components/GripperFramePlot.vue'
 import ChannelTable from '../components/ChannelTable.vue'
 import LaminateDetails from '../components/LaminateDetails.vue'
-import SourceCells from '../components/SourceCells.vue'
 import AllMetadata from '../components/AllMetadata.vue'
 
 const route = useRoute(),
@@ -89,7 +84,6 @@ const TABS = [
   { id: 'settings', label: 'Settings' },
   { id: 'laminate', label: 'Laminate' },
   { id: 'data', label: 'Data' },
-  { id: 'provenance', label: 'Provenance' },
 ] as const
 const tab = computed(() => {
   const requested = String(route.query.tab ?? '')
@@ -128,6 +122,7 @@ const measurements = computed(() => journalMeasurements(g.value, uri.value))
 const stepMeasurements = computed(() =>
   measurements.value.filter((m) => m.feature === stepInstance.value?.value),
 )
+const runMeasurements = computed(() => measurements.value.filter((m) => m.feature === uri.value))
 const size = (name: string) =>
   Number(laminateView.value?.sizes.find((s) => s.label === name)?.value ?? NaN)
 
@@ -163,12 +158,6 @@ const channelGroups = computed(() => {
 })
 const withoutSensor = computed(() => data.value.channels.filter((c) => !c.sensor))
 const t0 = computed(() => loggingStart(g.value, uri.value))
-
-// Provenance of the run context (CQ10).
-const allSettings = computed(() =>
-  settingsByStep.value.flatMap((s) => s.settings.map((x) => ({ ...x, step: s.row.node.label }))),
-)
-const origins = (entity: string) => provenance(g.value, entity)
 </script>
 <template>
   <RouterLink to="/runs" class="back-link">← Runs</RouterLink>
@@ -223,17 +212,11 @@ const origins = (entity: string) => provenance(g.value, entity)
       <div class="fact">
         <small>Datasets</small
         ><strong
-          ><RouterLink :to="tabLink('data')">{{
-            data.channels.length + data.series.length + data.journals.length
-          }}</RouterLink></strong
+          ><RouterLink :to="tabLink('data')">{{ data.channels.length }}</RouterLink></strong
         >
         <span class="muted small"
           >{{ data.channels.filter((c) => c.sensor).length }} from sensors</span
         >
-      </div>
-      <div v-if="sourceCells(g, uri).length" class="fact">
-        <small>Journal row</small
-        ><strong><SourceCells :cells="sourceCells(g, uri)" kind="Journal row" /></strong>
       </div>
     </div>
 
@@ -255,6 +238,15 @@ const origins = (entity: string) => provenance(g.value, entity)
           <span class="muted small">CQ2 · select a step to see its settings and data</span>
         </div>
         <RunTimeline :graph="g" :run="uri" :model="model" :selected="step" @select="select" />
+        <dl v-if="runMeasurements.length" class="facts section">
+          <template v-for="m in runMeasurements" :key="m.uri">
+            <dt>{{ label(g, m.property) }}</dt>
+            <dd>
+              {{ formatNumber(m.value) }} {{ m.unit }}
+              <span class="muted small">measured by the operator</span>
+            </dd>
+          </template>
+        </dl>
       </section>
       <section v-if="step" class="card" aria-live="polite">
         <div class="card-head">
@@ -294,7 +286,6 @@ const origins = (entity: string) => provenance(g.value, entity)
             <dd>
               {{ formatNumber(m.value) }} {{ m.unit }}
               <span class="muted small">measured by the operator</span>
-              <SourceCells :cells="m.sources" />
             </dd>
           </template>
         </dl>
@@ -374,46 +365,9 @@ const origins = (entity: string) => provenance(g.value, entity)
 
     <template v-else-if="tab === 'data'">
       <p class="muted">
-        CQ5 · The journal, the source export of the machine log, and the channels split from it.
-        Each channel shows the step during which its sensor observes what it is there for.
+        CQ5 · Every channel recorded in this run, grouped by machine. Each channel shows the step
+        during which its sensor observes what it is there for.
       </p>
-      <div class="grid two section">
-        <section class="card">
-          <h3>Journal</h3>
-          <p v-if="!data.journals.length" class="not-recorded">No journal is linked to this run.</p>
-          <div v-for="j in data.journals" :key="j" class="row-link">
-            <RouterLink :to="{ path: '/dataset', query: { uri: j } }">{{ label(g, j) }}</RouterLink>
-            <span class="badge">{{
-              mediaType(g, j).includes('spreadsheet') ? 'xlsx' : mediaType(g, j) || 'file'
-            }}</span>
-            <SourceCells :cells="sourceCells(g, uri)" kind="Journal row" />
-            <a v-for="url in downloads(g, j)" :key="url" :href="url" rel="noopener" target="_blank"
-              >Download</a
-            >
-          </div>
-        </section>
-        <section class="card">
-          <h3>Source export</h3>
-          <p v-if="!data.series.length" class="not-recorded">
-            No machine export is recorded for this run.
-          </p>
-          <div v-for="s in data.series" :key="s" class="row-link">
-            <RouterLink :to="{ path: '/dataset', query: { uri: s } }">{{ label(g, s) }}</RouterLink>
-            <span class="badge">{{ mediaType(g, s) || 'file' }}</span>
-            <span v-if="value(g, s, NS.dcat + 'temporalResolution')" class="muted small"
-              >every
-              {{
-                value(g, s, NS.dcat + 'temporalResolution')
-                  .replace(/^PT/, '')
-                  .toLowerCase()
-              }}</span
-            >
-            <a v-for="url in downloads(g, s)" :key="url" :href="url" rel="noopener" target="_blank"
-              >Download</a
-            >
-          </div>
-        </section>
-      </div>
       <section v-for="group in channelGroups" :key="group.machine" class="card flush">
         <div class="card-head">
           <h3>{{ group.machine ? label(g, group.machine) : 'Other sensors' }}</h3>
@@ -439,100 +393,6 @@ const origins = (entity: string) => provenance(g.value, entity)
       </p>
     </template>
 
-    <template v-else-if="tab === 'provenance'">
-      <p class="muted">CQ10 · Where each piece of context and data comes from.</p>
-      <section class="card">
-        <h3>The run</h3>
-        <dl class="facts">
-          <dt>Derived from</dt>
-          <dd>
-            <div v-for="o in origins(uri)" :key="o.uri">
-              <RouterLink :to="{ path: '/dataset', query: { uri: o.uri } }">{{
-                label(g, o.uri)
-              }}</RouterLink>
-              <SourceCells :cells="sourceCells(g, uri)" kind="Journal row" />
-              <a v-for="url in o.downloads" :key="url" :href="url" rel="noopener" target="_blank">
-                download</a
-              >
-            </div>
-            <span v-if="!origins(uri).length" class="not-recorded">Not recorded</span>
-          </dd>
-        </dl>
-      </section>
-      <section class="card flush">
-        <div class="card-head"><h3>Settings</h3></div>
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>Step</th>
-                <th>Parameter</th>
-                <th class="num">Value</th>
-                <th>Journal cell</th>
-                <th>Source</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="s in allSettings" :key="s.uri">
-                <td>{{ s.step }}</td>
-                <td>
-                  {{ s.label
-                  }}<span v-if="s.gripper" class="muted"> · {{ label(g, s.gripper) }}</span>
-                </td>
-                <td class="num">{{ s.numeric ? formatNumber(s.value) : s.value }} {{ s.unit }}</td>
-                <td><SourceCells :cells="s.sources" /></td>
-                <td>
-                  <span v-for="o in origins(s.uri)" :key="o.uri">{{ label(g, o.uri) }}</span>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-      <div class="grid two">
-        <section class="card">
-          <h3>Laminate</h3>
-          <template v-if="laminateView">
-            <p>
-              <RouterLink :to="{ path: '/laminate', query: { uri: laminate } }">{{
-                laminateView.identifier || label(g, laminate)
-              }}</RouterLink>
-              <SourceCells :cells="laminateView.sources" />
-            </p>
-            <p v-for="o in origins(laminate)" :key="o.uri" class="small">
-              from {{ label(g, o.uri) }}
-              <a v-for="url in o.downloads" :key="url" :href="url" rel="noopener" target="_blank"
-                >download</a
-              >
-            </p>
-          </template>
-          <p v-else class="not-recorded">Not recorded</p>
-        </section>
-        <section class="card">
-          <h3>Journal measurements</h3>
-          <p v-if="!measurements.length" class="not-recorded">None recorded.</p>
-          <div v-for="m in measurements" :key="m.uri" class="row-link">
-            <span>{{ label(g, m.property) }}</span>
-            <strong>{{ formatNumber(m.value) }} {{ m.unit }}</strong>
-            <span class="muted small">of {{ label(g, m.feature) }}</span>
-            <SourceCells :cells="m.sources" />
-          </div>
-        </section>
-      </div>
-      <section class="card">
-        <h3>Data</h3>
-        <p v-for="s in data.series" :key="s">
-          {{ data.channels.filter((c) => c.series === s).length }} channels derived from
-          <RouterLink :to="{ path: '/dataset', query: { uri: s } }">{{ label(g, s) }}</RouterLink>
-          <a v-for="url in downloads(g, s)" :key="url" :href="url" rel="noopener" target="_blank">
-            · download</a
-          >
-        </p>
-        <p v-if="!data.series.length" class="not-recorded">
-          No machine export is recorded for this run.
-        </p>
-      </section>
-    </template>
     <p v-if="Number.isFinite(t0)" class="small muted">
       Logging started {{ clockTime(new Date(t0).toISOString()) }} (browser local time). Step windows
       are computed from the recorded step times.

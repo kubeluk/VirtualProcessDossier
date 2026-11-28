@@ -68,6 +68,8 @@ Never automatically clear, migrate, or reseed nonempty application data. Use `.e
 
 The landing page is a context overview with entry points for the competency questions. The primary areas are runs, datasets, laminates, the measurement setup and workflows.
 
-A run page shows the workflow timeline (step times in seconds from the start of logging), the selected step with its machine, settings and the data of interest cut to its window, and tabs for all settings, the laminate, all datasets, and provenance. A dataset page shows what it observes (CQ6), its run, step window, laminate and step settings (CQ7), and where it comes from (CQ10). The dataset list filters by recording context (CQ9). Filters and selections live in the URL.
+A run page shows the workflow timeline (step times in seconds from the start of logging), the selected step with its machine, settings and the data of interest cut to its window, and tabs for all settings, the laminate and all channel datasets. A dataset page shows what it observes (CQ6) and its run, step window, laminate and step settings (CQ7). The dataset list filters by recording context (CQ9). Filters and selections live in the URL.
+
+The users are mostly process engineers. Keep provenance (journal cells, the journal and source exports, derivation chains) in the knowledge graph and in `queries/` (CQ10), but out of the UI; only the raw *All metadata* panel shows it.
 
 Use progressive disclosure and readable labels. Preserve missing context explicitly. Expose full metadata through entity links and nested disclosures rather than a SPARQL editor.

@@ -40,7 +40,6 @@ it('reads the CQ4 laminate: size, layup, ten plies with two film plies, needle p
     unit: 'mm',
     reference: NS.laminate + 'origin',
   })
-  expect(view.sources).toEqual(['aktuell!G87', 'aktuell!I87'])
 })
 
 it('keeps missing laminate parts empty instead of inventing them', () => {

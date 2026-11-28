@@ -6,7 +6,6 @@ import type { LaminateView } from '../domain/laminate'
 import { formatNumber } from '../utils/formatNumber'
 import PlyStack from './PlyStack.vue'
 import GripperFramePlot from './GripperFramePlot.vue'
-import SourceCells from './SourceCells.vue'
 
 const props = defineProps<{ graph: Store; laminate: LaminateView }>()
 const size = (name: string) =>
@@ -18,7 +17,6 @@ const films = computed(() => props.laminate.plies.filter((p) => p.film).length)
     <div v-for="s in laminate.sizes" :key="s.kind" class="fact">
       <small>{{ s.label }}</small
       ><strong>{{ formatNumber(s.value) }} {{ s.unit }}</strong>
-      <SourceCells :cells="s.sources" />
     </div>
     <div class="fact">
       <small>Plies</small

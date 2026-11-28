@@ -5,7 +5,6 @@ import { label } from '../domain/rdf'
 import type { Setting } from '../domain/model'
 import { formatNumber } from '../utils/formatNumber'
 import EntityLink from './EntityLink.vue'
-import SourceCells from './SourceCells.vue'
 
 const props = defineProps<{ graph: Store; settings: Setting[]; hideGrippers?: boolean }>()
 const common = computed(() => props.settings.filter((s) => !s.gripper))
@@ -22,7 +21,6 @@ const shown = (s: Setting) => (s.numeric ? formatNumber(s.value) : s.value)
         <tr>
           <th>Parameter</th>
           <th class="num">Value</th>
-          <th>Source</th>
         </tr>
       </thead>
       <tbody>
@@ -48,7 +46,6 @@ const shown = (s: Setting) => (s.numeric ? formatNumber(s.value) : s.value)
               </table>
             </details>
           </td>
-          <td><SourceCells :cells="s.sources" /></td>
         </tr>
       </tbody>
     </table>
@@ -61,7 +58,6 @@ const shown = (s: Setting) => (s.numeric ? formatNumber(s.value) : s.value)
           <th>Parameter</th>
           <th class="num">Value</th>
           <th>Measured from</th>
-          <th>Source</th>
         </tr>
       </thead>
       <tbody>
@@ -72,7 +68,6 @@ const shown = (s: Setting) => (s.numeric ? formatNumber(s.value) : s.value)
             <strong>{{ shown(s) || '–' }}</strong> {{ s.unit }}
           </td>
           <td>{{ s.referencePoint ? label(graph, s.referencePoint) : '–' }}</td>
-          <td><SourceCells :cells="s.sources" /></td>
         </tr>
       </tbody>
     </table>

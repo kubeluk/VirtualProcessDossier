@@ -136,13 +136,15 @@ export class KnowledgeRepository {
       { ?entity a wild:WorkflowInstance . BIND("runs" AS ?kind) }
       UNION { ?run a wild:WorkflowInstance ; dct:isPartOf ?entity . ?entity a prov:Plan . BIND("studies" AS ?kind) }
       UNION { ?entity a for:Laminate . BIND("laminates" AS ?kind) }
-      UNION { ?entity a dcat:Dataset . BIND("datasets" AS ?kind) }
+      UNION { ?entity a dcat:Dataset . FILTER EXISTS { ?entity dcat:inSeries ?series }
+        BIND("datasets" AS ?kind) }
+      UNION { ?observation sosa:hasResult ?entity . ?entity a dcat:Dataset . BIND("datasets" AS ?kind) }
       UNION { ?entity a sosa:Sensor . BIND("sensors" AS ?kind) }
     } GROUP BY ?kind`)
     return Object.fromEntries(rows.map((b) => [b.kind!.value, Number(b.count!.value)]))
   }
 
-  // Runs (CQ1) and their context (CQ2–CQ5, CQ8, CQ10)
+  // Runs (CQ1) and their context (CQ2–CQ5, CQ8)
 
   async listRuns(filters: Filters = {}, pageSize = 20): Promise<Page<RunSummary>> {
     const size = Math.max(1, Math.min(200, pageSize))
@@ -216,7 +218,7 @@ export class KnowledgeRepository {
     }`)
   }
 
-  // Datasets (CQ5, CQ9) and their context (CQ6, CQ7, CQ10)
+  // Datasets (CQ5, CQ9) and their context (CQ6, CQ7)
 
   async listDatasets(filters: Filters = {}, pageSize = 25): Promise<Page<DatasetSummary>> {
     const size = Math.max(1, Math.min(200, pageSize))
@@ -335,7 +337,7 @@ export class KnowledgeRepository {
   async datasetFacets(): Promise<{ quantityKinds: string[]; media: string[] }> {
     const rows = await this.select(`SELECT DISTINCT ?kind ?value WHERE {
       { ?d a dcat:Dataset ; qudt:hasQuantityKind ?value . BIND("quantityKind" AS ?kind) }
-      UNION { { ?d a dcat:Dataset } UNION { ?d a dcat:DatasetSeries } ?d dcat:mediaType ?value . BIND("media" AS ?kind) }
+      UNION { ?d a dcat:Dataset ; dcat:inSeries ?series ; dcat:mediaType ?value . BIND("media" AS ?kind) }
     } ORDER BY ?kind STR(?value)`)
     const of = (kind: string) =>
       rows.filter((b) => b.kind!.value === kind).map((b) => b.value!.value)

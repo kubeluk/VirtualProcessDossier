@@ -25,10 +25,11 @@ it('explains Kraft 3: sensor, gripper, window and its gripper settings (CQ6, CQ7
   expect(wrapper.find('.timeline-highlight').exists()).toBe(true)
 })
 
-it('leads T O back to the source export (CQ10)', async () => {
+it('shows T O in context without its source files', async () => {
   const { wrapper } = await mountView(DatasetView, { uri: topTemperature }, '/dataset')
-  expect(wrapper.text()).toContain('derived from')
-  expect(wrapper.text()).toContain('#70F1.1_Aplus_Laminataufbau_37_20260401_142533')
+  expect(wrapper.text()).not.toContain('derived from')
+  expect(wrapper.text()).not.toContain('Where it comes from')
+  expect(wrapper.text()).not.toContain('_142533.txt')
   expect(wrapper.text()).toContain('Heating 17.16–87.48 s')
   expect(wrapper.text()).toContain('Laminate top surface temperature')
 })

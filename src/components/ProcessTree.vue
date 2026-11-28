@@ -55,9 +55,6 @@ const sensors = (g: Store, a: string) =>
       <ul class="related-list">
         <li v-for="i in inputs(graph, node.uri)" :key="i">
           <EntityLink :uri="i" :graph="graph" />
-          <span v-if="value(graph, i, NS.dct + 'source')" class="muted">
-            · {{ value(graph, i, NS.dct + 'source') }}</span
-          >
         </li>
       </ul>
     </details>

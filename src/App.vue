@@ -87,7 +87,7 @@ const status = computed(() =>
         <RouterView />
       </main>
       <footer class="footer">
-        <span>Virtual Process Dossier</span><span>Run context · Data in context · Provenance</span>
+        <span>Virtual Process Dossier</span><span>Run context · Data in context</span>
       </footer>
     </div>
   </div>

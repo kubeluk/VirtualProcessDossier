@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, shallowRef } from 'vue'
 import { useRoute } from 'vue-router'
-import { NS, Store, merge, label, value, objects, compact } from '../domain/rdf'
+import { NS, Store, merge, label, objects, compact } from '../domain/rdf'
 import { repository } from '../services/repository'
 import { useKnowledgeStore } from '../stores/knowledge'
 import { useLoad } from '../composables/useLoad'
@@ -37,9 +37,6 @@ const types = computed(() =>
         <h1>{{ label(g, uri) }}</h1>
         <p v-for="c in objects(g, uri, NS.rdfs + 'comment')" :key="c.value" class="lede">
           {{ c.value }}
-        </p>
-        <p v-if="value(g, uri, NS.dct + 'source')" class="muted small">
-          Source: {{ value(g, uri, NS.dct + 'source') }}
         </p>
       </div>
     </div>

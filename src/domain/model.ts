@@ -146,7 +146,6 @@ export interface Setting {
   gripper: string
   referencePoint: string
   profile: ProfilePoint[]
-  sources: string[]
 }
 const unitOf = (g: Store, s: Term | undefined) => {
   const iri = value(g, s, NS.qudt + 'unit') || value(g, s, NS.qudt + 'hasUnit')
@@ -180,7 +179,6 @@ export function readSetting(g: Store, setting: Term | string): Setting {
     gripper: value(g, setting, NS.for + 'gripper'),
     referencePoint: value(g, setting, NS.for + 'referencePoint'),
     profile,
-    sources: objects(g, setting, NS.dct + 'source').map((t) => t.value),
   }
 }
 export const trailingNumber = (iri: string) => Number(iri.match(/(\d+)\D*$/)?.[1] ?? NaN)
@@ -373,7 +371,6 @@ export interface Measurement {
   feature: string
   value: string
   unit: string
-  sources: string[]
 }
 /** Values the operator read off and wrote into the journal (not channel data). */
 export function journalMeasurements(g: Store, run: string): Measurement[] {
@@ -389,46 +386,10 @@ export function journalMeasurements(g: Store, run: string): Measurement[] {
           feature: value(g, o, NS.sosa + 'hasFeatureOfInterest'),
           value: value(g, result, NS.qudt + 'numericValue') || value(g, result, NS.qudt + 'value'),
           unit: unitOf(g, result),
-          sources: objects(g, o, NS.dct + 'source').map((t) => t.value),
         })),
     )
     .sort((a, b) => a.uri.localeCompare(b.uri))
 }
-
-// Provenance
-
-export interface Origin {
-  uri: string
-  depth: number
-  downloads: string[]
-  cells: string[]
-}
-/** Where a piece of context or data comes from (CQ10): its derivation chain with downloads. */
-export function provenance(g: Store, entity: string): Origin[] {
-  const result: Origin[] = []
-  const seen = new Set([entity])
-  let frontier = [entity]
-  for (let depth = 1; frontier.length && depth < 20; depth++) {
-    const next: string[] = []
-    for (const node of frontier)
-      for (const predicate of [NS.prov + 'wasDerivedFrom', NS.prov + 'hadPrimarySource'])
-        for (const origin of objects(g, node, predicate)) {
-          if (seen.has(origin.value) || origin.termType !== 'NamedNode') continue
-          seen.add(origin.value)
-          next.push(origin.value)
-          result.push({
-            uri: origin.value,
-            depth,
-            downloads: downloads(g, origin),
-            cells: objects(g, origin, NS.dct + 'source').map((t) => t.value),
-          })
-        }
-    frontier = next
-  }
-  return result
-}
-export const sourceCells = (g: Store, entity: Term | string | undefined) =>
-  entity ? objects(g, entity, NS.dct + 'source').map((t) => t.value) : []
 
 // Timeline
 

@@ -80,8 +80,8 @@ const tiles = computed(() => [
       <p class="eyebrow">Virtual Process Dossier</p>
       <h1>Manufacturing context, captured once</h1>
       <p class="lede">
-        Every run records its workflow, step times, settings and laminate. Each dataset the run
-        produces is linked to that context, and every value leads back to its source.
+        Every run records its workflow, step times, settings and laminate, and each dataset the run
+        produces is linked to that context.
       </p>
     </div>
   </div>
@@ -139,12 +139,7 @@ const tiles = computed(() => [
         <RouterLink :to="runLink({ tab: 'data' })" class="question">
           <span class="cq">CQ5 · Datasets of a run</span>
           <strong>Which datasets belong to a run?</strong>
-          <span>Journal, source export and every channel, with or without a sensor.</span>
-        </RouterLink>
-        <RouterLink :to="runLink({ tab: 'provenance' })" class="question">
-          <span class="cq">CQ10 · Provenance</span>
-          <strong>Where does each value come from?</strong>
-          <span>Journal cells and source files behind settings, laminates and data.</span>
+          <span>Every channel of the run, with or without a sensor.</span>
         </RouterLink>
       </div>
     </section>

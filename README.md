@@ -4,7 +4,7 @@ The VPD shows the context of a manufacturing run, captured once and linked to ev
 
 - **Run context**: the workflow and its step times on one timeline, the settings each step used on which machine, the laminate, the study and the campaign.
 - **Data in context**: from a run or a step to its datasets, from a dataset back to its sensor, step, time slice, settings and laminate, and finding datasets by context across runs.
-- **Provenance**: the journal cell or source file behind every value.
+- **Provenance**: the journal cell or source file behind every value, kept in the knowledge graph and answered by the CQ10 query. The UI does not show it.
 
 The views follow the competency questions in [docs/competency-questions.md](docs/competency-questions.md). The modelling decisions behind them are in [docs/observation-context.md](docs/observation-context.md). The UI only reads for now. The write path (`/update`, guarded inserts, SHACL validation) stays in place for upcoming features: new laminates, run planning and new datasets.
 

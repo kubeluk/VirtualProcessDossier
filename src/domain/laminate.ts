@@ -15,7 +15,6 @@ export interface Size {
   label: string
   value: string
   unit: string
-  sources: string[]
 }
 export interface Needle {
   uri: string
@@ -35,8 +34,6 @@ export interface LaminateView {
   plies: Ply[]
   pliesError: string
   needles: Needle[]
-  sources: string[]
-  primarySource: string
 }
 const SIZE_ORDER = ['Length', 'Width', 'Thickness']
 const trailing = (iri: string) => Number(iri.match(/(\d+)\D*$/)?.[1] ?? Number.MAX_SAFE_INTEGER)
@@ -81,7 +78,6 @@ export function readLaminate(g: Store, uri: string): LaminateView {
         label: human(kind),
         value: value(g, q, NS.qudt + 'value'),
         unit: unit(value(g, q, NS.qudt + 'hasUnit')),
-        sources: objects(g, q, NS.dct + 'source').map((t) => t.value),
       }
     })
     .sort((a, b) => {
@@ -109,8 +105,6 @@ export function readLaminate(g: Store, uri: string): LaminateView {
     plies,
     pliesError,
     needles,
-    sources: objects(g, uri, NS.dct + 'source').map((t) => t.value),
-    primarySource: value(g, uri, NS.prov + 'hadPrimarySource'),
   }
 }
 export const sizeText = (view: LaminateView) =>

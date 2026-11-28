@@ -35,7 +35,7 @@ it('selects a step: settings, window and the data of interest (CQ3, CQ8)', async
   expect(panel.text()).toContain('94.44–165.16 s')
   expect(panel.text()).toContain('Press force')
   expect(panel.text()).toContain('1000 kN')
-  expect(panel.text()).toContain('aktuell!AD87')
+  expect(panel.text()).not.toContain('aktuell!')
   expect(
     panel
       .findAll('tbody tr')
@@ -52,16 +52,25 @@ it('selects a step: settings, window and the data of interest (CQ3, CQ8)', async
 it('lists every dataset of the run, with and without sensor (CQ5)', async () => {
   const { wrapper } = await mountView(RunView, { uri: exampleRun, tab: 'data' }, '/run')
   const text = wrapper.text()
-  expect(text).toContain('KI-FOR Kampagne 2026 01 – Protokoll Umformung')
-  expect(text).toContain('#70F1.1_Aplus_Laminataufbau_37_20260401_142533')
+  expect(text).not.toContain('Protokoll Umformung')
+  expect(text).not.toContain('Source export')
+  expect(wrapper.findAll('a').some((a) => (a.attributes('href') ?? '').includes('-source'))).toBe(
+    false,
+  )
+  expect(text).not.toContain('xlsx')
   expect(text).toContain('Channels without a sensor')
   expect(wrapper.findAll('a').filter((a) => a.text() === 'CSV')).toHaveLength(58)
 })
 
-it('shows provenance cells for settings and measurements (CQ10)', async () => {
+it('shows no source provenance; an old provenance link opens the process tab', async () => {
   const { wrapper } = await mountView(RunView, { uri: exampleRun, tab: 'provenance' }, '/run')
-  for (const cell of ['aktuell!87', 'aktuell!AD87', 'aktuell!AG87', 'aktuell!G87'])
-    expect(wrapper.text()).toContain(cell)
+  const text = wrapper.text()
+  expect(wrapper.findAll('nav.tabs a').map((a) => a.text())).not.toContain('Provenance')
+  expect(wrapper.find('.timeline-row').exists()).toBe(true)
+  expect(text).not.toContain('aktuell!')
+  expect(text).not.toContain('Journal row')
+  // Operator measurements of the whole run stay visible without their journal cells.
+  expect(text).toContain('11.224')
 })
 
 it('states missing step times and falls back to a step with settings', async () => {
