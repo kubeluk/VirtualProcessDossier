@@ -10,6 +10,7 @@ import AsyncState from '../components/AsyncState.vue'
 import EntityLink from '../components/EntityLink.vue'
 import WindowChip from '../components/WindowChip.vue'
 import AllMetadata from '../components/AllMetadata.vue'
+import SensorGroups from '../components/SensorGroups.vue'
 
 const route = useRoute(),
   knowledge = useKnowledgeStore(),
@@ -100,18 +101,22 @@ const allSensors = (node: SystemNode): string[] => [
       <section v-for="root in roots" :key="root.uri" class="card">
         <div class="card-head">
           <h2><EntityLink :uri="root.uri" :graph="g" kind="equipment" /></h2>
-          <span class="muted small">{{ allSensors(root).length }} sensors</span>
+          <span class="muted small"
+            ><template v-if="root.children.length">{{ root.children.length }} machines · </template
+            >{{ allSensors(root).length }} sensors</span
+          >
         </div>
         <div class="grid three">
-          <div v-for="machine in root.children.length ? root.children : [root]" :key="machine.uri">
-            <h3><EntityLink :uri="machine.uri" :graph="g" kind="equipment" /></h3>
-            <ul class="link-list small">
-              <li v-for="s in allSensors(machine)" :key="s">
-                <EntityLink :uri="s" :graph="g" kind="equipment" />
-                <WindowChip v-for="a in relevance(s)" :key="a" :activity="a" :label="label(g, a)" />
-              </li>
-            </ul>
-            <p v-if="!allSensors(machine).length" class="muted small">No sensors.</p>
+          <div
+            v-for="machine in root.children.length ? root.children : [root]"
+            :key="machine.uri"
+            class="machine"
+          >
+            <div class="card-head">
+              <h3><EntityLink :uri="machine.uri" :graph="g" kind="equipment" /></h3>
+              <span class="muted small">{{ allSensors(machine).length }} sensors</span>
+            </div>
+            <SensorGroups :sensors="allSensors(machine)" :graph="g" />
           </div>
         </div>
       </section>
@@ -200,13 +205,11 @@ const allSensors = (node: SystemNode): string[] => [
           </dl>
         </section>
         <section v-if="detail && allSensors(detail).length" class="card">
-          <h2>Sensors</h2>
-          <ul class="link-list small">
-            <li v-for="s in allSensors(detail)" :key="s">
-              <EntityLink :uri="s" :graph="g" kind="equipment" />
-              <WindowChip v-for="a in relevance(s)" :key="a" :activity="a" :label="label(g, a)" />
-            </li>
-          </ul>
+          <div class="card-head">
+            <h2>Sensors</h2>
+            <span class="muted small">{{ allSensors(detail).length }} by observed property</span>
+          </div>
+          <SensorGroups :sensors="allSensors(detail)" :graph="g" />
         </section>
       </div>
       <section v-if="isSensor" class="card flush">

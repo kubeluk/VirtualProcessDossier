@@ -991,6 +991,30 @@ th.num {
 details > summary {
   cursor: pointer;
 }
+.machine {
+  min-width: 0;
+}
+.machine > .card-head {
+  margin-bottom: 6px;
+}
+.sensor-window {
+  margin: 0 0 8px;
+}
+.sensor-groups {
+  border-top: 1px solid var(--line);
+}
+.sensor-group {
+  border-bottom: 1px solid var(--line);
+}
+.sensor-group > summary {
+  padding: 7px 0;
+}
+.sensor-group-name {
+  font-weight: 600;
+}
+.sensor-group > .link-list {
+  padding: 0 0 10px 16px;
+}
 .disclosure {
   border-top: 1px solid var(--line);
   padding-top: 10px;
