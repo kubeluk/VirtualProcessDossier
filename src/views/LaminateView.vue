@@ -1,152 +1,109 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { computed, ref, shallowRef } from 'vue'
+import { useRoute } from 'vue-router'
+import { NS, Store, merge, isType, label, dateTime } from '../domain/rdf'
+import { readLaminate } from '../domain/laminate'
+import { downloads } from '../domain/model'
+import { repository } from '../services/repository'
 import { useKnowledgeStore } from '../stores/knowledge'
 import { useLoad } from '../composables/useLoad'
-import { repository } from '../services/repository'
-import { NS, value, label, isType, dateTime } from '../domain/rdf'
 import type { RunSummary } from '../domain/types'
 import AsyncState from '../components/AsyncState.vue'
-import EntityLink from '../components/EntityLink.vue'
-import LaminateSummary from '../components/LaminateSummary.vue'
+import LaminateDetails from '../components/LaminateDetails.vue'
 import LaminateQrCode from '../components/LaminateQrCode.vue'
-import AllMetadata from '../components/AllMetadata.vue'
+import SourceCells from '../components/SourceCells.vue'
 import StateBadge from '../components/StateBadge.vue'
-const router = useRouter()
-const deleting = ref(false),
-  confirmDelete = ref(false),
-  deleteError = ref('')
-async function remove() {
-  if (deleting.value || loading.value || error.value || total.value > 0) return
-  deleting.value = true
-  deleteError.value = ''
-  try {
-    await repository.deleteLaminate(uri.value)
-    await knowledge.refresh()
-    await router.push('/laminates')
-  } catch (e) {
-    deleteError.value = e instanceof Error ? e.message : 'Could not delete the laminate.'
-  } finally {
-    deleting.value = false
-  }
-}
+import AllMetadata from '../components/AllMetadata.vue'
+
 const route = useRoute(),
   knowledge = useKnowledgeStore(),
-  runs = ref<RunSummary[]>([]),
-  total = ref(0)
+  context = shallowRef(new Store()),
+  runs = ref<RunSummary[]>([])
+// The persistent entry /id/laminate/:id redirects here with the full RDF identity in ?uri=.
 const uri = computed(() => String(route.query.uri ?? ''))
+let serial = 0
 const { loading, error, reload } = useLoad(async () => {
-  confirmDelete.value = false
+  const current = ++serial
   await knowledge.loadReferences()
-  if (!uri.value) return
-  const result = await repository.listRuns({ laminate: uri.value }, 5)
-  runs.value = result.items
-  total.value = result.total
+  if (!uri.value) {
+    context.value = new Store()
+    runs.value = []
+    return
+  }
+  const [graph, list] = await Promise.all([
+    repository.getLaminate(uri.value),
+    repository.listRuns({ laminate: uri.value }, 50),
+  ])
+  if (current !== serial) return
+  context.value = graph
+  runs.value = list.items
 }, [() => uri.value, () => knowledge.revision])
+const g = computed(() => merge(knowledge.references, context.value))
+const exists = computed(() => !!uri.value && isType(g.value, uri.value, NS.for + 'Laminate'))
+const view = computed(() => readLaminate(g.value, uri.value))
 </script>
 <template>
   <RouterLink to="/laminates" class="back-link">← Laminates</RouterLink>
-  <AsyncState
-    :loading="loading"
-    :error="error"
-    :empty="!uri || !isType(knowledge.references, uri, NS.for + 'Laminate')"
-    @retry="reload"
-  >
+  <AsyncState :loading="loading" :error="error" :empty="!exists" @retry="reload">
     <template #empty>Laminate not found.</template>
-    <div class="page-heading">
+    <div class="page-head">
       <div>
-        <p class="eyebrow">
-          Laminate ·
-          {{ value(knowledge.references, uri, NS.dct + 'identifier') || 'Identifier not recorded' }}
+        <p class="eyebrow">Laminate · {{ view.identifier || 'Identifier not recorded' }}</p>
+        <h1>{{ view.material || label(g, uri) }}</h1>
+        <p class="lede">
+          {{ view.layupLabel ? 'Layup ' + view.layupLabel + '. ' : '' }}Material, geometry and the
+          runs that formed it.
         </p>
-        <h1>{{ label(knowledge.references, uri) }}</h1>
-        <p class="lede">Material, geometry, and manufacturing history.</p>
       </div>
     </div>
     <LaminateQrCode
       :key="uri"
       :uri="uri"
-      :name="label(knowledge.references, uri)"
-      :identifier="value(knowledge.references, uri, NS.dct + 'identifier')"
-    >
-      <template #actions="{ open, toggle }">
-        <div class="laminate-actions" role="group" aria-label="Laminate actions">
-          <div class="button-row">
-            <RouterLink
-              v-if="!total"
-              :to="{ path: '/runs/new', query: { laminate: uri } }"
-              class="button primary"
-              >Prepare run with this laminate</RouterLink
-            >
-            <RouterLink :to="{ path: '/laminate/edit', query: { uri } }" class="button secondary"
-              >Edit laminate</RouterLink
-            >
-            <RouterLink
-              :to="{ path: '/laminates/new', query: { copy: uri } }"
-              class="button secondary"
-              >Create from copy</RouterLink
-            >
-            <button class="button secondary" :aria-expanded="open" @click="toggle">
-              {{ open ? 'Hide QR code' : 'Generate QR code' }}
-            </button>
-          </div>
-          <button
-            class="button danger"
-            :disabled="deleting || total > 0"
-            :aria-describedby="total ? 'laminate-assignment-notice' : undefined"
-            @click="confirmDelete = true"
-          >
-            Delete laminate
-          </button>
+      :name="view.material || label(g, uri)"
+      :identifier="view.identifier"
+    />
+    <LaminateDetails :graph="g" :laminate="view" />
+    <div class="grid two" style="margin-top: 18px">
+      <section class="card">
+        <div class="card-head">
+          <h2>Runs</h2>
+          <span class="muted small">the load step used this laminate</span>
         </div>
-        <p v-if="total" id="laminate-assignment-notice" class="notice small">
-          Already assigned to a production run. This laminate cannot be deleted or used for a new
-          run. Create a copy to prepare another run.
+        <p v-if="!runs.length" class="not-recorded">No run has used this laminate yet.</p>
+        <div v-for="r in runs" :key="r.uri" class="row-link">
+          <RouterLink :to="{ path: '/run', query: { uri: r.uri } }">{{
+            r.trial ? 'Trial ' + r.trial : r.label
+          }}</RouterLink>
+          <span class="muted small">{{ dateTime(r.date) }} · {{ r.studyLabel }}</span>
+          <StateBadge :state="r.state" />
+        </div>
+      </section>
+      <section class="card">
+        <div class="card-head">
+          <h2>Provenance</h2>
+          <span class="cq">CQ10</span>
+        </div>
+        <p v-if="view.sources.length">Journal cells <SourceCells :cells="view.sources" /></p>
+        <p v-if="view.primarySource">
+          Primary source:
+          <RouterLink :to="{ path: '/dataset', query: { uri: view.primarySource } }">{{
+            label(g, view.primarySource)
+          }}</RouterLink>
+          <a
+            v-for="url in downloads(g, view.primarySource)"
+            :key="url"
+            :href="url"
+            rel="noopener"
+            target="_blank"
+          >
+            · download</a
+          >
         </p>
-      </template>
-    </LaminateQrCode>
-    <section v-if="confirmDelete && !total" class="panel" aria-label="Confirm deletion">
-      <h2>Delete this laminate?</h2>
-      <p>
-        This removes the laminate and its unshared material and geometry records. Laminates
-        referenced by other records cannot be deleted.
-      </p>
-      <div class="button-row">
-        <button class="button secondary" :disabled="deleting" @click="confirmDelete = false">
-          Cancel
-        </button>
-        <button class="button danger" :disabled="deleting" @click="remove">
-          {{ deleting ? 'Deleting…' : 'Confirm delete' }}
-        </button>
-      </div>
-    </section>
-    <p v-if="deleteError" class="notice error" role="alert">{{ deleteError }}</p>
-    <section class="panel"><LaminateSummary :uri="uri" expanded /></section>
-    <section class="panel">
-      <div class="section-heading">
-        <h2>Associated production runs</h2>
-        <RouterLink :to="{ path: '/runs', query: { laminate: uri } }"
-          >View all {{ total }} →</RouterLink
-        >
-      </div>
-      <div v-for="run in runs" :key="run.uri" class="related-row">
-        <EntityLink :uri="run.uri" :text="run.label" kind="run" /><StateBadge
-          :state="run.state"
-        /><span class="muted small">{{ dateTime(run.start) }}</span>
-      </div>
-      <p v-if="!runs.length" class="muted">No production runs are associated with this laminate.</p>
-    </section>
+        <p v-if="!view.sources.length && !view.primarySource" class="not-recorded">
+          No source is recorded.
+        </p>
+      </section>
+    </div>
     <AllMetadata :uri="uri" />
   </AsyncState>
 </template>
-
-<style scoped>
-.laminate-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 16px;
-}
-</style>

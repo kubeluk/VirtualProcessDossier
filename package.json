@@ -12,7 +12,8 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:integration": "vitest run --config vitest.integration.config.ts",
-    "seed": "tsx scripts/seed.ts"
+    "seed": "tsx scripts/seed.ts",
+    "bundle": "tsx scripts/export-bundle.ts"
   },
   "dependencies": {
     "n3": "^1.26.0",

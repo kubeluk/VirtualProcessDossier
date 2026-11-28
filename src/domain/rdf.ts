@@ -7,11 +7,17 @@ export const NS = {
   xsd: 'http://www.w3.org/2001/XMLSchema#',
   wild: 'http://purl.org/wild/vocab#',
   for: 'http://purl.org/for/terms#',
-  param: 'http://purl.org/for/parameter#',
+  // Settings of the forming journal (ssn:Input of workflow activities).
+  param: 'http://purl.org/for/param#',
+  // Laminate pattern (tape stack, needle points, fibre values).
+  parameter: 'http://purl.org/for/parameter#',
   activity: 'http://purl.org/for/activity#',
-  frame: 'http://purl.org/system/frame/1#',
-  oven: 'http://purl.org/system/oven/1#',
-  press: 'http://purl.org/system/press/1#',
+  workflow: 'http://purl.org/for/workflow#',
+  property: 'http://purl.org/for/property#',
+  observation: 'http://purl.org/for/observation#',
+  gripperframe: 'http://purl.org/for/gripperframe#',
+  laminate: 'http://purl.org/for/laminate#',
+  vpd: 'http://purl.org/for/vpd#',
   prov: 'http://www.w3.org/ns/prov#',
   sosa: 'http://www.w3.org/ns/sosa/',
   ssn: 'http://www.w3.org/ns/ssn/',
@@ -22,6 +28,7 @@ export const NS = {
   dct: 'http://purl.org/dc/terms/',
   geo: 'http://www.opengis.net/ont/geosparql#',
   sh: 'http://www.w3.org/ns/shacl#',
+  owl: 'http://www.w3.org/2002/07/owl#',
 } as const
 export const BASE = 'http://purl.org/for/'
 export const n = df.namedNode
@@ -89,16 +96,13 @@ export function label(g: Store, s: Term | string | undefined): string {
     const activityLabel = objects(g, modelActivity, NS.rdfs + 'label')[0]
     if (activityLabel) return activityLabel.value
   }
-  const equipment = term.value.match(/^http:\/\/purl.org\/for\/(sensor|system)\/([^/]+)\/(\d+)#it$/)
-  if (equipment)
-    return (
-      human(equipment[2]!) +
-      (equipment[1] === 'sensor' && !['camera', 'pyrometer'].includes(equipment[2]!)
-        ? ' sensor'
-        : '') +
-      ' ' +
-      equipment[3]
-    )
+  const parameter = object(g, term, NS.for + 'parameter')
+  if (parameter) {
+    const parameterLabel = objects(g, parameter, NS.rdfs + 'label')[0]
+    if (parameterLabel) return parameterLabel.value
+  }
+  const identifier = objects(g, term, NS.dct + 'identifier')[0]
+  if (identifier) return identifier.value
   return compact(term.value)
 }
 export function human(iri: string): string {
@@ -108,7 +112,10 @@ export function human(iri: string): string {
 export function unit(iri: string): string {
   const symbols: Record<string, string> = {
     MilliM: 'mm',
+    M: 'm',
+    N: 'N',
     KiloN: 'kN',
+    BAR: 'bar',
     DEG_C: '°C',
     SEC: 's',
     'MilliM-PER-SEC': 'mm/s',
@@ -123,7 +130,7 @@ export function quantity(
   s: Term | string | undefined,
 ): { value: string; unit: string; kind: string } {
   if (!s) return { value: '', unit: '', kind: '' }
-  const magnitude = object(g, s, NS.qudt + 'value')
+  const magnitude = object(g, s, NS.qudt + 'value') ?? object(g, s, NS.qudt + 'numericValue')
   let number = magnitude?.value ?? ''
   if (magnitude && magnitude.termType !== 'Literal') {
     try {
@@ -136,19 +143,60 @@ export function quantity(
   }
   return {
     value: number,
-    unit: unit(value(g, s, NS.qudt + 'hasUnit')),
+    unit: unit(value(g, s, NS.qudt + 'hasUnit') || value(g, s, NS.qudt + 'unit')),
     kind: value(g, s, NS.qudt + 'hasQuantityKind'),
   }
 }
-export const dateTime = (iso?: string) =>
-  iso
-    ? new Date(iso).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })
-    : 'Not recorded'
+/**
+ * Milliseconds of an xsd:dateTime. Accepts any number of fractional digits (the journal writes
+ * 14:22:38.7), which Date.parse does not guarantee. A missing offset is read as UTC.
+ */
+export function parseDateTime(iso?: string): number {
+  const match = iso
+    ?.trim()
+    .match(/^(-?\d{4,})-(\d\d)-(\d\d)T(\d\d):(\d\d):(\d\d)(\.\d+)?(Z|[+-]\d\d:\d\d)?$/)
+  if (!match) return NaN
+  const [, year, month, day, hour, minute, second, fraction = '', zone = 'Z'] = match
+  const ms = fraction ? Math.round(Number('0' + fraction) * 1000) : 0
+  let offset = 0
+  if (zone !== 'Z') {
+    const sign = zone.startsWith('-') ? -1 : 1
+    offset = sign * (Number(zone.slice(1, 3)) * 60 + Number(zone.slice(4, 6)))
+  }
+  return Date.UTC(+year!, +month! - 1, +day!, +hour!, +minute!, +second!, ms) - offset * 60000
+}
+export const dateTime = (iso?: string) => {
+  const time = parseDateTime(iso)
+  return Number.isFinite(time)
+    ? new Date(time).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })
+    : iso || 'Not recorded'
+}
+/** Clock time with tenths of a second, for step boundaries. */
+export const clockTime = (iso?: string) => {
+  const time = parseDateTime(iso)
+  if (!Number.isFinite(time)) return iso || 'Not recorded'
+  const d = new Date(time)
+  const pad = (v: number, l = 2) => String(v).padStart(l, '0')
+  return (
+    pad(d.getHours()) +
+    ':' +
+    pad(d.getMinutes()) +
+    ':' +
+    pad(d.getSeconds()) +
+    '.' +
+    pad(d.getMilliseconds(), 3).slice(0, 2)
+  )
+}
+/** Seconds with at most two decimals, as used for step windows (7.52 s). */
+export function seconds(value: number): string {
+  if (!Number.isFinite(value)) return '–'
+  return String(Math.round(value * 100) / 100)
+}
 export function interval(start: string, end: string): string {
   if (!start || !end) return 'Duration not recorded'
-  const seconds = (Date.parse(end) - Date.parse(start)) / 1000
-  if (!Number.isFinite(seconds) || seconds < 0) return 'Invalid recorded interval'
-  return seconds < 60 ? `${seconds} s` : `${Math.floor(seconds / 60)} min ${seconds % 60} s`
+  const span = (parseDateTime(end) - parseDateTime(start)) / 1000
+  if (!Number.isFinite(span) || span < 0) return 'Invalid recorded interval'
+  return span < 60 ? `${seconds(span)} s` : `${Math.floor(span / 60)} min ${seconds(span % 60)} s`
 }
 export function safeIri(iri: string): string {
   if (!/^[a-z][a-z0-9+.-]*:[^<>"{}|^\x00-\x20\\]*$/i.test(iri))

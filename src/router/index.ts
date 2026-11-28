@@ -8,6 +8,7 @@ export default createRouter({
     return { top: 0 }
   },
   routes: [
+    // Persistent laminate entry (PURL target and printed QR codes). Keep this route unchanged.
     {
       path: '/id/laminate/:id',
       redirect: (to) => ({
@@ -21,20 +22,13 @@ export default createRouter({
       path: '/',
       name: 'overview',
       component: () => import('../views/OverviewView.vue'),
-      meta: { title: 'Context overview' },
+      meta: { title: 'Overview' },
     },
     {
       path: '/runs',
       name: 'runs',
-      component: () => import('../views/BrowseView.vue'),
-      props: { kind: 'runs' },
-      meta: { title: 'Production runs' },
-    },
-    {
-      path: '/runs/new',
-      name: 'new-run',
-      component: () => import('../views/PrepareRunView.vue'),
-      meta: { title: 'Prepare a run' },
+      component: () => import('../views/RunsView.vue'),
+      meta: { title: 'Runs' },
     },
     {
       path: '/run',
@@ -45,59 +39,54 @@ export default createRouter({
     {
       path: '/datasets',
       name: 'datasets',
-      component: () => import('../views/BrowseView.vue'),
-      props: { kind: 'datasets' },
+      component: () => import('../views/DatasetsView.vue'),
       meta: { title: 'Datasets' },
     },
     {
       path: '/dataset',
       name: 'dataset',
       component: () => import('../views/DatasetView.vue'),
-      meta: { title: 'Dataset context' },
+      meta: { title: 'Dataset in context' },
     },
     {
       path: '/laminates',
       name: 'laminates',
-      component: () => import('../views/ReferenceView.vue'),
-      props: { kind: 'laminates' },
+      component: () => import('../views/LaminatesView.vue'),
       meta: { title: 'Laminates' },
-    },
-    {
-      path: '/laminates/new',
-      component: () => import('../views/LaminateEditorView.vue'),
-      meta: { title: 'Create laminate' },
-    },
-    {
-      path: '/laminate/edit',
-      component: () => import('../views/LaminateEditorView.vue'),
-      meta: { title: 'Edit laminate' },
     },
     {
       path: '/laminate',
       name: 'laminate',
       component: () => import('../views/LaminateView.vue'),
-      meta: { title: 'Laminate context' },
+      meta: { title: 'Laminate' },
     },
     {
       path: '/equipment',
       name: 'equipment',
-      component: () => import('../views/ReferenceView.vue'),
-      props: { kind: 'equipment' },
-      meta: { title: 'Equipment' },
+      component: () => import('../views/EquipmentView.vue'),
+      meta: { title: 'Measurement setup' },
     },
     {
       path: '/process',
       name: 'process',
       component: () => import('../views/ProcessView.vue'),
-      meta: { title: 'Process definition' },
+      meta: { title: 'Workflows' },
     },
     {
       path: '/entity',
       name: 'entity',
       component: () => import('../views/EntityView.vue'),
-      meta: { title: 'Related context' },
+      meta: { title: 'Record' },
     },
+    // Earlier paths that may be shared or bookmarked. The write views will return under these.
     { path: '/catalog', redirect: '/datasets' },
+    { path: '/runs/new', redirect: '/runs' },
+    { path: '/laminates/new', redirect: '/laminates' },
+    {
+      path: '/laminate/edit',
+      redirect: (to) =>
+        to.query.uri ? { name: 'laminate', query: { uri: to.query.uri } } : '/laminates',
+    },
     {
       path: '/:pathMatch(.*)*',
       component: () => import('../views/NotFoundView.vue'),

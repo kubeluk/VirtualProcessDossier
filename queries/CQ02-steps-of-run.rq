@@ -1,0 +1,27 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+PREFIX wild: <http://purl.org/wild/vocab#>
+PREFIX for: <http://purl.org/for/terms#>
+PREFIX vpd: <http://purl.org/for/vpd#>
+PREFIX activity: <http://purl.org/for/activity#>
+PREFIX param: <http://purl.org/for/param#>
+PREFIX parameter: <http://purl.org/for/parameter#>
+PREFIX property: <http://purl.org/for/property#>
+PREFIX quantitykind: <http://qudt.org/vocab/quantitykind/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+# CQ2: Which workflow did run R follow, how are its steps composed, and when did each step start and end?
+SELECT ?model ?parent ?composition ?step ?start ?end WHERE {
+  <http://purl.org/for/workflow/instance/aplus-37#it> wild:workflowInstanceOf ?model .
+  ?model wild:hasBehaviour/wild:hasChildActivity* ?parent .
+  ?parent a ?composition ; wild:hasChildActivity ?step .
+  FILTER(?composition IN (wild:SequentialActivity, wild:ParallelActivity))
+  OPTIONAL { ?i wild:inWorkflowInstance <http://purl.org/for/workflow/instance/aplus-37#it> ; wild:activityInstanceOf ?step .
+             OPTIONAL { ?i prov:startedAtTime ?start ; prov:endedAtTime ?end } }
+} ORDER BY ?parent ?start ?step

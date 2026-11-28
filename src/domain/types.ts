@@ -1,76 +1,77 @@
 export interface RunSummary {
   uri: string
   label: string
+  trial: string
+  date: string
   state: string
-  laminate: string
-  laminateLabel: string
+  study: string
+  studyLabel: string
+  campaign: string
+  campaignLabel: string
   model: string
   modelLabel: string
-  start: string
-  end: string
+  laminate: string
+  panel: string
+  material: string
   datasetCount: number
 }
+export type DatasetKind = 'channel' | 'series' | 'dataset'
 export interface DatasetSummary {
   uri: string
   label: string
-  description: string
+  kind: DatasetKind
   run: string
+  trial: string
   sensor: string
+  sensorLabel: string
+  host: string
+  hostLabel: string
   property: string
-  feature: string
+  propertyLabel: string
+  quantityKind: string
+  unit: string
+  steps: string[]
   media: string
+}
+export interface LaminateSummary {
+  uri: string
+  identifier: string
+  material: string
+  layup: string
+  plies: number
+  film: boolean
+  runs: string[]
+  trials: string[]
 }
 export interface Filters {
   search?: string
-  state?: string
-  laminate?: string
+  study?: string
+  campaign?: string
   model?: string
+  laminate?: string
   run?: string
-  sensor?: string
-  property?: string
-  feature?: string
-  media?: string
   from?: string
   to?: string
+  kind?: string
+  sensor?: string
+  host?: string
+  property?: string
+  quantityKind?: string
+  step?: string
+  media?: string
+  /** CQ9: a setting used by the step the dataset is relevant in. */
+  parameter?: string
+  operator?: string
+  value?: string
+  /** Runs derived from this source dataset (the journal). */
+  source?: string
+  /** CQ9: only data on laminates with a film ply. */
+  film?: string
   page?: number
 }
 export interface Page<T> {
   items: T[]
   total: number
-}
-export interface ScalarEntry {
-  iri: string
-  value: string
-}
-export interface Gripper {
-  iri: string
-  x: string
-  y: string
-  gripping: string
-  heating: string
-  pressing: string
-}
-export interface ClosingStep {
-  speed: string
-  distance: string
-}
-export interface InitializationDraft {
-  id: string
-  name: string
-  notes: string
-  model: string
-  laminate: string
-  laminateConfirmed: boolean
-  copiedFrom: string
-  grippers: Gripper[]
-  oven: { threshold: string; holding: string; fields: ScalarEntry[] }
-  press: {
-    force: string
-    cooling: string
-    remaining: string
-    molds: ScalarEntry[]
-    steps: ClosingStep[]
-  }
 }
 export interface ActivityNode {
   uri: string

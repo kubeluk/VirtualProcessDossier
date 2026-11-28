@@ -1,0 +1,29 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+PREFIX wild: <http://purl.org/wild/vocab#>
+PREFIX for: <http://purl.org/for/terms#>
+PREFIX vpd: <http://purl.org/for/vpd#>
+PREFIX activity: <http://purl.org/for/activity#>
+PREFIX param: <http://purl.org/for/param#>
+PREFIX parameter: <http://purl.org/for/parameter#>
+PREFIX property: <http://purl.org/for/property#>
+PREFIX quantitykind: <http://qudt.org/vocab/quantitykind/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+# CQ6: What does dataset X contain: which sensor on which machine observed which property of which feature, in which unit?
+# Examples: T O (feature: the laminate) and Kraft 3 (feature: gripper 3).
+SELECT ?ds ?sensor ?host ?property ?foi ?unit ?quantityKind WHERE {
+  VALUES ?ds { vpd:aplus-37-23-t-o-ds vpd:aplus-37-37-kraft-3-ds }
+  ?ds prov:wasGeneratedBy ?obs ; qudt:unit ?unit ; qudt:hasQuantityKind ?quantityKind .
+  ?obs sosa:madeBySensor ?s ; sosa:observedProperty ?p ; sosa:hasFeatureOfInterest ?f .
+  ?s rdfs:label ?sensor ; sosa:isHostedBy/rdfs:label ?host .
+  ?p rdfs:label ?property .
+  OPTIONAL { ?f rdfs:label ?fl } OPTIONAL { ?f dcterms:identifier ?fid }
+  BIND(COALESCE(?fid, ?fl) AS ?foi)
+} ORDER BY ?ds

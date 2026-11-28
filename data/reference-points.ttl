@@ -1,0 +1,38 @@
+@base <http://purl.org/for/> .
+
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix for: <http://purl.org/for/terms#> .
+@prefix gripperframe: <http://purl.org/for/gripperframe#> .
+
+# Reference Points
+
+# Generic reference points, valid for any gripper frame (like laminate:origin for any laminate); no concrete frame
+# is named here. Right, left, top and bottom are as viewed from above, looking down onto the frame: x to the right,
+# y to the top.
+#
+# Each gripper slides along one side of a square gripper frame. Its position (param:gripperPosition) is a signed
+# distance from the middle of that side, measured along the side, positive towards for:positiveDirection: towards
+# the top on the right and left sides, to the right on the top and bottom sides, i.e. along the laminate axes when
+# the laminate is centred in the frame. With eight grippers, grippers 1–8 sit (right, top), (right, bottom),
+# (left, top), (left, bottom), (top, right), (top, left), (bottom, right), (bottom, left), the order of the
+# laminate needle points.
+
+gripperframe:side-right a for:ReferencePoint ;
+    rdfs:label "Gripper frame, middle of the right side"@en ;
+    rdfs:comment "Middle of the right side of a gripper frame, viewed from above. Positions along this side are positive towards the top side."@en ;
+    for:positiveDirection gripperframe:side-top .
+
+gripperframe:side-left a for:ReferencePoint ;
+    rdfs:label "Gripper frame, middle of the left side"@en ;
+    rdfs:comment "Middle of the left side of a gripper frame, viewed from above. Positions along this side are positive towards the top side."@en ;
+    for:positiveDirection gripperframe:side-top .
+
+gripperframe:side-top a for:ReferencePoint ;
+    rdfs:label "Gripper frame, middle of the top side"@en ;
+    rdfs:comment "Middle of the top side of a gripper frame, viewed from above. Positions along this side are positive towards the right side."@en ;
+    for:positiveDirection gripperframe:side-right .
+
+gripperframe:side-bottom a for:ReferencePoint ;
+    rdfs:label "Gripper frame, middle of the bottom side"@en ;
+    rdfs:comment "Middle of the bottom side of a gripper frame, viewed from above. Positions along this side are positive towards the right side."@en ;
+    for:positiveDirection gripperframe:side-right .

@@ -1,97 +1,93 @@
 <script setup lang="ts">
-import { onMounted, ref, watch } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { useKnowledgeStore } from './stores/knowledge'
 const route = useRoute(),
   knowledge = useKnowledgeStore(),
   connectionError = ref(''),
   refreshing = ref(false)
-async function refresh() {
-  refreshing.value = true
+async function connect(force = false) {
   connectionError.value = ''
   try {
-    await knowledge.refresh()
+    if (force) await knowledge.refresh()
+    else await knowledge.loadReferences()
   } catch (error) {
     connectionError.value = error instanceof Error ? error.message : 'Connection unavailable.'
-  } finally {
-    refreshing.value = false
   }
 }
-onMounted(async () => {
-  try {
-    await knowledge.loadReferences()
-  } catch (error) {
-    connectionError.value = String(error)
-  }
-})
-watch(
-  () => knowledge.loaded,
-  (loaded) => {
-    if (loaded) connectionError.value = ''
-  },
-)
+async function refresh() {
+  refreshing.value = true
+  await connect(true)
+  refreshing.value = false
+}
+onMounted(() => connect())
 const navigation = [
-  { to: '/', label: 'Overview', icon: '◫' },
-  { to: '/runs', label: 'Production runs', icon: '↗' },
-  { to: '/laminates', label: 'Laminates', icon: '▱' },
-  { to: '/datasets', label: 'Datasets', icon: '▤' },
-  { to: '/equipment', label: 'Equipment', icon: '⊞' },
+  { to: '/', label: 'Overview', icon: '◫', match: [] as string[] },
+  { to: '/runs', label: 'Runs', icon: '▶', match: ['/run'] },
+  { to: '/datasets', label: 'Datasets', icon: '▤', match: ['/dataset'] },
+  { to: '/laminates', label: 'Laminates', icon: '▱', match: ['/laminate'] },
+  { to: '/equipment', label: 'Measurement setup', icon: '⊞', match: [] },
+  { to: '/process', label: 'Workflows', icon: '⇉', match: [] },
 ]
+const active = (item: (typeof navigation)[number]) =>
+  item.to === '/'
+    ? route.path === '/'
+    : route.path === item.to ||
+      route.path.startsWith(item.to + '/') ||
+      item.match.includes(route.path)
+const status = computed(() =>
+  connectionError.value
+    ? { text: 'Knowledge graph unavailable', css: 'offline' }
+    : knowledge.loaded
+      ? { text: 'Knowledge graph connected', css: '' }
+      : { text: 'Connecting…', css: 'pending' },
+)
 </script>
 <template>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="app-shell">
+  <div class="shell">
     <aside class="sidebar">
-      <RouterLink to="/" class="brand"
-        ><span class="brand-mark">V<span>·</span>P<span>·</span>D</span
-        ><span class="brand-name">Virtual Process<br />Dossier</span></RouterLink
-      >
-      <p class="nav-caption">MANUFACTURING CONTEXT</p>
-      <nav aria-label="Main navigation">
+      <RouterLink to="/" class="brand">
+        <span class="brand-mark" aria-hidden="true">VPD</span>
+        <span class="brand-name">Virtual Process Dossier<small>Manufacturing context</small></span>
+      </RouterLink>
+      <nav class="nav" aria-label="Main navigation">
+        <p class="nav-caption">EXPLORE</p>
         <RouterLink
           v-for="item in navigation"
           :key="item.to"
           :to="item.to"
-          :class="{
-            active:
-              item.to === '/'
-                ? route.path === '/'
-                : route.path.startsWith(item.to) ||
-                  (item.to === '/runs' && route.path === '/run') ||
-                  (item.to === '/datasets' && route.path === '/dataset') ||
-                  (item.to === '/laminates' && route.path === '/laminate'),
-          }"
-          ><span aria-hidden="true">{{ item.icon }}</span
+          :class="{ active: active(item) }"
+          :aria-current="active(item) ? 'page' : undefined"
+          ><span class="nav-icon" aria-hidden="true">{{ item.icon }}</span
           >{{ item.label }}</RouterLink
         >
       </nav>
-      <RouterLink to="/runs/new" class="button primary prepare-link"
-        ><span aria-hidden="true">＋</span> Prepare run</RouterLink
-      >
-      <div class="sidebar-bottom">
-        <span class="status-dot" :class="{ offline: connectionError }" /><span>{{
-          connectionError
-            ? 'Connection unavailable'
-            : knowledge.loaded
-              ? 'Knowledge graph connected'
-              : 'Connecting to knowledge graph'
-        }}</span>
-        <p>From material to manufacturing context.</p>
+      <div class="sidebar-foot">
+        <p class="status" role="status">
+          <span class="status-dot" :class="status.css" aria-hidden="true" />{{ status.text }}
+        </p>
+        <p>Every dataset with the run that produced it.</p>
       </div>
     </aside>
     <div class="workspace">
       <header class="topbar">
-        <span>VPD <span class="topbar-separator">/</span> {{ route.meta.title }}</span
-        ><button class="refresh-button" :disabled="refreshing" @click="refresh">
-          {{ refreshing ? 'Refreshing…' : '↻ Refresh context' }}
+        <span
+          >VPD / <strong>{{ route.meta.title ?? 'Context' }}</strong></span
+        >
+        <button class="button ghost" :disabled="refreshing" @click="refresh">
+          {{ refreshing ? 'Refreshing…' : '↻ Refresh' }}
         </button>
       </header>
-      <main id="main" class="main-content" tabindex="-1">
-        <p v-if="connectionError" class="notice error" role="alert">{{ connectionError }}</p>
+      <main id="main" class="main" tabindex="-1">
+        <div v-if="connectionError" class="notice error" role="alert">
+          <p>{{ connectionError }}</p>
+          <button class="button" @click="connect(true)">Try again</button>
+        </div>
         <RouterView />
       </main>
-      <footer class="app-footer">
-        <span>Virtual Process Dossier</span><span>Recorded context. Connected knowledge.</span>
+      <footer class="footer">
+        <span>Virtual Process Dossier</span><span>Run context · Data in context · Provenance</span>
       </footer>
     </div>
   </div>

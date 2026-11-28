@@ -1,57 +1,46 @@
-import { readFile } from 'node:fs/promises'
+import { readFile, readdir } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
-import { resolve } from 'node:path'
-import { NS, Store, df, n, parse, serialize, typed } from '../src/domain/rdf'
-import { SHAPES, planStages, validatePlans } from '../src/domain/initialization'
-import { runLaminate } from '../src/domain/model'
+import { resolve, join, relative } from 'node:path'
+import { NS, Store, parse, serialize, subjects, objects, isType } from '../src/domain/rdf'
+import { validateGraph } from '../src/domain/validation'
 
-// Seed the reference data and the completed-run example.
-export const seedFiles = [
-  'workflow.ttl',
-  'system.ttl',
-  'properties.ttl',
-  'laminate.ttl',
-  'parameter.ttl',
-  'plan.ttl',
-  'catalog.ttl',
-  'run-view-after-demo.ttl',
-]
-const read = async (file: string) =>
-  parse(await readFile(new URL('../data/' + file, import.meta.url), 'utf8'))
+/** data/ next to this script (also inside the Docker seed stage, which copies data/ and scripts/). */
+export const dataDirectory = () => fileURLToPath(new URL('../data/', import.meta.url))
 
-export async function buildSeedGraph(): Promise<Store> {
+/** Every Turtle file below data/: the shared models and each run folder in data/demo-runs/. */
+export async function seedFiles(directory = dataDirectory()): Promise<string[]> {
+  const entries = await readdir(directory, { withFileTypes: true, recursive: true })
+  return entries
+    .filter((entry) => entry.isFile() && entry.name.endsWith('.ttl'))
+    .map((entry) => relative(directory, join(entry.parentPath, entry.name)))
+    .sort()
+}
+
+export async function buildSeedGraph(directory = dataDirectory()): Promise<Store> {
   const graph = new Store()
-  for (const file of seedFiles) graph.addQuads((await read(file)).getQuads(null, null, null, null))
+  for (const file of await seedFiles(directory))
+    graph.addQuads(
+      parse(await readFile(join(directory, file), 'utf8')).getQuads(null, null, null, null),
+    )
   return graph
 }
 export async function validateSeedGraph(graph: Store): Promise<void> {
-  const plans = typed(graph, NS.prov + 'Plan').map((plan) => {
-    const stages = planStages(graph, plan)
-    if (stages.length !== 1)
-      throw new Error('No unique equipment shape found for plan ' + plan.value)
-    const model = stages[0]!
-    return { plan, shape: SHAPES[model] }
-  })
-  const errors = await validatePlans(graph, graph, plans)
-  const { default: Validator } = await import('shacl-engine/Validator.js')
-  const { validations, targetResolvers } = await import('shacl-engine/sparql.js')
-  const validator = new Validator(graph, {
-    factory: { ...df, dataset: () => new Store() },
-    validations,
-    targetResolvers,
-  })
-  const materials = await validator.validate({ dataset: graph })
-  if (!materials.conforms) errors.push('The material examples do not satisfy the supplied shapes.')
-  const assignedLaminates = new Set<string>()
-  for (const run of typed(graph, NS.wild + 'WorkflowInstance')) {
-    if (graph.getObjects(run, n(NS.wild + 'hasState'), null).length !== 1)
-      errors.push('A seed run has conflicting states.')
-    const laminate = runLaminate(graph, run.value)
-    if (laminate) {
-      if (assignedLaminates.has(laminate))
-        errors.push('A seed laminate is assigned to more than one workflow instance.')
-      assignedLaminates.add(laminate)
-    }
+  const errors: string[] = []
+  const report = await validateGraph(graph, graph)
+  if (!report.conforms)
+    errors.push('The seed data does not satisfy data/shapes.ttl:', ...report.messages)
+  const usedLaminates = new Map<string, string>()
+  for (const run of subjects(graph, NS.rdf + 'type', NS.wild + 'WorkflowInstance')) {
+    if (objects(graph, run, NS.wild + 'hasState').length !== 1)
+      errors.push('A seed run has no single state: ' + run.value)
+    for (const instance of subjects(graph, NS.wild + 'inWorkflowInstance', run))
+      for (const used of objects(graph, instance, NS.prov + 'used'))
+        if (isType(graph, used, NS.for + 'Laminate')) {
+          const other = usedLaminates.get(used.value)
+          if (other && other !== run.value)
+            errors.push('A seed laminate is used by more than one run: ' + used.value)
+          usedLaminates.set(used.value, run.value)
+        }
   }
   if (errors.length) throw new Error(errors.join('\n'))
 }

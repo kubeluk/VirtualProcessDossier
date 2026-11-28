@@ -1,0 +1,27 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+PREFIX wild: <http://purl.org/wild/vocab#>
+PREFIX for: <http://purl.org/for/terms#>
+PREFIX vpd: <http://purl.org/for/vpd#>
+PREFIX activity: <http://purl.org/for/activity#>
+PREFIX param: <http://purl.org/for/param#>
+PREFIX parameter: <http://purl.org/for/parameter#>
+PREFIX property: <http://purl.org/for/property#>
+PREFIX quantitykind: <http://qudt.org/vocab/quantitykind/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+# CQ1: Which runs exist, to which study and campaign do they belong, and which laminate did they process?
+SELECT ?run ?trial ?date ?study ?campaign ?panel ?material WHERE {
+  ?run a wild:WorkflowInstance .
+  OPTIONAL { ?run dcterms:identifier ?trial }
+  OPTIONAL { ?run dcterms:date ?date }
+  OPTIONAL { ?run dcterms:isPartOf ?s . ?s a prov:Plan ; rdfs:label ?study .
+             OPTIONAL { ?s dcterms:isPartOf ?c . ?c rdfs:label ?campaign } }
+  OPTIONAL { ?load wild:inWorkflowInstance ?run ; prov:used ?lam . ?lam a for:Laminate ; dcterms:identifier ?panel ; rdfs:label ?material }
+} ORDER BY ?date

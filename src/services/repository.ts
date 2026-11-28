@@ -1,40 +1,53 @@
-import { validateLaminate, type LaminateDraft } from '../domain/laminate'
-import {
-  NS,
-  BASE,
-  Store,
-  prefixes,
-  parse,
-  serialize,
-  safeIri,
-  textLiteral,
-  compact,
-  merge,
-  label,
-  value,
-} from '../domain/rdf'
-import {
-  initializationIris,
-  validateInitialization,
-  copySettings,
-  settingsFingerprint,
-} from '../domain/initialization'
+import { NS, Store, prefixes, parse, serialize, safeIri, textLiteral, compact } from '../domain/rdf'
 import type {
+  DatasetKind,
   DatasetSummary,
   Filters,
-  InitializationDraft,
+  LaminateSummary,
   Page,
   RunSummary,
 } from '../domain/types'
 
-const LAMINATE_PATH =
-  '(geo:hasSize|param:hasNeedlePoint|qudt:quantityValue|qudt:value|rdf:first|rdf:rest|prov:wasDerivedFrom|param:tapeStack|prov:qualifiedDerivation|prov:entity|param:fiberOrientation|param:hasFiberMassFraction)'
-
 interface Binding {
   [key: string]: { value: string; type: string }
 }
-export const LAMINATE_IN_USE_MESSAGE =
-  'This laminate has already been used to initialize another run. Choose an unused laminate.'
+
+/**
+ * Predicates that lead from a record to the blank nodes it owns (profiles, quantities,
+ * distributions, derivations, ordered lists, shape constraints). Traversal is limited to these
+ * predicates so a closure never walks the whole graph.
+ */
+const NESTED = `(rdf:first|rdf:rest|for:profile|for:position|for:speed|sosa:hasResult|geo:hasSize|dcat:distribution|prov:qualifiedDerivation|parameter:fiberOrientation|parameter:hasFiberMassFraction|parameter:tapeStack|wild:hasChildActivities|sh:property|sh:path|sh:node|sh:or|sh:xone|sh:and|sh:not|sh:in|sh:qualifiedValueShape|sh:inversePath|sh:zeroOrMorePath)`
+const closure = (root = '?root') =>
+  `${root} ${NESTED}* ?s . FILTER(?s = ${root} || isBlank(?s)) ?s ?p ?o .`
+
+/** Roots of a run's context: steps, settings, laminate, journal, measurements and (optionally) data. */
+function runRoots(run: string, withData = true) {
+  return `
+    { BIND(${run} AS ?root) }
+    UNION { ${run} dct:isPartOf ?root }
+    UNION { ${run} dct:isPartOf/dct:isPartOf ?root }
+    UNION { ${run} prov:wasDerivedFrom ?root }
+    UNION { ?root wild:inWorkflowInstance ${run} }
+    UNION { ?instance wild:inWorkflowInstance ${run} ; prov:used ?root }
+    UNION { ?instance wild:inWorkflowInstance ${run} ; prov:used ?laminate . ?laminate a for:Laminate .
+            ?laminate (prov:wasDerivedFrom|parameter:hasNeedlePoint)+ ?root . FILTER(isIRI(?root)) }
+    UNION { ?root sosa:hasFeatureOfInterest ${run} }
+    UNION { ?instance wild:inWorkflowInstance ${run} . ?root sosa:hasFeatureOfInterest ?instance }
+    ${
+      withData
+        ? `UNION { ?root dct:isPartOf ${run} }
+    UNION { ?observation dct:isPartOf ${run} ; sosa:hasResult ?root . FILTER(isIRI(?root)) }
+    UNION { ?series dct:isPartOf ${run} . ?root dcat:inSeries ?series }`
+        : ''
+    }`
+}
+const NOT_RECORDED = ''
+const str = (b: Binding, key: string) => b[key]?.value ?? NOT_RECORDED
+const numberLiteral = (text: string) => {
+  if (!/^[+-]?(\d+\.?\d*|\.\d+)$/.test(text.trim())) throw new Error('Enter a plain number.')
+  return text.trim()
+}
 
 export class KnowledgeRepository {
   constructor(
@@ -57,6 +70,9 @@ export class KnowledgeRepository {
       )
     return response
   }
+
+  // Generic requests
+
   async select(query: string): Promise<Binding[]> {
     const response = await this.request(
       new URLSearchParams({ query: prefixes + '\n' + query }),
@@ -78,6 +94,10 @@ export class KnowledgeRepository {
     )
     return ((await response.json()) as { boolean: boolean }).boolean
   }
+
+  // Writes. No view writes yet; new laminates, run planning and datasets will build on these.
+
+  /** Sends a SPARQL update to /update (proxied by nginx; credentials stay server-side). */
   async update(update: string): Promise<void> {
     await this.request(
       new URLSearchParams({ update: prefixes + '\n' + update }),
@@ -85,143 +105,86 @@ export class KnowledgeRepository {
       true,
     )
   }
+  /**
+   * Inserts a validated graph only while `guard` (graph patterns, usually FILTER NOT EXISTS)
+   * holds, then confirms the write with an ASK. Repeating the same request cannot duplicate
+   * resources; a false result means the guard prevented the write.
+   */
+  async guardedInsert(graph: Store, guard: string): Promise<boolean> {
+    const triples = serialize(graph)
+    await this.update(`INSERT { ${triples} } WHERE { ${guard} }`)
+    return this.ask(`ASK { ${triples} }`)
+  }
+
+  // Reference context: process, measurement setup, parameters, studies
+
   async getReferenceGraph(): Promise<Store> {
     return this.construct(`CONSTRUCT { ?s ?p ?o } WHERE {
-      { ?root a ?type .
-      VALUES ?type { sh:NodeShape wild:WorkflowModel wild:AtomicActivity wild:SequentialActivity wild:ParallelActivity
-        ssn:System sosa:Sensor sosa:Actuator for:Laminate for:Layup for:Tape for:NeedlePoint for:ReferencePoint sosa:ObservableProperty }
-      ?root (!<urn:vpd:unused>)* ?s .
-      FILTER(?s = ?root || isBlank(?s))
-      ?s ?p ?o . }
-      UNION {
-        ?laminate a for:Laminate .
-        ?laminate ${LAMINATE_PATH}* ?s . ?s ?p ?o .
+      {
+        ?root a ?type .
+        VALUES ?type { wild:WorkflowModel wild:AtomicActivity wild:SequentialActivity wild:ParallelActivity
+          ssn:Input ssn:System sosa:Sensor sosa:Platform sosa:ObservableProperty for:ReferencePoint prov:Plan
+          rdf:Property rdfs:Class owl:Ontology }
       }
+      UNION { ?study a prov:Plan ; dct:isPartOf ?root }
+      UNION { ?root ssn:hasInput ?input }
+      ${closure()}
     }`)
   }
-  async getRunContext(uri: string): Promise<Store> {
-    const run = safeIri(uri)
-    return this.construct(`CONSTRUCT { ?s ?p ?o } WHERE {
-      { BIND(${run} AS ?root) }
-      UNION { ?root wild:inWorkflowInstance ${run} . }
-      UNION { ${run} for:workflowInitialization/for:parameterization/prov:hadMember ?root . }
-      UNION { ?activity wild:inWorkflowInstance ${run} ; for:initialization ?root . }
-      UNION { ?activity wild:inWorkflowInstance ${run} ; prov:qualifiedAssociation ?root . }
-      UNION { ?activity wild:inWorkflowInstance ${run} ; prov:qualifiedAssociation/prov:hadPlan ?root . }
-      UNION { ?observation wild:inWorkflowInstance ${run} . ?root prov:wasGeneratedBy ?observation . }
-      ?root (!<urn:vpd:unused>)* ?s .
-      FILTER(?s = ?root || isBlank(?s))
-      ?s ?p ?o .
-    }`)
+  async stats(): Promise<Record<string, number>> {
+    const rows = await this.select(`SELECT ?kind (COUNT(DISTINCT ?entity) AS ?count) WHERE {
+      { ?entity a wild:WorkflowInstance . BIND("runs" AS ?kind) }
+      UNION { ?run a wild:WorkflowInstance ; dct:isPartOf ?entity . ?entity a prov:Plan . BIND("studies" AS ?kind) }
+      UNION { ?entity a for:Laminate . BIND("laminates" AS ?kind) }
+      UNION { ?entity a dcat:Dataset . BIND("datasets" AS ?kind) }
+      UNION { ?entity a sosa:Sensor . BIND("sensors" AS ?kind) }
+    } GROUP BY ?kind`)
+    return Object.fromEntries(rows.map((b) => [b.kind!.value, Number(b.count!.value)]))
   }
-  async getEntityMetadata(uri: string, incomingPage = 0): Promise<Store> {
-    const entity = safeIri(uri)
-    return this
-      .construct(`CONSTRUCT { ?s ?p ?o . ?related ?incoming ${entity} . ?related rdfs:label ?label . ?related dct:title ?title }
-      WHERE {
-        { ${entity} (!<urn:vpd:unused>)* ?s . FILTER(?s = ${entity} || isBlank(?s)) ?s ?p ?o }
-        UNION {
-          { BIND(${entity} AS ?quantity) }
-          UNION {
-            ${entity} (!<urn:vpd:unused>)* ?owner . FILTER(?owner = ${entity} || isBlank(?owner))
-            ?owner ?property ?quantity .
-          }
-          ?quantity qudt:value ?value .
-          ?quantity (qudt:value|rdf:rest)* ?s . ?s ?p ?o
-        }
-        UNION { { SELECT ?related ?incoming WHERE { ?related ?incoming ${entity} } ORDER BY STR(?related) STR(?incoming) LIMIT 50 OFFSET ${Math.max(0, incomingPage) * 50} }
-          OPTIONAL { ?related rdfs:label ?label } OPTIONAL { ?related dct:title ?title }
-        }
-      }`)
-  }
-  async getDatasetContext(uri: string): Promise<Store> {
-    const dataset = safeIri(uri)
-    // Load the run in the same response to retain a single identity for each blank node.
-    return this.construct(`CONSTRUCT { ?s ?p ?o } WHERE {
-      { BIND(${dataset} AS ?root) }
-      UNION { ${dataset} prov:wasGeneratedBy ?root }
-      UNION { ${dataset} prov:wasGeneratedBy/wild:inWorkflowInstance ?root }
-      ?root (!<urn:vpd:unused>)* ?s . FILTER(?s = ?root || isBlank(?s)) ?s ?p ?o
-    }`)
-  }
-  async listRuns(filters: Filters = {}, pageSize = 12): Promise<Page<RunSummary>> {
-    const size = Math.max(1, Math.min(100, pageSize))
+
+  // Runs (CQ1) and their context (CQ2–CQ5, CQ8, CQ10)
+
+  async listRuns(filters: Filters = {}, pageSize = 20): Promise<Page<RunSummary>> {
+    const size = Math.max(1, Math.min(200, pageSize))
     const constraints: string[] = []
     for (const [key, variable] of [
-      ['state', 'state'],
-      ['laminate', 'laminate'],
+      ['study', 'study'],
+      ['campaign', 'campaign'],
       ['model', 'model'],
+      ['laminate', 'laminate'],
     ] as const)
       if (filters[key]) constraints.push(`FILTER(?${variable} = ${safeIri(filters[key])})`)
+    if (filters.source)
+      constraints.push(`FILTER EXISTS { ?uri prov:wasDerivedFrom ${safeIri(filters.source)} }`)
     if (filters.search)
       constraints.push(
-        `FILTER(CONTAINS(LCASE(CONCAT(STR(COALESCE(?label, "")), " ", STR(COALESCE(?notes, "")))), LCASE(${textLiteral(filters.search)})))`,
+        `FILTER(CONTAINS(LCASE(CONCAT(STR(COALESCE(?label, "")), " ", STR(COALESCE(?trial, "")), " ", STR(COALESCE(?panel, "")), " ", STR(COALESCE(?material, "")))), LCASE(${textLiteral(filters.search)})))`,
       )
-    if (filters.from)
-      constraints.push(
-        `FILTER(?start >= ${textLiteral(filters.from + 'T00:00:00Z')}^^xsd:dateTime)`,
-      )
+    if (filters.from) constraints.push(`FILTER(STR(?date) >= ${textLiteral(filters.from)})`)
     if (filters.to)
-      constraints.push(
-        `FILTER(?start < ${textLiteral(new Date(Date.parse(filters.to + 'T00:00:00Z') + 86400000).toISOString())}^^xsd:dateTime)`,
-      )
+      constraints.push(`FILTER(SUBSTR(STR(?date), 1, 10) <= ${textLiteral(filters.to)})`)
     const where = `?uri a wild:WorkflowInstance .
-      OPTIONAL { ?uri rdfs:label ?label } OPTIONAL { ?uri rdfs:comment ?notes }
-      OPTIONAL { ?uri wild:hasState ?state }
+      OPTIONAL { ?uri rdfs:label ?label } OPTIONAL { ?uri dct:identifier ?trial }
+      OPTIONAL { ?uri dct:date ?date } OPTIONAL { ?uri wild:hasState ?state }
       OPTIONAL { ?uri wild:workflowInstanceOf ?model . OPTIONAL { ?model rdfs:label ?modelLabel } }
-      OPTIONAL { ?uri for:workflowInitialization/for:laminate ?laminate . OPTIONAL { ?laminate rdfs:label ?laminateLabel } }
-      OPTIONAL { ?uri prov:startedAtTime ?start } OPTIONAL { ?uri prov:endedAtTime ?end }
+      OPTIONAL { ?uri dct:isPartOf ?study . ?study a prov:Plan . OPTIONAL { ?study rdfs:label ?studyLabel }
+        OPTIONAL { ?study dct:isPartOf ?campaign . OPTIONAL { ?campaign rdfs:label ?campaignLabel } } }
+      OPTIONAL { ?load wild:inWorkflowInstance ?uri ; prov:used ?laminate . ?laminate a for:Laminate .
+        OPTIONAL { ?laminate dct:identifier ?panel } OPTIONAL { ?laminate rdfs:label ?material } }
       ${constraints.join('\n')}`
     const [rows, count] = await Promise.all([
-      this
-        .select(`SELECT ?uri (SAMPLE(?label) AS ?title) (SAMPLE(?state) AS ?status) (SAMPLE(?laminate) AS ?input)
-        (SAMPLE(?laminateLabel) AS ?inputLabel) (SAMPLE(?model) AS ?process) (SAMPLE(?modelLabel) AS ?processLabel)
-        (SAMPLE(?start) AS ?started) (SAMPLE(?end) AS ?ended) (COUNT(DISTINCT ?dataset) AS ?datasetCount)
-        WHERE { ${where} OPTIONAL { ?observation wild:inWorkflowInstance ?uri . ?dataset a dcat:Dataset ; prov:wasGeneratedBy ?observation } }
-        GROUP BY ?uri ORDER BY DESC(?started) STR(?uri) LIMIT ${size} OFFSET ${Math.max(0, filters.page ?? 0) * size}`),
-      this.select(`SELECT (COUNT(DISTINCT ?uri) AS ?total) WHERE { ${where} }`),
-    ])
-    return {
-      total: Number(count[0]?.total?.value ?? 0),
-      items: rows.map((b) => ({
-        uri: b.uri!.value,
-        label: b.title?.value ?? compact(b.uri!.value),
-        state: b.status?.value ?? '',
-        laminate: b.input?.value ?? '',
-        laminateLabel: b.inputLabel?.value ?? '',
-        model: b.process?.value ?? '',
-        modelLabel: b.processLabel?.value ?? '',
-        start: b.started?.value ?? '',
-        end: b.ended?.value ?? '',
-        datasetCount: Number(b.datasetCount?.value ?? 0),
-      })),
-    }
-  }
-  async listDatasets(filters: Filters = {}, pageSize = 12): Promise<Page<DatasetSummary>> {
-    const size = Math.max(1, Math.min(100, pageSize)),
-      constraints: string[] = []
-    for (const key of ['run', 'model', 'sensor', 'property', 'feature'] as const)
-      if (filters[key]) constraints.push(`FILTER(?${key} = ${safeIri(filters[key])})`)
-    if (filters.media) constraints.push(`FILTER(STR(?media) = ${textLiteral(filters.media)})`)
-    if (filters.search)
-      constraints.push(
-        `FILTER(CONTAINS(LCASE(CONCAT(STR(COALESCE(?title, "")), " ", STR(COALESCE(?description, "")))), LCASE(${textLiteral(filters.search)})))`,
-      )
-    const where = `?uri a dcat:Dataset .
-      OPTIONAL { ?uri dct:title ?title } OPTIONAL { ?uri dct:description ?description }
-      OPTIONAL { ?uri prov:wasGeneratedBy ?observation .
-        OPTIONAL { ?observation wild:inWorkflowInstance ?run . OPTIONAL { ?run wild:workflowInstanceOf ?model } }
-        OPTIONAL { ?observation sosa:madeBySensor ?sensor }
-        OPTIONAL { ?observation sosa:observedProperty ?property }
-        OPTIONAL { ?observation sosa:hasFeatureOfInterest ?feature }
-      }
-      OPTIONAL { ?uri dcat:distribution/dcat:mediaType ?media }
-      ${constraints.join('\n')}`
-    const [rows, count] = await Promise.all([
-      this.select(`SELECT ?uri (SAMPLE(?title) AS ?label) (SAMPLE(?description) AS ?descriptionText)
-        (SAMPLE(?run) AS ?runIri) (SAMPLE(?sensor) AS ?sensorIri) (SAMPLE(?property) AS ?propertyIri)
-        (SAMPLE(?feature) AS ?featureIri) (GROUP_CONCAT(DISTINCT STR(?media); separator=", ") AS ?mediaTypes)
-        WHERE { ${where} } GROUP BY ?uri ORDER BY LCASE(STR(?label)) STR(?uri)
+      this.select(`SELECT ?uri (SAMPLE(?label) AS ?l) (SAMPLE(?trial) AS ?t) (SAMPLE(?date) AS ?d)
+        (SAMPLE(?state) AS ?st) (SAMPLE(?model) AS ?m) (SAMPLE(?modelLabel) AS ?ml)
+        (SAMPLE(?study) AS ?s) (SAMPLE(?studyLabel) AS ?sl) (SAMPLE(?campaign) AS ?c) (SAMPLE(?campaignLabel) AS ?cl)
+        (SAMPLE(?laminate) AS ?lam) (SAMPLE(?panel) AS ?pan) (SAMPLE(?material) AS ?mat)
+        (SAMPLE(?datasets) AS ?ds)
+        WHERE { ${where}
+          OPTIONAL { SELECT ?uri (COUNT(DISTINCT ?dataset) AS ?datasets) WHERE {
+            { ?series dct:isPartOf ?uri ; a dcat:DatasetSeries . ?dataset dcat:inSeries ?series }
+            UNION { ?observation dct:isPartOf ?uri ; sosa:hasResult ?dataset . ?dataset a dcat:Dataset }
+          } GROUP BY ?uri }
+        }
+        GROUP BY ?uri ORDER BY DESC(STR(?d)) DESC(STR(?t)) STR(?uri)
         LIMIT ${size} OFFSET ${Math.max(0, filters.page ?? 0) * size}`),
       this.select(`SELECT (COUNT(DISTINCT ?uri) AS ?total) WHERE { ${where} }`),
     ])
@@ -229,158 +192,262 @@ export class KnowledgeRepository {
       total: Number(count[0]?.total?.value ?? 0),
       items: rows.map((b) => ({
         uri: b.uri!.value,
-        label: b.label?.value ?? compact(b.uri!.value),
-        description: b.descriptionText?.value ?? '',
-        run: b.runIri?.value ?? '',
-        sensor: b.sensorIri?.value ?? '',
-        property: b.propertyIri?.value ?? '',
-        feature: b.featureIri?.value ?? '',
-        media: b.mediaTypes?.value ?? '',
+        label: b.l?.value ?? compact(b.uri!.value),
+        trial: str(b, 't'),
+        date: str(b, 'd'),
+        state: str(b, 'st'),
+        model: str(b, 'm'),
+        modelLabel: str(b, 'ml'),
+        study: str(b, 's'),
+        studyLabel: str(b, 'sl'),
+        campaign: str(b, 'c'),
+        campaignLabel: str(b, 'cl'),
+        laminate: str(b, 'lam'),
+        panel: str(b, 'pan'),
+        material: str(b, 'mat'),
+        datasetCount: Number(b.ds?.value ?? 0),
       })),
     }
   }
-  async facets(): Promise<{ kind: string; uri: string; label: string }[]> {
-    const rows = await this.select(`SELECT DISTINCT ?kind ?uri ?label WHERE {
-      { ?uri a wild:WorkflowInstance . BIND("run" AS ?kind) OPTIONAL { ?uri rdfs:label ?label } }
-      UNION { ?uri a wild:WorkflowModel . BIND("model" AS ?kind) OPTIONAL { ?uri rdfs:label ?label } }
-      UNION { ?uri a for:Laminate . BIND("laminate" AS ?kind) OPTIONAL { ?uri rdfs:label ?label } }
-      UNION { ?uri a sosa:Sensor . BIND("sensor" AS ?kind) OPTIONAL { ?uri rdfs:label ?label } }
-      UNION { ?uri a sosa:ObservableProperty . BIND("property" AS ?kind) OPTIONAL { ?uri rdfs:label ?label } }
-      UNION { ?obs sosa:hasFeatureOfInterest ?uri . BIND("feature" AS ?kind) OPTIONAL { ?uri rdfs:label ?label } }
-      UNION { ?dist dcat:mediaType ?uri . BIND("media" AS ?kind) }
-    } ORDER BY ?kind STR(?uri)`)
-    return [
-      ...new Map(
-        rows.map((b) => [
-          b.kind!.value + b.uri!.value,
-          {
-            kind: b.kind!.value,
-            uri: b.uri!.value,
-            label: b.label?.value ?? compact(b.uri!.value),
-          },
-        ]),
-      ).values(),
-    ]
-  }
-  async stats(): Promise<Record<string, number>> {
-    const rows = await this.select(`SELECT ?kind (COUNT(DISTINCT ?entity) AS ?count) WHERE {
-      { ?entity a wild:WorkflowInstance . BIND("runs" AS ?kind) }
-      UNION { ?entity a wild:WorkflowInstance ; wild:hasState wild:initialized . BIND("initialized" AS ?kind) }
-      UNION { ?entity a wild:WorkflowInstance ; wild:hasState wild:done . BIND("completed" AS ?kind) }
-      UNION { ?entity a for:Laminate . BIND("laminates" AS ?kind) }
-      UNION { ?entity a dcat:Dataset . BIND("datasets" AS ?kind) }
-    } GROUP BY ?kind`)
-    return Object.fromEntries(rows.map((b) => [b.kind!.value, Number(b.count!.value)]))
-  }
-  async usedLaminates(excludeRun?: string): Promise<string[]> {
-    const rows = await this.select(`SELECT DISTINCT ?laminate WHERE {
-      ?run a wild:WorkflowInstance ; for:workflowInitialization/for:laminate ?laminate .
-      ${excludeRun ? `FILTER(?run != ${safeIri(excludeRun)})` : ''}
+  async getRunContext(uri: string): Promise<Store> {
+    return this.construct(`CONSTRUCT { ?s ?p ?o } WHERE {
+      ${runRoots(safeIri(uri))}
+      ${closure()}
     }`)
-    return rows.map((row) => row.laminate!.value)
   }
-  private laminateOwnership(uri: string, subject = '?s') {
-    const root = safeIri(uri)
-    const path = LAMINATE_PATH
-    // A shared resource and everything below it must survive. Reference points,
-    // vocabulary terms and shapes are never traversed by this ownership path.
-    return `${root} ${path}* ${subject} .
-      FILTER(${subject} != rdf:nil)
-      FILTER(${subject} = ${root} || NOT EXISTS {
-        ${root} ${path}* ?ancestor . ?ancestor ${path}* ${subject} .
-        FILTER(?ancestor != ${root})
-        ?outside ?link ?ancestor .
-        FILTER NOT EXISTS { ${root} ${path}* ?outside }
-      })`
-  }
-  private laminateDeletion(uri: string, preserveMetadata = false) {
-    const root = safeIri(uri)
-    return `${this.laminateOwnership(uri)} ?s ?p ?o .
-      ${preserveMetadata ? `FILTER(?s != ${root} || (?p = rdf:type && ?o = for:Laminate) || ?p IN (rdfs:label, dct:identifier, geo:hasSize, prov:wasDerivedFrom, param:hasNeedlePoint))` : ''}`
-  }
-  async saveLaminate(draft: LaminateDraft, references: Store, editing = false): Promise<string> {
-    const graph = await validateLaminate(draft, references)
-    const root = safeIri(draft.uri)
-    const children = graph
-      .getSubjects(null, null, null)
-      .filter((subject) => subject.value !== draft.uri)
-      .map((subject) => safeIri(subject.value))
-      .join(' ')
-    // Stable child identities may only replace resources exclusively owned by this laminate.
-    const conflicts = `VALUES ?candidate { ${children} }
-      FILTER EXISTS { ?candidate ?existingPredicate ?existingObject }
-      FILTER NOT EXISTS { ${this.laminateOwnership(draft.uri, '?candidate')} }`
-    const noConflicts = `FILTER NOT EXISTS { ${conflicts} }`
-    if (!editing && (await this.ask(`ASK { ${root} ?p ?o }`)))
-      throw new Error('This laminate identity is already registered. Start a new laminate.')
-    if (editing && !(await this.ask(`ASK { ${root} a for:Laminate }`)))
-      throw new Error('This laminate no longer exists.')
-    // Evaluate the edit guard once, before expanding the triples to replace.
-    await this.update(
-      editing
-        ? `DELETE { ?s ?p ?o } INSERT { ${serialize(graph)} } WHERE {
-          { SELECT (true AS ?canSaveLaminate) WHERE { ${noConflicts} } }
-          ${root} a for:Laminate . ${this.laminateDeletion(draft.uri, true)}
-        }`
-        : `INSERT { ${serialize(graph)} } WHERE {
-          FILTER NOT EXISTS { ${root} ?p ?o } ${noConflicts}
-        }`,
-    )
-    if (!(await this.ask(`ASK { ${serialize(graph)} ${noConflicts} }`))) {
-      if (await this.ask(`ASK { ${conflicts} }`))
-        throw new Error(
-          'Some laminate resources are shared with other records and cannot be overwritten. Create a copy of the laminate to save these changes.',
-        )
-      throw new Error(
-        'The save could not be confirmed. Your inputs are retained; refresh before retrying.',
-      )
+
+  // Datasets (CQ5, CQ9) and their context (CQ6, CQ7, CQ10)
+
+  async listDatasets(filters: Filters = {}, pageSize = 25): Promise<Page<DatasetSummary>> {
+    const size = Math.max(1, Math.min(200, pageSize))
+    const constraints: string[] = []
+    for (const key of ['sensor', 'property', 'quantityKind'] as const)
+      if (filters[key]) constraints.push(`FILTER(?${key} = ${safeIri(filters[key])})`)
+    if (filters.run) {
+      const run = safeIri(filters.run)
+      constraints.push(`FILTER(?run = ${run} || EXISTS { ${run} prov:wasDerivedFrom ?uri })`)
     }
-    return draft.uri
-  }
-  async deleteLaminate(uri: string): Promise<void> {
-    const root = safeIri(uri)
-    const incoming = `?source ?relation ${root} . FILTER(?source != ${root})`
-    if (await this.ask(`ASK { ${incoming} }`))
-      throw new Error(
-        'This laminate is referenced by other records and cannot be deleted. Remove those references first.',
+    if (filters.study)
+      constraints.push(
+        `FILTER(BOUND(?run) && EXISTS { ?run dct:isPartOf ${safeIri(filters.study)} })`,
       )
-    await this.update(`DELETE { ?s ?p ?o } WHERE {
-      ${root} a for:Laminate . FILTER NOT EXISTS { ${incoming} }
-      ${this.laminateDeletion(uri)}
+    if (filters.laminate)
+      constraints.push(
+        `FILTER(BOUND(?run) && EXISTS { ?anyStep wild:inWorkflowInstance ?run ; prov:used ${safeIri(filters.laminate)} })`,
+      )
+    if (filters.host)
+      constraints.push(
+        `FILTER(BOUND(?host) && EXISTS { ${safeIri(filters.host)} ssn:hasSubSystem* ?host })`,
+      )
+    if (filters.step)
+      constraints.push(
+        `FILTER(BOUND(?sensor) && EXISTS { ?sensor for:hasRelevanceDuringActivity ${safeIri(filters.step)} })`,
+      )
+    if (filters.media) constraints.push(`FILTER(STR(?media) = ${textLiteral(filters.media)})`)
+    if (filters.kind === 'channel') constraints.push('FILTER(BOUND(?series))')
+    if (filters.kind === 'series') constraints.push('FILTER EXISTS { ?uri a dcat:DatasetSeries }')
+    if (filters.kind === 'dataset')
+      constraints.push('FILTER(!BOUND(?series) && NOT EXISTS { ?uri a dcat:DatasetSeries })')
+    if (filters.parameter) {
+      const operator =
+        ({ '>=': '>=', '<=': '<=' } as Record<string, string>)[filters.operator ?? ''] ?? '='
+      const text = filters.value?.trim() ?? ''
+      const comparison = !text
+        ? ''
+        : /^[+-]?(\d+\.?\d*|\.\d+)$/.test(text)
+          ? `?settingValue ${operator} ${numberLiteral(text)}`
+          : `STR(?settingValue) = ${textLiteral(text)}`
+      // CQ9: a setting of the step during which the dataset's sensor is relevant, in the same run.
+      constraints.push(`FILTER(BOUND(?sensor) && BOUND(?run) && EXISTS {
+        ?sensor for:hasRelevanceDuringActivity ?relevant .
+        ?relevantStep wild:inWorkflowInstance ?run ; wild:activityInstanceOf ?relevant ; prov:used ?setting .
+        ?setting for:parameter ${safeIri(filters.parameter)} .
+        { ?setting qudt:numericValue ?settingValue } UNION { ?setting rdf:value ?settingValue }
+        ${comparison ? `FILTER(${comparison})` : ''}
+      })`)
+    }
+    if (filters.film === '1')
+      constraints.push(`FILTER(BOUND(?run) && EXISTS {
+        ?loadStep wild:inWorkflowInstance ?run ; prov:used ?filmLaminate . ?filmLaminate a for:Laminate ;
+          prov:wasDerivedFrom/parameter:tapeStack/rdf:rest*/rdf:first/parameter:hasFiberMassFraction/qudt:value ?fraction .
+        FILTER(?fraction = 0)
+      })`)
+    if (filters.search)
+      constraints.push(
+        `FILTER(CONTAINS(LCASE(CONCAT(STR(COALESCE(?title, "")), " ", STR(COALESCE(?description, "")), " ", STR(COALESCE(?sensorLabel, "")))), LCASE(${textLiteral(filters.search)})))`,
+      )
+    const where = `{ ?uri a dcat:Dataset } UNION { ?uri a dcat:DatasetSeries }
+      OPTIONAL { ?uri dct:title ?title } OPTIONAL { ?uri dct:description ?description }
+      OPTIONAL { ?uri dcat:inSeries ?series .
+        OPTIONAL { ?series dct:isPartOf ?seriesRun . OPTIONAL { ?seriesRun dct:identifier ?seriesTrial } } }
+      OPTIONAL { ?uri dct:isPartOf ?ownRun . ?ownRun a wild:WorkflowInstance .
+        OPTIONAL { ?ownRun dct:identifier ?ownTrial } }
+      OPTIONAL { ?uri prov:wasGeneratedBy ?observation .
+        OPTIONAL { ?observation dct:isPartOf ?observationRun .
+          OPTIONAL { ?observationRun dct:identifier ?observationTrial } }
+        OPTIONAL { ?observation sosa:observedProperty ?property .
+          OPTIONAL { ?property rdfs:label ?propertyLabel } }
+        OPTIONAL { ?observation sosa:madeBySensor ?sensor . OPTIONAL { ?sensor rdfs:label ?sensorLabel }
+          OPTIONAL { ?sensor sosa:isHostedBy ?host . OPTIONAL { ?host rdfs:label ?hostLabel } }
+          OPTIONAL { ?sensor for:hasRelevanceDuringActivity ?step } } }
+      OPTIONAL { ?uri qudt:hasQuantityKind ?quantityKind } OPTIONAL { ?uri qudt:unit ?unit }
+      OPTIONAL { ?uri dcat:mediaType ?media }
+      BIND(COALESCE(?observationRun, ?seriesRun, ?ownRun) AS ?run)
+      BIND(COALESCE(?observationTrial, ?seriesTrial, ?ownTrial) AS ?trial)
+      ${constraints.join('\n')}`
+    const [rows, count] = await Promise.all([
+      this.select(`SELECT ?uri (SAMPLE(?title) AS ?t) (SAMPLE(?run) AS ?r) (SAMPLE(?trial) AS ?tr)
+        (SAMPLE(?sensor) AS ?se) (SAMPLE(?sensorLabel) AS ?sel) (SAMPLE(?host) AS ?h) (SAMPLE(?hostLabel) AS ?hl)
+        (SAMPLE(?property) AS ?p) (SAMPLE(?propertyLabel) AS ?pl) (SAMPLE(?quantityKind) AS ?qk) (SAMPLE(?unit) AS ?u)
+        (GROUP_CONCAT(DISTINCT STR(?step); separator=" ") AS ?steps) (SAMPLE(?media) AS ?me)
+        (SAMPLE(?series) AS ?ser) (SAMPLE(?isSeries) AS ?isSer)
+        WHERE { ${where} BIND(EXISTS { ?uri a dcat:DatasetSeries } AS ?isSeries) }
+        GROUP BY ?uri ORDER BY STR(?r) STR(?uri)
+        LIMIT ${size} OFFSET ${Math.max(0, filters.page ?? 0) * size}`),
+      this.select(`SELECT (COUNT(DISTINCT ?uri) AS ?total) WHERE { ${where} }`),
+    ])
+    return {
+      total: Number(count[0]?.total?.value ?? 0),
+      items: rows.map((b) => {
+        const kind: DatasetKind =
+          b.isSer?.value === 'true' ? 'series' : b.ser ? 'channel' : 'dataset'
+        return {
+          uri: b.uri!.value,
+          label: b.t?.value ?? compact(b.uri!.value),
+          kind,
+          run: str(b, 'r'),
+          trial: str(b, 'tr'),
+          sensor: str(b, 'se'),
+          sensorLabel: str(b, 'sel'),
+          host: str(b, 'h'),
+          hostLabel: str(b, 'hl'),
+          property: str(b, 'p'),
+          propertyLabel: str(b, 'pl'),
+          quantityKind: str(b, 'qk'),
+          unit: str(b, 'u'),
+          steps: str(b, 'steps').split(' ').filter(Boolean),
+          media: str(b, 'me'),
+        }
+      }),
+    }
+  }
+  /** Values offered by the dataset filters that are not part of the reference graph. */
+  async datasetFacets(): Promise<{ quantityKinds: string[]; media: string[] }> {
+    const rows = await this.select(`SELECT DISTINCT ?kind ?value WHERE {
+      { ?d a dcat:Dataset ; qudt:hasQuantityKind ?value . BIND("quantityKind" AS ?kind) }
+      UNION { { ?d a dcat:Dataset } UNION { ?d a dcat:DatasetSeries } ?d dcat:mediaType ?value . BIND("media" AS ?kind) }
+    } ORDER BY ?kind STR(?value)`)
+    const of = (kind: string) =>
+      rows.filter((b) => b.kind!.value === kind).map((b) => b.value!.value)
+    return { quantityKinds: of('quantityKind'), media: of('media') }
+  }
+  /** The run a dataset belongs to: through its observation, its series, or directly. */
+  async datasetRun(uri: string): Promise<string> {
+    const dataset = safeIri(uri)
+    const rows = await this.select(`SELECT ?run WHERE {
+      { ${dataset} prov:wasGeneratedBy/dct:isPartOf ?run }
+      UNION { ${dataset} dcat:inSeries/dct:isPartOf ?run }
+      UNION { ${dataset} dct:isPartOf ?run }
+      ?run a wild:WorkflowInstance .
+    } LIMIT 1`)
+    return rows[0]?.run?.value ?? ''
+  }
+  /**
+   * A dataset with its series, observation, sensor and the context of its run (steps, settings,
+   * laminate). One CONSTRUCT keeps a single identity for every blank node.
+   */
+  async getDatasetContext(uri: string): Promise<Store> {
+    const dataset = safeIri(uri)
+    const run = await this.datasetRun(uri)
+    return this.construct(`CONSTRUCT { ?s ?p ?o } WHERE {
+      { BIND(${dataset} AS ?root) }
+      UNION { ${dataset} prov:wasGeneratedBy ?root }
+      UNION { ${dataset} prov:wasGeneratedBy/sosa:madeBySensor ?root }
+      UNION { ${dataset} prov:wasGeneratedBy/sosa:hasFeatureOfInterest ?root }
+      UNION { ${dataset} (prov:wasDerivedFrom|prov:hadPrimarySource|dcat:inSeries)+ ?root }
+      ${run ? 'UNION ' + runRoots(safeIri(run), false) : ''}
+      ${closure()}
     }`)
-    if (await this.ask(`ASK { ${root} a for:Laminate }`))
-      throw new Error(
-        'The laminate could not be deleted. It may have acquired a reference; refresh and try again.',
-      )
   }
-  async initializeRun(draft: InitializationDraft, references: Store): Promise<string> {
-    const graph = await validateInitialization(draft, references)
-    const run = initializationIris(draft).run
-    const conflictingRun = `?otherRun a wild:WorkflowInstance ;
-      for:workflowInitialization/for:laminate ${safeIri(draft.laminate)} .
-      FILTER(?otherRun != ${safeIri(run)})`
-    await this.update(
-      `INSERT { ${serialize(graph)} } WHERE {
-        FILTER NOT EXISTS { ${safeIri(run)} ?p ?o }
-        FILTER NOT EXISTS { ${conflictingRun} }
-      }`,
-    )
-    if (!(await this.ask(`ASK { ${safeIri(run)} a wild:WorkflowInstance }`))) {
-      if (await this.ask(`ASK { ${conflictingRun} }`)) throw new Error(LAMINATE_IN_USE_MESSAGE)
-      throw new Error(
-        'The run could not be confirmed. Your draft has been kept; retry with the same identity.',
+
+  // Laminates (CQ4)
+
+  async listLaminates(filters: Filters = {}, pageSize = 50): Promise<Page<LaminateSummary>> {
+    const size = Math.max(1, Math.min(200, pageSize))
+    const constraints: string[] = []
+    if (filters.search)
+      constraints.push(
+        `FILTER(CONTAINS(LCASE(CONCAT(STR(COALESCE(?identifier, "")), " ", STR(COALESCE(?material, "")), " ", STR(COALESCE(?layupLabel, "")))), LCASE(${textLiteral(filters.search)})))`,
       )
+    if (filters.film === '1')
+      constraints.push(
+        `FILTER EXISTS { ?uri prov:wasDerivedFrom/parameter:tapeStack/rdf:rest*/rdf:first/parameter:hasFiberMassFraction/qudt:value ?f . FILTER(?f = 0) }`,
+      )
+    const where = `?uri a for:Laminate .
+      OPTIONAL { ?uri dct:identifier ?identifier } OPTIONAL { ?uri rdfs:label ?material }
+      OPTIONAL { ?uri prov:wasDerivedFrom ?layup . ?layup a for:Layup . OPTIONAL { ?layup rdfs:label ?layupLabel } }
+      ${constraints.join('\n')}`
+    const [rows, count] = await Promise.all([
+      this
+        .select(`SELECT ?uri (SAMPLE(?identifier) AS ?id) (SAMPLE(?material) AS ?mat) (SAMPLE(?layupLabel) AS ?lay)
+        (SAMPLE(?plyCount) AS ?plies) (SAMPLE(?hasFilm) AS ?film)
+        (GROUP_CONCAT(DISTINCT STR(?run); separator=" ") AS ?runs)
+        (GROUP_CONCAT(DISTINCT STR(?trial); separator=", ") AS ?trials)
+        WHERE { ${where}
+          OPTIONAL { SELECT ?uri (COUNT(?cell) AS ?plyCount) WHERE {
+            ?uri a for:Laminate ; prov:wasDerivedFrom/parameter:tapeStack/rdf:rest* ?cell . ?cell rdf:first ?tape } GROUP BY ?uri }
+          BIND(EXISTS { ?uri prov:wasDerivedFrom/parameter:tapeStack/rdf:rest*/rdf:first/parameter:hasFiberMassFraction/qudt:value ?zero . FILTER(?zero = 0) } AS ?hasFilm)
+          OPTIONAL { ?step wild:inWorkflowInstance ?run ; prov:used ?uri . OPTIONAL { ?run dct:identifier ?trial } }
+        }
+        GROUP BY ?uri ORDER BY LCASE(STR(?id)) STR(?uri)
+        LIMIT ${size} OFFSET ${Math.max(0, filters.page ?? 0) * size}`),
+      this.select(`SELECT (COUNT(DISTINCT ?uri) AS ?total) WHERE { ${where} }`),
+    ])
+    return {
+      total: Number(count[0]?.total?.value ?? 0),
+      items: rows.map((b) => ({
+        uri: b.uri!.value,
+        identifier: str(b, 'id'),
+        material: str(b, 'mat'),
+        layup: str(b, 'lay'),
+        plies: Number(b.plies?.value ?? 0),
+        film: b.film?.value === 'true',
+        runs: str(b, 'runs').split(' ').filter(Boolean),
+        trials: str(b, 'trials').split(', ').filter(Boolean),
+      })),
     }
-    const stored = merge(references, await this.getRunContext(run))
-    const saved = copySettings(stored, run, references, draft.id)
-    saved.name = label(stored, run)
-    saved.notes = value(stored, run, NS.rdfs + 'comment')
-    if (settingsFingerprint(saved) !== settingsFingerprint(draft))
-      throw new Error(
-        'This draft identity already belongs to a saved run with different settings. Open the saved run or start a fresh draft.',
-      )
-    return run
+  }
+  async getLaminate(uri: string): Promise<Store> {
+    const laminate = safeIri(uri)
+    return this.construct(`CONSTRUCT { ?s ?p ?o } WHERE {
+      { BIND(${laminate} AS ?root) }
+      UNION { ${laminate} (prov:wasDerivedFrom|parameter:hasNeedlePoint)+ ?root . FILTER(isIRI(?root)) }
+      UNION { ${laminate} parameter:hasNeedlePoint/parameter:referencePoint ?root }
+      UNION { ${laminate} prov:hadPrimarySource ?root }
+      ${closure()}
+    }`)
+  }
+
+  // Measurement setup
+
+  /** Channel datasets recorded by one sensor, across runs. */
+  async datasetsOfSensor(uri: string, pageSize = 100) {
+    return this.listDatasets({ sensor: uri }, pageSize)
+  }
+
+  // Any resource
+
+  async getEntityMetadata(uri: string, incomingPage = 0): Promise<Store> {
+    const entity = safeIri(uri)
+    return this
+      .construct(`CONSTRUCT { ?s ?p ?o . ?related ?incoming ${entity} . ?related rdfs:label ?label . ?related dct:title ?title }
+      WHERE {
+        { ${closure(entity)} }
+        UNION { { SELECT ?related ?incoming WHERE { ?related ?incoming ${entity} } ORDER BY STR(?related) STR(?incoming) LIMIT 50 OFFSET ${Math.max(0, incomingPage) * 50} }
+          OPTIONAL { ?related rdfs:label ?label } OPTIONAL { ?related dct:title ?title }
+        }
+      }`)
   }
 }
 export const repository = new KnowledgeRepository()
-export const CATALOG = BASE + 'vpd#it'
+export const CATALOG = NS.vpd + 'it'

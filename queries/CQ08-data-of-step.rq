@@ -1,0 +1,32 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+PREFIX wild: <http://purl.org/wild/vocab#>
+PREFIX for: <http://purl.org/for/terms#>
+PREFIX vpd: <http://purl.org/for/vpd#>
+PREFIX activity: <http://purl.org/for/activity#>
+PREFIX param: <http://purl.org/for/param#>
+PREFIX parameter: <http://purl.org/for/parameter#>
+PREFIX property: <http://purl.org/for/property#>
+PREFIX quantitykind: <http://qudt.org/vocab/quantitykind/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+# CQ8: Which datasets describe step S of run R, cut to which window, and with which settings was S carried out?
+# Example: pressing of aplus-37.
+SELECT ?kind ?item ?from ?to ?value ?unit WHERE {
+  ?i wild:inWorkflowInstance <http://purl.org/for/workflow/instance/aplus-37#it> ; wild:activityInstanceOf ?step .
+  VALUES ?step { activity:pressing }
+  { ?i prov:startedAtTime ?from ; prov:endedAtTime ?to .
+    ?s for:hasRelevanceDuringActivity ?step .
+    ?obs sosa:madeBySensor ?s ; dcterms:isPartOf <http://purl.org/for/workflow/instance/aplus-37#it> ; sosa:hasResult ?item .
+    BIND("dataset" AS ?kind) }
+  UNION
+  { ?i prov:used ?set . ?set for:parameter ?item .
+    OPTIONAL { ?set qudt:numericValue ?n } OPTIONAL { ?set rdf:value ?t } OPTIONAL { ?set qudt:unit ?unit }
+    BIND(COALESCE(STR(?n), ?t) AS ?value) BIND("setting" AS ?kind) }
+} ORDER BY ?kind ?item

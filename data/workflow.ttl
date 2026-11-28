@@ -6,89 +6,62 @@
 @prefix ssn: <http://www.w3.org/ns/ssn/> .
 @prefix activity: <http://purl.org/for/activity#> .
 
-# Workflow Model
+# Workflow Model: in-frame setup
+#
+# Process only. The laminate stays in the gripper frame for the inspection, where a camera scans it from four angles.
+# Sensors and logged channels are not activities here; they are described as sensors with
+# for:hasRelevanceDuringActivity (see docs/observation-context.md). Inspection is a real observation step.
 
 ## Stamp Forming
 
 workflow:stampForming a wild:WorkflowModel ;
-    rdfs:label "Stamp Forming Workflow Model" ;
-    rdfs:comment "Workflow for the stamp forming process of a composite laminate." ;
+    rdfs:label "Stamp Forming Workflow Model (FoFa)" ;
+    rdfs:comment "Workflow for the stamp forming process of a composite laminate, with inspection in the gripper frame." ;
     wild:hasBehaviour activity:stampFormingFlow .
 
 # Workflow Behaviour
 
 ## Stamp Forming Flow
 
-activity:stampFormingFlow a wild:ParallelActivity ;
+activity:stampFormingFlow a wild:SequentialActivity ;
     ssn:implementedBy <system/demonstrator#it> ;
     rdfs:label "Stamp Forming Behaviour" ;
-    rdfs:comment "The stamp forming activity combines gripping and gripper observations with the manufacturing and inspection sequence in parallel." ;
-    wild:hasChildActivities ( activity:gripAndObserve activity:manufactureAndObserve ) ;
-    wild:hasChildActivity activity:gripAndObserve ;
-    wild:hasChildActivity activity:manufactureAndObserve .
+    rdfs:comment "The stamp forming activity loads the laminate, runs gripping in parallel with manufacturing and inspection, and unloads the formed laminate." ;
+    wild:hasChildActivities ( activity:load activity:run activity:unload ) ;
+    wild:hasChildActivity activity:load ;
+    wild:hasChildActivity activity:run ;
+    wild:hasChildActivity activity:unload .
 
 ## Composite Activities
 
-activity:gripAndObserve a wild:ParallelActivity ;
-    rdfs:label "Grip and observe" ;
-    rdfs:comment "The gripping and observation activity holds the laminate in place while observing the angle, force, and extension of each gripper in parallel." ;
-    wild:hasChildActivities ( activity:gripping activity:observeGripperAngle1 activity:observeGripperAngle2 activity:observeGripperAngle3 activity:observeGripperAngle4 activity:observeGripperAngle5 activity:observeGripperAngle6 activity:observeGripperAngle7 activity:observeGripperAngle8 activity:observeGripperForce1 activity:observeGripperForce2 activity:observeGripperForce3 activity:observeGripperForce4 activity:observeGripperForce5 activity:observeGripperForce6 activity:observeGripperForce7 activity:observeGripperForce8 activity:observeGripperExtension1 activity:observeGripperExtension2 activity:observeGripperExtension3 activity:observeGripperExtension4 activity:observeGripperExtension5 activity:observeGripperExtension6 activity:observeGripperExtension7 activity:observeGripperExtension8 ) ;
+activity:run a wild:ParallelActivity ;
+    rdfs:label "Run" ;
+    rdfs:comment "The run activity holds the laminate in the gripper frame while it is manufactured and inspected." ;
+    wild:hasChildActivities ( activity:gripping activity:manufacture ) ;
     wild:hasChildActivity activity:gripping ;
-    wild:hasChildActivity activity:observeGripperAngle1 ;
-    wild:hasChildActivity activity:observeGripperAngle2 ;
-    wild:hasChildActivity activity:observeGripperAngle3 ;
-    wild:hasChildActivity activity:observeGripperAngle4 ;
-    wild:hasChildActivity activity:observeGripperAngle5 ;
-    wild:hasChildActivity activity:observeGripperAngle6 ;
-    wild:hasChildActivity activity:observeGripperAngle7 ;
-    wild:hasChildActivity activity:observeGripperAngle8 ;
-    wild:hasChildActivity activity:observeGripperForce1 ;
-    wild:hasChildActivity activity:observeGripperForce2 ;
-    wild:hasChildActivity activity:observeGripperForce3 ;
-    wild:hasChildActivity activity:observeGripperForce4 ;
-    wild:hasChildActivity activity:observeGripperForce5 ;
-    wild:hasChildActivity activity:observeGripperForce6 ;
-    wild:hasChildActivity activity:observeGripperForce7 ;
-    wild:hasChildActivity activity:observeGripperForce8 ;
-    wild:hasChildActivity activity:observeGripperExtension1 ;
-    wild:hasChildActivity activity:observeGripperExtension2 ;
-    wild:hasChildActivity activity:observeGripperExtension3 ;
-    wild:hasChildActivity activity:observeGripperExtension4 ;
-    wild:hasChildActivity activity:observeGripperExtension5 ;
-    wild:hasChildActivity activity:observeGripperExtension6 ;
-    wild:hasChildActivity activity:observeGripperExtension7 ;
-    wild:hasChildActivity activity:observeGripperExtension8 .
+    wild:hasChildActivity activity:manufacture .
 
-activity:manufactureAndObserve a wild:SequentialActivity ;
-    rdfs:label "Manufacture and observe" ;
-    rdfs:comment "The manufacturing and observation activity sequences loading, transfer to the oven, heating with temperature observation, transfer to the press, pressing, transfer to inspection, inspection, transfer to unloading, and unloading." ;
-    wild:hasChildActivities ( activity:load activity:moveToOven activity:heatAndObserve activity:moveToPress activity:pressing activity:moveToInspection activity:inspection activity:moveToUnload activity:unload ) ;
-    wild:hasChildActivity activity:load ;
+activity:manufacture a wild:SequentialActivity ;
+    rdfs:label "Manufacture" ;
+    rdfs:comment "The manufacturing activity sequences transfer to the oven, heating, transfer to the press, pressing, transfer to inspection, inspection, and transfer to unloading." ;
+    wild:hasChildActivities ( activity:moveToOven activity:heating activity:moveToPress activity:pressing activity:moveToInspection activity:inspection activity:moveToUnload ) ;
     wild:hasChildActivity activity:moveToOven ;
-    wild:hasChildActivity activity:heatAndObserve ;
+    wild:hasChildActivity activity:heating ;
     wild:hasChildActivity activity:moveToPress ;
     wild:hasChildActivity activity:pressing ;
     wild:hasChildActivity activity:moveToInspection ;
-    wild:hasChildActivity activity:moveToUnload ;
-    wild:hasChildActivity activity:inspection;
-    wild:hasChildActivity activity:unload .
-
-activity:heatAndObserve a wild:ParallelActivity ;
-    rdfs:label "Heat and observe" ;
-    rdfs:comment "The heating and observation activity heats the laminate while observing its surface temperature in parallel." ;
-    wild:hasChildActivities ( activity:heating activity:observeLaminateSurfaceTemperature1 ) ;
-    wild:hasChildActivity activity:heating ;
-    wild:hasChildActivity activity:observeLaminateSurfaceTemperature1 .
+    wild:hasChildActivity activity:inspection ;
+    wild:hasChildActivity activity:moveToUnload .
 
 activity:inspection a wild:SequentialActivity ;
+    ssn:implementedBy <system/inspector/1#it> ;
     rdfs:label "Inspection" ;
-    rdfs:comment "The inspection activity involves assessing the formed laminates geometric surface." ;
+    rdfs:comment "The inspection activity scans the geometric surface of the formed laminate in the gripper frame from four angles." ;
     wild:hasChildActivities ( activity:observeLaminateShape1 activity:observeLaminateShape2 activity:observeLaminateShape3 activity:observeLaminateShape4 ) ;
     wild:hasChildActivity activity:observeLaminateShape1 ;
     wild:hasChildActivity activity:observeLaminateShape2 ;
     wild:hasChildActivity activity:observeLaminateShape3 ;
-    wild:hasChildActivity activity:observeLaminateShape4 ;
-    ssn:implementedBy <system/inspector/1#it> .
+    wild:hasChildActivity activity:observeLaminateShape4 .
 
 ## Atomic Activities
 
@@ -100,7 +73,7 @@ activity:load a wild:AtomicActivity ;
 
 activity:gripping a wild:AtomicActivity ;
     rdfs:label "Gripping" ;
-    rdfs:comment "The gripping activity involves the use of the gripper frame to hold the laminate in place throughout the whole process." ;
+    rdfs:comment "The gripping activity involves the use of the gripper frame to hold the laminate from loading until unloading, while it is moved, heated and pressed." ;
     ssn:implementedBy <system/frame/1#it> .
 
 activity:moveToOven a wild:AtomicActivity ;
@@ -123,140 +96,30 @@ activity:pressing a wild:AtomicActivity ;
 
 activity:moveToInspection a wild:AtomicActivity ;
     rdfs:label "Move to inspection" ;
-    rdfs:comment "The moving activity involves transfering the laminate from the press to the quality check." .
+    rdfs:comment "The moving activity involves transfering the laminate in the gripper frame from the press to the quality check." .
 
 activity:moveToUnload a wild:AtomicActivity ;
     rdfs:label "Move to unload" ;
-    rdfs:comment "The moving activity involves transfering the laminate from the quality check to the unload station." .
+    rdfs:comment "The moving activity involves transfering the laminate in the gripper frame from the quality check to the unload station." .
 
 activity:unload a wild:AtomicActivity ;
     rdfs:label "Unload" ;
-    rdfs:comment "The unloading activity involves the removal of the formed laminate from the gripper frame" .
+    rdfs:comment "The unloading activity involves the removal of the formed laminate from the gripper frame." .
 
-### Observation
-
-#### Gripper Angle
-
-activity:observeGripperAngle1 a wild:AtomicActivity ;
-    rdfs:label "Observe gripper 1 angle" ;
-    rdfs:comment "The observation activity measures the angle of gripper 1 during the stamp forming process." .
-
-activity:observeGripperAngle2 a wild:AtomicActivity ;
-    rdfs:label "Observe gripper 2 angle" ;
-    rdfs:comment "The observation activity measures the angle of gripper 2 during the stamp forming process." .
-
-activity:observeGripperAngle3 a wild:AtomicActivity ;
-    rdfs:label "Observe gripper 3 angle" ;
-    rdfs:comment "The observation activity measures the angle of gripper 3 during the stamp forming process." .
-
-activity:observeGripperAngle4 a wild:AtomicActivity ;
-    rdfs:label "Observe gripper 4 angle" ;
-    rdfs:comment "The observation activity measures the angle of gripper 4 during the stamp forming process." .
-
-activity:observeGripperAngle5 a wild:AtomicActivity ;
-    rdfs:label "Observe gripper 5 angle" ;
-    rdfs:comment "The observation activity measures the angle of gripper 5 during the stamp forming process." .
-
-activity:observeGripperAngle6 a wild:AtomicActivity ;
-    rdfs:label "Observe gripper 6 angle" ;
-    rdfs:comment "The observation activity measures the angle of gripper 6 during the stamp forming process." .
-
-activity:observeGripperAngle7 a wild:AtomicActivity ;
-    rdfs:label "Observe gripper 7 angle" ;
-    rdfs:comment "The observation activity measures the angle of gripper 7 during the stamp forming process." .
-
-activity:observeGripperAngle8 a wild:AtomicActivity ;
-    rdfs:label "Observe gripper 8 angle" ;
-    rdfs:comment "The observation activity measures the angle of gripper 8 during the stamp forming process." .
-
-#### Gripper Force
-
-activity:observeGripperForce1 a wild:AtomicActivity ;
-    rdfs:label "Observe gripper 1 force" ;
-    rdfs:comment "The observation activity measures the force of gripper 1 during the stamp forming process." .
-
-activity:observeGripperForce2 a wild:AtomicActivity ;
-    rdfs:label "Observe gripper 2 force" ;
-    rdfs:comment "The observation activity measures the force of gripper 2 during the stamp forming process." .
-
-activity:observeGripperForce3 a wild:AtomicActivity ;
-    rdfs:label "Observe gripper 3 force" ;
-    rdfs:comment "The observation activity measures the force of gripper 3 during the stamp forming process." .
-
-activity:observeGripperForce4 a wild:AtomicActivity ;
-    rdfs:label "Observe gripper 4 force" ;
-    rdfs:comment "The observation activity measures the force of gripper 4 during the stamp forming process." .
-
-activity:observeGripperForce5 a wild:AtomicActivity ;
-    rdfs:label "Observe gripper 5 force" ;
-    rdfs:comment "The observation activity measures the force of gripper 5 during the stamp forming process." .
-
-activity:observeGripperForce6 a wild:AtomicActivity ;
-    rdfs:label "Observe gripper 6 force" ;
-    rdfs:comment "The observation activity measures the force of gripper 6 during the stamp forming process." .
-
-activity:observeGripperForce7 a wild:AtomicActivity ;
-    rdfs:label "Observe gripper 7 force" ;
-    rdfs:comment "The observation activity measures the force of gripper 7 during the stamp forming process." .
-
-activity:observeGripperForce8 a wild:AtomicActivity ;
-    rdfs:label "Observe gripper 8 force" ;
-    rdfs:comment "The observation activity measures the force of gripper 8 during the stamp forming process." .
-
-#### Gripper Extension
-
-activity:observeGripperExtension1 a wild:AtomicActivity ;
-    rdfs:label "Observe gripper 1 extension" ;
-    rdfs:comment "The observation activity measures the extension of gripper 1 during the stamp forming process." .
-
-activity:observeGripperExtension2 a wild:AtomicActivity ;
-    rdfs:label "Observe gripper 2 extension" ;
-    rdfs:comment "The observation activity measures the extension of gripper 2 during the stamp forming process." .
-
-activity:observeGripperExtension3 a wild:AtomicActivity ;
-    rdfs:label "Observe gripper 3 extension" ;
-    rdfs:comment "The observation activity measures the extension of gripper 3 during the stamp forming process." .
-
-activity:observeGripperExtension4 a wild:AtomicActivity ;
-    rdfs:label "Observe gripper 4 extension" ;
-    rdfs:comment "The observation activity measures the extension of gripper 4 during the stamp forming process." .
-
-activity:observeGripperExtension5 a wild:AtomicActivity ;
-    rdfs:label "Observe gripper 5 extension" ;
-    rdfs:comment "The observation activity measures the extension of gripper 5 during the stamp forming process." .
-
-activity:observeGripperExtension6 a wild:AtomicActivity ;
-    rdfs:label "Observe gripper 6 extension" ;
-    rdfs:comment "The observation activity measures the extension of gripper 6 during the stamp forming process." .
-
-activity:observeGripperExtension7 a wild:AtomicActivity ;
-    rdfs:label "Observe gripper 7 extension" ;
-    rdfs:comment "The observation activity measures the extension of gripper 7 during the stamp forming process." .
-
-activity:observeGripperExtension8 a wild:AtomicActivity ;
-    rdfs:label "Observe gripper 8 extension" ;
-    rdfs:comment "The observation activity measures the extension of gripper 8 during the stamp forming process." .
-
-#### Temperature
-
-activity:observeLaminateSurfaceTemperature1 a wild:AtomicActivity ;
-    rdfs:label "Observe laminate surface temperature 1" ;
-    rdfs:comment "The observation activity measures the surface temperature of the laminate during heating." .
-
-#### Camera
+### Inspection
 
 activity:observeLaminateShape1 a wild:AtomicActivity ;
     rdfs:label "Observe laminate shape 1" ;
-    rdfs:comment "The observation activity captures the geometric surface of the formed laminate during inspection step 1." .
+    rdfs:comment "The observation activity captures the geometric surface of the formed laminate in the gripper frame with a camera, from angle 1 of 4." .
 
 activity:observeLaminateShape2 a wild:AtomicActivity ;
     rdfs:label "Observe laminate shape 2" ;
-    rdfs:comment "The observation activity captures the geometric surface of the formed laminate during inspection step 2." .
+    rdfs:comment "The observation activity captures the geometric surface of the formed laminate in the gripper frame with a camera, from angle 2 of 4." .
 
 activity:observeLaminateShape3 a wild:AtomicActivity ;
     rdfs:label "Observe laminate shape 3" ;
-    rdfs:comment "The observation activity captures the geometric surface of the formed laminate during inspection step 3." .
+    rdfs:comment "The observation activity captures the geometric surface of the formed laminate in the gripper frame with a camera, from angle 3 of 4." .
 
 activity:observeLaminateShape4 a wild:AtomicActivity ;
     rdfs:label "Observe laminate shape 4" ;
-    rdfs:comment "The observation activity captures the geometric surface of the formed laminate during inspection step 4." .
+    rdfs:comment "The observation activity captures the geometric surface of the formed laminate in the gripper frame with a camera, from angle 4 of 4." .

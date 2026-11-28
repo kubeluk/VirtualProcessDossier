@@ -1,0 +1,96 @@
+@base <http://purl.org/for/> .
+
+@prefix wild: <http://purl.org/wild/vocab#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix workflow: <http://purl.org/for/workflow#> .
+@prefix ssn: <http://www.w3.org/ns/ssn/> .
+@prefix activity: <http://purl.org/for/activity#> .
+
+# Workflow Model: ICT setup (example data, e.g. run aplus-37)
+#
+# Process only. The laminate is taken out of the gripper frame after pressing and then photographed once by hand.
+# Activities shared with workflow.ttl keep their URIs; composites that differ carry the Ict suffix. Sensors and logged
+# channels are not activities here; they are described as sensors with for:hasRelevanceDuringActivity
+# (see docs/observation-context.md).
+
+## Stamp Forming
+
+workflow:stampFormingIct a wild:WorkflowModel ;
+    rdfs:label "Stamp Forming Workflow Model (ICT)" ;
+    rdfs:comment "Workflow for the stamp forming process of a composite laminate, with a photo inspection after unloading." ;
+    wild:hasBehaviour activity:stampFormingFlowIct .
+
+# Workflow Behaviour
+
+## Stamp Forming Flow
+
+activity:stampFormingFlowIct a wild:SequentialActivity ;
+    ssn:implementedBy <system/ict#it> ;
+    rdfs:label "Stamp Forming Behaviour (ICT)" ;
+    rdfs:comment "The stamp forming activity loads the laminate, runs gripping in parallel with manufacturing, unloads the formed laminate and photographs it." ;
+    wild:hasChildActivities ( activity:load activity:runIct activity:unload activity:photographLaminate ) ;
+    wild:hasChildActivity activity:load ;
+    wild:hasChildActivity activity:runIct ;
+    wild:hasChildActivity activity:unload ;
+    wild:hasChildActivity activity:photographLaminate .
+
+## Composite Activities
+
+activity:runIct a wild:ParallelActivity ;
+    rdfs:label "Run (ICT)" ;
+    rdfs:comment "The run activity holds the laminate in the gripper frame while it is manufactured." ;
+    wild:hasChildActivities ( activity:gripping activity:manufactureIct ) ;
+    wild:hasChildActivity activity:gripping ;
+    wild:hasChildActivity activity:manufactureIct .
+
+# To be confirmed: in run aplus-37 gripping ends at 168.26 s, about 3 s after pressing (165.16 s). Whether a step
+# (opening the press, leaving the press) lies in between is open.
+activity:manufactureIct a wild:SequentialActivity ;
+    rdfs:label "Manufacture (ICT)" ;
+    rdfs:comment "The manufacturing activity sequences transfer to the oven, heating, transfer to the press and pressing." ;
+    wild:hasChildActivities ( activity:moveToOven activity:heating activity:moveToPress activity:pressing ) ;
+    wild:hasChildActivity activity:moveToOven ;
+    wild:hasChildActivity activity:heating ;
+    wild:hasChildActivity activity:moveToPress ;
+    wild:hasChildActivity activity:pressing .
+
+## Atomic Activities
+
+### Actuation
+
+activity:load a wild:AtomicActivity ;
+    rdfs:label "Load sheet" ;
+    rdfs:comment "The loading activity involves placing a laminate into the gripper frame." .
+
+activity:gripping a wild:AtomicActivity ;
+    rdfs:label "Gripping" ;
+    rdfs:comment "The gripping activity involves the use of the gripper frame to hold the laminate from loading until unloading, while it is moved, heated and pressed." ;
+    ssn:implementedBy <system/frame/1#it> .
+
+activity:moveToOven a wild:AtomicActivity ;
+    rdfs:label "Move to oven" ;
+    rdfs:comment "The moving activity involves transfering the laminate from the loading station to the oven." .
+
+activity:heating a wild:AtomicActivity ;
+    rdfs:label "Heating" ;
+    rdfs:comment "The heating activity involves the use of the IR oven to heat the laminate to the desired temperature." ;
+    ssn:implementedBy <system/oven/1#it> .
+
+activity:moveToPress a wild:AtomicActivity ;
+    rdfs:label "Move to press" ;
+    rdfs:comment "The moving activity involves transfering the laminate from the oven to the press." .
+
+activity:pressing a wild:AtomicActivity ;
+    rdfs:label "Pressing" ;
+    rdfs:comment "The pressing activity involves the use of the press to shape the laminate." ;
+    ssn:implementedBy <system/press/1#it> .
+
+activity:unload a wild:AtomicActivity ;
+    rdfs:label "Unload" ;
+    rdfs:comment "The unloading activity involves the removal of the formed laminate from the gripper frame." .
+
+### Inspection
+
+activity:photographLaminate a wild:AtomicActivity ;
+    rdfs:label "Photograph laminate" ;
+    rdfs:comment "The inspection activity takes one photo of the formed laminate after it has been removed from the gripper frame." .

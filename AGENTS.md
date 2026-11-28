@@ -9,9 +9,11 @@ Virtual Process Dossier is a Vue 3/TypeScript UI backed by an RDF store (Apache 
 - `src/domain/`: RDF terms, workflow initialization, laminate logic, and validation.
 - `src/services/repository.ts`: SPARQL queries and guarded writes.
 - `src/components/`, `src/views/`: reusable UI and routed pages; `src/stores/` holds Pinia state.
-- `src/assets/`: styles; `public/example-data/`: downloadable synthetic files.
-- `data/`: authoritative Turtle models, SHACL shapes, query templates, and documentation.
-- `scripts/seed.ts`: validated startup seeding; `tests/`: unit, component, and integration suites.
+- `src/assets/`: styles.
+- `data/`: authoritative Turtle models and SHACL shapes; one folder per run in `data/demo-runs/`.
+- `docs/`: competency questions, modelling decisions, redesign plan, manual UI checks.
+- `queries/`: SPARQL for the competency questions (`queries/run.sh`, results in `queries/results.txt`).
+- `scripts/seed.ts`: validated startup seeding; `scripts/export-bundle.ts`: export for a manual dataset load; `tests/`: unit, component, and integration suites.
 
 ## Build, Test, and Development Commands
 
@@ -35,36 +37,37 @@ Use Vue 3 Composition API with `<script setup lang="ts">` and strict TypeScript,
 
 Use Vitest; component tests use Vue Test Utils and jsdom. Name tests `*.spec.ts` under `tests/unit/`, `tests/components/`, or `tests/integration/`. No numeric coverage threshold is configured; cover changed behavior and RDF contracts.
 
-For integration tests, start the isolated backend with `docker compose -p vpd-tests -f docker-compose.test.yml up -d`, then run `npm run test:integration`. It uses Fuseki on `:3330` and temporary datasets. Browser checks are user-performed; follow `data/docs/ui-verification.md` and do not add or run automated browser suites.
+For integration tests, start the isolated backend with `docker compose -p vpd-tests -f docker-compose.test.yml up -d`, then run `npm run test:integration`. It uses Fuseki on `:3330` and temporary datasets. Browser checks are user-performed; follow `docs/ui-verification.md` and do not add or run automated browser suites.
 
 ## Commit & Pull Request Guidelines
 
 History favors short imperative subjects, such as `Add laminate CRUD UI with defaults and template copies`, without mandatory prefixes. Keep commits focused. PRs should explain behavior changes, list validation results, link relevant issues, and include screenshots for UI changes.
 
+## Deployment Contract
+
+Keep the server deployment plug-and-play (see `docs/redesign-plan.md`): `npm run build` writes `dist/`; the browser calls only relative `/sparql` and `/update`; history routing from `/`; no `VITE_` backend URLs or credentials. Do not change `Dockerfile`, `nginx.conf`, `docker/ui-entrypoint.sh`, `docker-compose.deploy.yml` or `.env.deploy.example`. Keep `package-lock.json` in sync. `vue-tsc --build` also type-checks `scripts/` and `tests/`, so the Docker build fails on any type error there. Keep the `/id/laminate/:id` entry route and its redirect to `/laminate?uri=…`: PURL redirects and printed QR codes depend on it.
+
 ## Domain & Configuration Safeguards
 
-The RDF model in `data` is fixed. Read its current Turtle, shapes, documentation, and query templates before changing domain behavior. Earlier models using separate output samples, direct dataset-to-run provenance, or completed-run registration are obsolete.
+The RDF model in `data/` is authoritative. Read its Turtle, shapes, `docs/observation-context.md` and `docs/competency-questions.md` before changing domain behaviour. Earlier models (`for:workflowInitialization`, parameter plans, planned versus used settings, observation activities in the workflow, `wild:inWorkflowInstance` on observations) are obsolete.
 
 Never automatically clear, migrate, or reseed nonempty application data. Use `.env.example`; keep Fuseki credentials server-side, outside `VITE_` variables.
 
 ## Domain Contract
 
-- Initialize one workflow instance and only the five composite activity instances with `wild:initialized`. The shop-floor system creates the 38 atomic activity instances, including 29 observation activities. The model retains all 43 nodes.
-- Link the laminate with `for:workflowInitialization/for:laminate`.
-- Link the three planned parameter plans only through the run's `for:workflowInitialization/for:parameterization/prov:hadMember` collection. The shop-floor system creates atomic activity instances and attaches independently recorded used plans through `prov:qualifiedAssociation/prov:hadPlan`; no `for:initialization` or `for:initialized` links are required.
-- Mold temperatures replace redundant heater targets. Keep planned settings distinct from used settings, and copy only the planned settings into new runs. Never fill missing execution values from defaults or planned values.
-- Preserve exact namespaces, quantity types, units, component identities, and ordered RDF lists.
-- Never fabricate execution timestamps, completed states, observation metadata, execution associations, or a separate physical output part.
-- Read dataset context through `prov:wasGeneratedBy` → observation → `wild:inWorkflowInstance`.
-- The explicit mapping in `src/domain/expectations.ts` is demonstrator configuration, not recorded observation metadata.
-- Parameter shapes are targetless: validate each plan against its equipment shape explicitly. Laminate shapes include SHACL-SPARQL.
-- New run identities and plan identities are fresh; repeated submission of one draft is guarded and verifies the saved settings.
-- Seed only the reference files listed in `scripts/seed.ts`. Each seeded workflow instance has a single state.
+- A run is a `wild:WorkflowInstance` (`wild:workflowInstanceOf` a workflow model) with `dcterms:identifier` (trial), `dcterms:date`, `dcterms:isPartOf` a study (`prov:Plan`, part of a campaign), and `prov:wasDerivedFrom` its journal.
+- Activity instances (`wild:inWorkflowInstance`, `wild:activityInstanceOf`) carry the given `prov:startedAtTime`/`prov:endedAtTime`. Never fabricate or fill missing times or states.
+- Settings are `for:Setting` with `for:parameter` (`param:` = `http://purl.org/for/param#`), `prov:used` by the activity instance they apply to; per-gripper settings name `for:gripper` and `for:referencePoint`; profiles are ordered `for:profile` lists. Preserve exact namespaces, units and list order.
+- The laminate is `prov:used` by the `activity:load` instance. The laminate pattern uses `parameter:` = `http://purl.org/for/parameter#`; needle points have `for:x`/`for:y`.
+- Channel datasets are `sosa:hasResult` of observations that are `dcterms:isPartOf` the run and `sosa:madeBySensor` a sensor. A sensor's `for:hasRelevanceDuringActivity` names the workflow activity whose window is of interest; compute the slice from that activity's instance in the same run, never store it. Channels without a sensor stay visible as such.
+- Provenance follows `prov:wasDerivedFrom`/`prov:hadPrimarySource` and `dcterms:source` (journal cells).
+- The UI is read-only for now. Keep the write path (`update`, `guardedInsert`, `validateGraph`) for upcoming writers: validate a new graph against `data/shapes.ttl` before any write; new identities are fresh and repeated submissions are guarded.
+- Seed every Turtle file below `data/` only into an empty dataset. Each seeded run has a single state; a laminate is used by at most one run.
 
 ## User Flows
 
-The landing page is a context overview. The primary areas are production runs, laminates, datasets, and equipment. Process definitions and arbitrary entity metadata are linked detail views.
+The landing page is a context overview with entry points for the competency questions. The primary areas are runs, datasets, laminates, the measurement setup and workflows.
 
-Run preparation is defaults/copy → identity and confirmed laminate → machine settings → review and initialize. Retain drafts in session storage. The demonstrator owns subsequent execution updates. Saved records are read-only.
+A run page shows the workflow timeline (step times in seconds from the start of logging), the selected step with its machine, settings and the data of interest cut to its window, and tabs for all settings, the laminate, all datasets, and provenance. A dataset page shows what it observes (CQ6), its run, step window, laminate and step settings (CQ7), and where it comes from (CQ10). The dataset list filters by recording context (CQ9). Filters and selections live in the URL.
 
 Use progressive disclosure and readable labels. Preserve missing context explicitly. Expose full metadata through entity links and nested disclosures rather than a SPARQL editor.

@@ -1,0 +1,32 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+PREFIX wild: <http://purl.org/wild/vocab#>
+PREFIX for: <http://purl.org/for/terms#>
+PREFIX vpd: <http://purl.org/for/vpd#>
+PREFIX activity: <http://purl.org/for/activity#>
+PREFIX param: <http://purl.org/for/param#>
+PREFIX parameter: <http://purl.org/for/parameter#>
+PREFIX property: <http://purl.org/for/property#>
+PREFIX quantitykind: <http://qudt.org/vocab/quantitykind/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+# CQ4: Which laminate went into run R, and what is it made of? Part 2: layup and plies, in stack order.
+# Film plies: fibre mass fraction 0, no fibre type, no orientation.
+SELECT ?layup ?ply ?polymer ?fiberType ?fiberMassFraction ?orientation WHERE {
+  ?load wild:inWorkflowInstance <http://purl.org/for/workflow/instance/aplus-37#it> ; prov:used ?lam .
+  ?lam a for:Laminate ; prov:wasDerivedFrom ?l .
+  ?l a for:Layup ; rdfs:label ?layup ; parameter:tapeStack ?stack ; prov:qualifiedDerivation ?der .
+  ?der prov:entity ?tape .
+  { SELECT ?stack ?tape (COUNT(?cell) AS ?ply) WHERE {
+      ?stack rdf:rest* ?cell . ?cell rdf:rest* ?tail . ?tail rdf:first ?tape .
+    } GROUP BY ?stack ?tape }
+  ?tape parameter:polymer ?polymer ; parameter:hasFiberMassFraction/qudt:value ?fiberMassFraction .
+  OPTIONAL { ?tape parameter:fiberType ?fiberType }
+  OPTIONAL { ?der parameter:fiberOrientation/qudt:value ?orientation }
+} ORDER BY ?ply
