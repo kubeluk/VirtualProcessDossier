@@ -49,6 +49,20 @@ describe('EquipmentView', () => {
       'Gripper extension · 8 sensors',
       'Gripper force · 8 sensors',
     ])
-    expect(groups[2]!.find('li').text()).toContain('Kraft 1 [N]')
+    const first = groups[2]!.find('li').text()
+    expect(first).toContain('Gripper 1 force sensor')
+    // Channel headers are machine-export detail, not shown to process engineers.
+    expect(first).not.toContain('Kraft 1 [N]')
+  })
+
+  it('hides the channel header on a sensor page', async () => {
+    const { wrapper } = await mountView(
+      EquipmentView,
+      { uri: FOR + 'system/frame/1#kraft-1' },
+      '/equipment',
+    )
+    expect(wrapper.find('h1').text()).toBe('Gripper 1 force sensor')
+    expect(wrapper.find('.page-head').text()).not.toContain('Kraft 1 [N]')
+    expect(wrapper.find('dl.facts').text()).not.toContain('Channel header')
   })
 })

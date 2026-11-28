@@ -128,12 +128,7 @@ const allSensors = (node: SystemNode): string[] => [
       <template #empty>Equipment not found.</template>
       <div class="page-head">
         <div>
-          <p class="eyebrow">
-            {{ isSensor ? 'Sensor' : 'Machine'
-            }}<template v-if="value(g, uri, NS.dct + 'identifier')">
-              · {{ value(g, uri, NS.dct + 'identifier') }}</template
-            >
-          </p>
+          <p class="eyebrow">{{ isSensor ? 'Sensor' : 'Machine' }}</p>
           <h1>{{ label(g, uri) }}</h1>
           <p v-if="value(g, uri, NS.rdfs + 'comment')" class="lede">
             {{ value(g, uri, NS.rdfs + 'comment') }}
@@ -163,10 +158,6 @@ const allSensors = (node: SystemNode): string[] => [
                   ><WindowChip :activity="a" :label="label(g, a)"
                 /></RouterLink>
                 <span v-if="!relevance(uri).length" class="not-recorded">Not stated</span>
-              </dd>
-              <dt>Channel header</dt>
-              <dd>
-                <span class="chip">{{ value(g, uri, NS.dct + 'identifier') || '–' }}</span>
               </dd>
             </template>
             <template v-else>

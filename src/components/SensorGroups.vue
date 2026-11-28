@@ -61,9 +61,6 @@ const shared = computed(() =>
         <ul class="link-list">
           <li v-for="s in group.sensors" :key="s">
             <EntityLink :uri="s" :graph="graph" kind="equipment" />
-            <span v-if="value(graph, s, NS.dct + 'identifier')" class="chip">{{
-              value(graph, s, NS.dct + 'identifier')
-            }}</span>
             <template v-if="!shared && !group.steps">
               <WindowChip
                 v-for="a in relevance(s)"

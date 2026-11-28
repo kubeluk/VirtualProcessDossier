@@ -156,12 +156,6 @@ const resolution = computed(
           <dt>Sensor</dt>
           <dd>
             <EntityLink :uri="channel.sensor" :graph="g" kind="equipment" />
-            <span
-              v-if="value(g, channel.sensor, NS.dct + 'identifier')"
-              class="chip"
-              title="Channel header"
-              >{{ value(g, channel.sensor, NS.dct + 'identifier') }}</span
-            >
           </dd>
           <dt>Hosted by</dt>
           <dd>
