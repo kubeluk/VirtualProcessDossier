@@ -273,8 +273,58 @@ th.num {
   color: var(--muted);
   display: flex;
   justify-content: space-between;
-  gap: 12px;
+  align-items: center;
+  gap: 12px 32px;
   flex-wrap: wrap;
+}
+.footer-title small {
+  display: block;
+  font-size: 0.75rem;
+}
+.footer-logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 28px;
+}
+.logo-caption {
+  margin: 0 0 6px;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.logo-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 36px;
+}
+.footer-logo {
+  display: inline-flex;
+  align-items: center;
+}
+.footer-logo img {
+  display: block;
+  width: auto;
+  height: 26px;
+}
+.footer-logo.mature-ai img {
+  height: 40px;
+  margin: -2px -4px;
+}
+.footer-logo.dfg img {
+  height: 20px;
+  mix-blend-mode: multiply;
+}
+.footer-logo.kit img {
+  height: 32px;
+}
+.footer-logo.fraunhofer img {
+  height: 24px;
+}
+a.footer-logo:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 /* Page structure */
@@ -1113,6 +1163,10 @@ details > summary {
   .footer {
     padding-left: 16px;
     padding-right: 16px;
+  }
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
   }
   .grid.two,
   .grid.three {

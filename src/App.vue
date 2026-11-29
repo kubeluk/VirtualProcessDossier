@@ -2,6 +2,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { useKnowledgeStore } from './stores/knowledge'
+import SiteFooter from './components/SiteFooter.vue'
 const route = useRoute(),
   knowledge = useKnowledgeStore(),
   connectionError = ref(''),
@@ -86,9 +87,7 @@ const status = computed(() =>
         </div>
         <RouterView />
       </main>
-      <footer class="footer">
-        <span>Virtual Process Dossier</span><span>Run context · Data in context</span>
-      </footer>
+      <SiteFooter />
     </div>
   </div>
 </template>
