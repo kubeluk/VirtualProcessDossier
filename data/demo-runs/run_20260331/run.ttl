@@ -45,9 +45,9 @@
 
 <study/demo-verzug-temperaturabhaengig#it> a prov:Plan ;
     rdfs:label "Verzug Temperaturabhängig"@de , "Temperature-dependent warpage"@en ;
-    dcterms:isPartOf <campaign/ki-for-demo#it> .
+    dcterms:isPartOf <campaign/ki-for-2026-01#it> .
 
-<campaign/ki-for-demo#it> rdfs:label "KI-FOR Demo"@de , "KI-FOR demo campaign"@en .
+<campaign/ki-for-2026-01#it> rdfs:label "KI-FOR Kampagne 2026 01"@de , "KI-FOR campaign 2026-01"@en .
 
 ### Journal Measurements
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { BASE, NS, label, objects, value } from '../../src/domain/rdf'
+import { BASE, NS, label, objects, typed, value } from '../../src/domain/rdf'
 import {
   datasetRun,
   datasetsOfStep,
@@ -31,6 +31,21 @@ describe('run context of aplus-37', () => {
     expect(label(g, campaign)).toBe('KI-FOR campaign 2026-01')
     expect(runLaminate(g, run)).toBe(exampleLaminate)
     expect(value(g, exampleLaminate, NS.dct + 'identifier')).toBe('70F_1.1')
+  })
+
+  it('CQ1: spring runs belong to campaign 2026-01, September runs to 2026-02', async () => {
+    const g = await dataGraph()
+    const runs = typed(g, NS.wild + 'WorkflowInstance').map((t) => t.value)
+    expect(runs).toHaveLength(11)
+    const byCampaign = runs.map((r) => [
+      value(g, r, NS.dct + 'date').slice(0, 7),
+      label(g, runStudy(g, r).campaign),
+    ])
+    for (const [month, campaign] of byCampaign)
+      expect(campaign).toBe(
+        month === '2026-09' ? 'KI-FOR campaign 2026-02' : 'KI-FOR campaign 2026-01',
+      )
+    expect(byCampaign.filter(([, c]) => c === 'KI-FOR campaign 2026-02')).toHaveLength(4)
   })
 
   it('CQ2: workflow composition and step times relative to the start of logging', async () => {

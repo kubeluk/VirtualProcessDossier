@@ -57,7 +57,7 @@ describe('competency questions against Fuseki', () => {
     expect(example).toMatchObject({
       trial: '115',
       studyLabel: 'Umformstudie Laminataufbau',
-      campaignLabel: 'KI-FOR Kampagne 2026 01',
+      campaignLabel: 'KI-FOR campaign 2026-01',
       panel: '70F_1.1',
       material: 'A+ PA6-GF70 & Folie',
       datasetCount: 58,

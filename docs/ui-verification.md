@@ -23,7 +23,7 @@ The repository test checks that every read goes to `/sparql` and that the kept w
 
 The user performs browser testing; no automated end-to-end suite is included.
 
-1. Start a fresh development stack (`docker compose down -v && docker compose up --build`) and confirm the overview shows 11 runs, 11 laminates, 45 sensors, the campaigns *KI-FOR Kampagne 2026 01* and *KI-FOR Demo*, and their studies.
+1. Start a fresh development stack (`docker compose down -v && docker compose up --build`) and confirm the overview shows 11 runs, 11 laminates, 45 sensors, the campaigns *KI-FOR campaign 2026-01* (7 runs) and *KI-FOR campaign 2026-02* (4 runs), and their studies.
 2. Open **What happened in a run?** (trial 115). Check the header (date, study, laminate 70F_1.1, workflow, 58 datasets). On the timeline, the bars must match CQ2; Load, Unload and Photograph laminate show *No times recorded*.
 3. Click each timed step. Heating shows the IR oven, 280/280 °C, holding time 10 s and zone powers; pressing shows 1000 kN, the closing profile (expand its five points) and the eleven press channels; gripping shows tension, rework force, the gripper-frame plot with grippers 1–8 at ±110 mm and the eight needle points. The URL keeps the step; reload and navigate back.
 4. Open the *Settings*, *Laminate* and *Data* tabs. Data groups channels by IR oven, press and gripper frame and lists the 13 channels without a sensor separately. No page shows journal cells (`aktuell!…`), a Source column, the journal (xlsx) or the source export (txt).
