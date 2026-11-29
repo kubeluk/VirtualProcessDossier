@@ -71,8 +71,8 @@
 # for now; sosa:Actuator is an alternative. dcterms:identifier is the export header.
 
 <system/press/1#p-kav> a sosa:Sensor ;
-    rdfs:label "Cavity pressure sensor (P Kav)" ;
-    rdfs:comment "Pressure in the press tool cavity ('Kav'); measuring point and gauge or absolute reference to be confirmed." ;
+    rdfs:label "Cavity pressure sensor" ;
+    rdfs:comment "Pressure in the press tool cavity." ;
     dcterms:identifier "P Kav [bar]" ;
     sosa:isHostedBy <system/press/1#it> ;
     sosa:observes property:cavityPressure ;
@@ -80,7 +80,6 @@
 
 <system/press/1#wsez> a sosa:Sensor ;
     rdfs:label "Press position WSEZ" ;
-    rdfs:comment "Meaning of WSEZ and relation to SEZ to be confirmed." ;
     dcterms:identifier "WSEZ [mm]" ;
     sosa:isHostedBy <system/press/1#it> ;
     sosa:observes property:pressPosition ;
@@ -88,7 +87,6 @@
 
 <system/press/1#wsp> a sosa:Sensor ;
     rdfs:label "Press position WSP" ;
-    rdfs:comment "Meaning of WSP and relation to SP 1–4 to be confirmed." ;
     dcterms:identifier "WSP [mm]" ;
     sosa:isHostedBy <system/press/1#it> ;
     sosa:observes property:pressPosition ;
@@ -96,7 +94,6 @@
 
 <system/press/1#sp-1> a sosa:Sensor ;
     rdfs:label "Press position SP 1" ;
-    rdfs:comment "Meaning of SP and location of point 1 to be confirmed." ;
     dcterms:identifier "SP 1 [mm]" ;
     sosa:isHostedBy <system/press/1#it> ;
     sosa:observes property:pressPosition ;
@@ -104,7 +101,6 @@
 
 <system/press/1#sp-2> a sosa:Sensor ;
     rdfs:label "Press position SP 2" ;
-    rdfs:comment "Meaning of SP and location of point 2 to be confirmed." ;
     dcterms:identifier "SP 2 [mm]" ;
     sosa:isHostedBy <system/press/1#it> ;
     sosa:observes property:pressPosition ;
@@ -112,7 +108,6 @@
 
 <system/press/1#sp-3> a sosa:Sensor ;
     rdfs:label "Press position SP 3" ;
-    rdfs:comment "Meaning of SP and location of point 3 to be confirmed." ;
     dcterms:identifier "SP 3 [mm]" ;
     sosa:isHostedBy <system/press/1#it> ;
     sosa:observes property:pressPosition ;
@@ -120,15 +115,13 @@
 
 <system/press/1#sp-4> a sosa:Sensor ;
     rdfs:label "Press position SP 4" ;
-    rdfs:comment "Meaning of SP and location of point 4 to be confirmed." ;
     dcterms:identifier "SP 4 [mm]" ;
     sosa:isHostedBy <system/press/1#it> ;
     sosa:observes property:pressPosition ;
     for:hasRelevanceDuringActivity activity:pressing .
 
 <system/press/1#f-netto> a sosa:Sensor ;
-    rdfs:label "Press net force (F Netto)" ;
-    rdfs:comment "Terms of the net force calculation to be confirmed." ;
+    rdfs:label "Press net force" ;
     dcterms:identifier "F Netto [kN]" ;
     sosa:isHostedBy <system/press/1#it> ;
     sosa:observes property:pressForce ;
@@ -136,7 +129,6 @@
 
 <system/press/1#f-pll> a sosa:Sensor ;
     rdfs:label "Press force PLL" ;
-    rdfs:comment "Meaning of PLL and point of action to be confirmed." ;
     dcterms:identifier "F PLL [kN]" ;
     sosa:isHostedBy <system/press/1#it> ;
     sosa:observes property:pressForce ;
@@ -144,7 +136,6 @@
 
 <system/press/1#f-az> a sosa:Sensor ;
     rdfs:label "Press force AZ" ;
-    rdfs:comment "Meaning of AZ and point of action to be confirmed." ;
     dcterms:identifier "F AZ [kN]" ;
     sosa:isHostedBy <system/press/1#it> ;
     sosa:observes property:pressForce ;
@@ -152,23 +143,22 @@
 
 <system/press/1#sez> a sosa:Sensor ;
     rdfs:label "Press position SEZ" ;
-    rdfs:comment "Meaning of SEZ, moving part and zero reference to be confirmed." ;
     dcterms:identifier "SEZ [mm]" ;
     sosa:isHostedBy <system/press/1#it> ;
     sosa:observes property:pressPosition ;
     for:hasRelevanceDuringActivity activity:pressing .
 
 <system/oven/1#t-o> a sosa:Sensor ;
-    rdfs:label "Laminate top surface temperature sensor (T O)" ;
-    rdfs:comment "Upper surface of the laminate in the IR oven; sensor (pyrometer assumed) to be confirmed. Outside heating it sees the empty oven." ;
+    rdfs:label "Laminate top surface temperature sensor" ;
+    rdfs:comment "Upper surface of the laminate in the IR oven. Outside heating it sees the empty oven." ;
     dcterms:identifier "T O [°C]" ;
     sosa:isHostedBy <system/oven/1#it> ;
     sosa:observes property:laminateTopSurfaceTemperature ;
     for:hasRelevanceDuringActivity activity:heating .
 
 <system/oven/1#t-u> a sosa:Sensor ;
-    rdfs:label "Laminate bottom surface temperature sensor (T U)" ;
-    rdfs:comment "Lower surface of the laminate in the IR oven; sensor (pyrometer assumed) to be confirmed. Outside heating it sees the empty oven." ;
+    rdfs:label "Laminate bottom surface temperature sensor" ;
+    rdfs:comment "Lower surface of the laminate in the IR oven. Outside heating it sees the empty oven." ;
     dcterms:identifier "T U [°C]" ;
     sosa:isHostedBy <system/oven/1#it> ;
     sosa:observes property:laminateBottomSurfaceTemperature ;
@@ -176,7 +166,7 @@
 
 <system/oven/1#zone-1> a sosa:Sensor ;
     rdfs:label "Heating zone 1 power output" ;
-    rdfs:comment "Controller output, described as a sensor. Controller output of heating zone 1; mapping of the zone to IR fields and side to be confirmed." ;
+    rdfs:comment "Controller output of heating zone 1." ;
     dcterms:identifier "Zone 1 [%]" ;
     sosa:isHostedBy <system/oven/1#it> ;
     sosa:observes property:heaterPowerOutput ;
@@ -184,7 +174,7 @@
 
 <system/oven/1#zone-2> a sosa:Sensor ;
     rdfs:label "Heating zone 2 power output" ;
-    rdfs:comment "Controller output, described as a sensor. Controller output of heating zone 2; mapping of the zone to IR fields and side to be confirmed." ;
+    rdfs:comment "Controller output of heating zone 2." ;
     dcterms:identifier "Zone 2 [%]" ;
     sosa:isHostedBy <system/oven/1#it> ;
     sosa:observes property:heaterPowerOutput ;
@@ -192,7 +182,7 @@
 
 <system/oven/1#zone-3> a sosa:Sensor ;
     rdfs:label "Heating zone 3 power output" ;
-    rdfs:comment "Controller output, described as a sensor. Controller output of heating zone 3; mapping of the zone to IR fields and side to be confirmed." ;
+    rdfs:comment "Controller output of heating zone 3." ;
     dcterms:identifier "Zone 3 [%]" ;
     sosa:isHostedBy <system/oven/1#it> ;
     sosa:observes property:heaterPowerOutput ;
@@ -200,7 +190,7 @@
 
 <system/oven/1#zone-4> a sosa:Sensor ;
     rdfs:label "Heating zone 4 power output" ;
-    rdfs:comment "Controller output, described as a sensor. Controller output of heating zone 4; mapping of the zone to IR fields and side to be confirmed." ;
+    rdfs:comment "Controller output of heating zone 4." ;
     dcterms:identifier "Zone 4 [%]" ;
     sosa:isHostedBy <system/oven/1#it> ;
     sosa:observes property:heaterPowerOutput ;
@@ -208,7 +198,7 @@
 
 <system/oven/1#zone-5> a sosa:Sensor ;
     rdfs:label "Heating zone 5 power output" ;
-    rdfs:comment "Controller output, described as a sensor. Controller output of heating zone 5; mapping of the zone to IR fields and side to be confirmed." ;
+    rdfs:comment "Controller output of heating zone 5." ;
     dcterms:identifier "Zone 5 [%]" ;
     sosa:isHostedBy <system/oven/1#it> ;
     sosa:observes property:heaterPowerOutput ;
@@ -216,7 +206,7 @@
 
 <system/oven/1#zone-6> a sosa:Sensor ;
     rdfs:label "Heating zone 6 power output" ;
-    rdfs:comment "Controller output, described as a sensor. Controller output of heating zone 6; mapping of the zone to IR fields and side to be confirmed." ;
+    rdfs:comment "Controller output of heating zone 6." ;
     dcterms:identifier "Zone 6 [%]" ;
     sosa:isHostedBy <system/oven/1#it> ;
     sosa:observes property:heaterPowerOutput ;
@@ -224,7 +214,7 @@
 
 <system/oven/1#leistung-oben> a sosa:Sensor ;
     rdfs:label "Heater group power output top" ;
-    rdfs:comment "Controller output, described as a sensor. Controller output of the top heater group; relation to the zone outputs to be confirmed." ;
+    rdfs:comment "Controller output of the top heater group." ;
     dcterms:identifier "Leistung oben [%]" ;
     sosa:isHostedBy <system/oven/1#it> ;
     sosa:observes property:heaterPowerOutput ;
@@ -232,7 +222,7 @@
 
 <system/oven/1#leistung-unten> a sosa:Sensor ;
     rdfs:label "Heater group power output bottom" ;
-    rdfs:comment "Controller output, described as a sensor. Controller output of the bottom heater group; relation to the zone outputs to be confirmed." ;
+    rdfs:comment "Controller output of the bottom heater group." ;
     dcterms:identifier "Leistung unten [%]" ;
     sosa:isHostedBy <system/oven/1#it> ;
     sosa:observes property:heaterPowerOutput ;
@@ -240,7 +230,6 @@
 
 <system/frame/1#kraft-1> a sosa:Sensor ;
     rdfs:label "Gripper 1 force sensor" ;
-    rdfs:comment "Load direction and sign to be confirmed." ;
     dcterms:identifier "Kraft 1 [N]" ;
     sosa:isHostedBy <system/frame/1#gripper-1> ;
     sosa:observes property:gripperForce ;
@@ -248,7 +237,6 @@
 
 <system/frame/1#kraft-2> a sosa:Sensor ;
     rdfs:label "Gripper 2 force sensor" ;
-    rdfs:comment "Load direction and sign to be confirmed." ;
     dcterms:identifier "Kraft 2 [N]" ;
     sosa:isHostedBy <system/frame/1#gripper-2> ;
     sosa:observes property:gripperForce ;
@@ -256,7 +244,6 @@
 
 <system/frame/1#kraft-3> a sosa:Sensor ;
     rdfs:label "Gripper 3 force sensor" ;
-    rdfs:comment "Load direction and sign to be confirmed." ;
     dcterms:identifier "Kraft 3 [N]" ;
     sosa:isHostedBy <system/frame/1#gripper-3> ;
     sosa:observes property:gripperForce ;
@@ -264,7 +251,6 @@
 
 <system/frame/1#kraft-4> a sosa:Sensor ;
     rdfs:label "Gripper 4 force sensor" ;
-    rdfs:comment "Load direction and sign to be confirmed." ;
     dcterms:identifier "Kraft 4 [N]" ;
     sosa:isHostedBy <system/frame/1#gripper-4> ;
     sosa:observes property:gripperForce ;
@@ -272,7 +258,6 @@
 
 <system/frame/1#kraft-5> a sosa:Sensor ;
     rdfs:label "Gripper 5 force sensor" ;
-    rdfs:comment "Load direction and sign to be confirmed." ;
     dcterms:identifier "Kraft 5 [N]" ;
     sosa:isHostedBy <system/frame/1#gripper-5> ;
     sosa:observes property:gripperForce ;
@@ -280,7 +265,6 @@
 
 <system/frame/1#kraft-6> a sosa:Sensor ;
     rdfs:label "Gripper 6 force sensor" ;
-    rdfs:comment "Load direction and sign to be confirmed." ;
     dcterms:identifier "Kraft 6 [N]" ;
     sosa:isHostedBy <system/frame/1#gripper-6> ;
     sosa:observes property:gripperForce ;
@@ -288,7 +272,6 @@
 
 <system/frame/1#kraft-7> a sosa:Sensor ;
     rdfs:label "Gripper 7 force sensor" ;
-    rdfs:comment "Load direction and sign to be confirmed." ;
     dcterms:identifier "Kraft 7 [N]" ;
     sosa:isHostedBy <system/frame/1#gripper-7> ;
     sosa:observes property:gripperForce ;
@@ -296,7 +279,6 @@
 
 <system/frame/1#kraft-8> a sosa:Sensor ;
     rdfs:label "Gripper 8 force sensor" ;
-    rdfs:comment "Load direction and sign to be confirmed." ;
     dcterms:identifier "Kraft 8 [N]" ;
     sosa:isHostedBy <system/frame/1#gripper-8> ;
     sosa:observes property:gripperForce ;
@@ -304,7 +286,6 @@
 
 <system/frame/1#winkel-1> a sosa:Sensor ;
     rdfs:label "Gripper 1 angle sensor" ;
-    rdfs:comment "Zero position and positive rotation to be confirmed." ;
     dcterms:identifier "Winkel 1 [°]" ;
     sosa:isHostedBy <system/frame/1#gripper-1> ;
     sosa:observes property:gripperAngle ;
@@ -312,7 +293,6 @@
 
 <system/frame/1#winkel-2> a sosa:Sensor ;
     rdfs:label "Gripper 2 angle sensor" ;
-    rdfs:comment "Zero position and positive rotation to be confirmed." ;
     dcterms:identifier "Winkel 2 [°]" ;
     sosa:isHostedBy <system/frame/1#gripper-2> ;
     sosa:observes property:gripperAngle ;
@@ -320,7 +300,6 @@
 
 <system/frame/1#winkel-3> a sosa:Sensor ;
     rdfs:label "Gripper 3 angle sensor" ;
-    rdfs:comment "Zero position and positive rotation to be confirmed." ;
     dcterms:identifier "Winkel 3 [°]" ;
     sosa:isHostedBy <system/frame/1#gripper-3> ;
     sosa:observes property:gripperAngle ;
@@ -328,7 +307,6 @@
 
 <system/frame/1#winkel-4> a sosa:Sensor ;
     rdfs:label "Gripper 4 angle sensor" ;
-    rdfs:comment "Zero position and positive rotation to be confirmed." ;
     dcterms:identifier "Winkel 4 [°]" ;
     sosa:isHostedBy <system/frame/1#gripper-4> ;
     sosa:observes property:gripperAngle ;
@@ -336,7 +314,6 @@
 
 <system/frame/1#winkel-5> a sosa:Sensor ;
     rdfs:label "Gripper 5 angle sensor" ;
-    rdfs:comment "Zero position and positive rotation to be confirmed." ;
     dcterms:identifier "Winkel 5 [°]" ;
     sosa:isHostedBy <system/frame/1#gripper-5> ;
     sosa:observes property:gripperAngle ;
@@ -344,7 +321,6 @@
 
 <system/frame/1#winkel-6> a sosa:Sensor ;
     rdfs:label "Gripper 6 angle sensor" ;
-    rdfs:comment "Zero position and positive rotation to be confirmed." ;
     dcterms:identifier "Winkel 6 [°]" ;
     sosa:isHostedBy <system/frame/1#gripper-6> ;
     sosa:observes property:gripperAngle ;
@@ -352,7 +328,6 @@
 
 <system/frame/1#winkel-7> a sosa:Sensor ;
     rdfs:label "Gripper 7 angle sensor" ;
-    rdfs:comment "Zero position and positive rotation to be confirmed." ;
     dcterms:identifier "Winkel 7 [°]" ;
     sosa:isHostedBy <system/frame/1#gripper-7> ;
     sosa:observes property:gripperAngle ;
@@ -360,7 +335,6 @@
 
 <system/frame/1#winkel-8> a sosa:Sensor ;
     rdfs:label "Gripper 8 angle sensor" ;
-    rdfs:comment "Zero position and positive rotation to be confirmed." ;
     dcterms:identifier "Winkel 8 [°]" ;
     sosa:isHostedBy <system/frame/1#gripper-8> ;
     sosa:observes property:gripperAngle ;
@@ -368,7 +342,6 @@
 
 <system/frame/1#pos-1> a sosa:Sensor ;
     rdfs:label "Gripper 1 extension sensor" ;
-    rdfs:comment "Assumed to measure gripper extension; zero reference to be confirmed." ;
     dcterms:identifier "Pos. 1 [mm]" ;
     sosa:isHostedBy <system/frame/1#gripper-1> ;
     sosa:observes property:gripperExtension ;
@@ -376,7 +349,6 @@
 
 <system/frame/1#pos-2> a sosa:Sensor ;
     rdfs:label "Gripper 2 extension sensor" ;
-    rdfs:comment "Assumed to measure gripper extension; zero reference to be confirmed." ;
     dcterms:identifier "Pos. 2 [mm]" ;
     sosa:isHostedBy <system/frame/1#gripper-2> ;
     sosa:observes property:gripperExtension ;
@@ -384,7 +356,6 @@
 
 <system/frame/1#pos-3> a sosa:Sensor ;
     rdfs:label "Gripper 3 extension sensor" ;
-    rdfs:comment "Assumed to measure gripper extension; zero reference to be confirmed." ;
     dcterms:identifier "Pos. 3 [mm]" ;
     sosa:isHostedBy <system/frame/1#gripper-3> ;
     sosa:observes property:gripperExtension ;
@@ -392,7 +363,6 @@
 
 <system/frame/1#pos-4> a sosa:Sensor ;
     rdfs:label "Gripper 4 extension sensor" ;
-    rdfs:comment "Assumed to measure gripper extension; zero reference to be confirmed." ;
     dcterms:identifier "Pos. 4 [mm]" ;
     sosa:isHostedBy <system/frame/1#gripper-4> ;
     sosa:observes property:gripperExtension ;
@@ -400,7 +370,6 @@
 
 <system/frame/1#pos-5> a sosa:Sensor ;
     rdfs:label "Gripper 5 extension sensor" ;
-    rdfs:comment "Assumed to measure gripper extension; zero reference to be confirmed." ;
     dcterms:identifier "Pos. 5 [mm]" ;
     sosa:isHostedBy <system/frame/1#gripper-5> ;
     sosa:observes property:gripperExtension ;
@@ -408,7 +377,6 @@
 
 <system/frame/1#pos-6> a sosa:Sensor ;
     rdfs:label "Gripper 6 extension sensor" ;
-    rdfs:comment "Assumed to measure gripper extension; zero reference to be confirmed." ;
     dcterms:identifier "Pos. 6 [mm]" ;
     sosa:isHostedBy <system/frame/1#gripper-6> ;
     sosa:observes property:gripperExtension ;
@@ -416,7 +384,6 @@
 
 <system/frame/1#pos-7> a sosa:Sensor ;
     rdfs:label "Gripper 7 extension sensor" ;
-    rdfs:comment "Assumed to measure gripper extension; zero reference to be confirmed." ;
     dcterms:identifier "Pos. 7 [mm]" ;
     sosa:isHostedBy <system/frame/1#gripper-7> ;
     sosa:observes property:gripperExtension ;
@@ -424,7 +391,6 @@
 
 <system/frame/1#pos-8> a sosa:Sensor ;
     rdfs:label "Gripper 8 extension sensor" ;
-    rdfs:comment "Assumed to measure gripper extension; zero reference to be confirmed." ;
     dcterms:identifier "Pos. 8 [mm]" ;
     sosa:isHostedBy <system/frame/1#gripper-8> ;
     sosa:observes property:gripperExtension ;
@@ -436,4 +402,4 @@
 
 # The sides of the frame are those of the generic reference points in reference-points.ttl (gripperframe:).
 
-<system/frame/1#it> rdfs:comment "Right, left, top and bottom of this frame are as viewed from above, looking down onto the frame (see gripperframe: in reference-points.ttl). Which physical side of the frame is the right side is to be confirmed."@en .
+<system/frame/1#it> rdfs:comment "Right, left, top and bottom of this frame are as viewed from above, looking down onto the frame."@en .

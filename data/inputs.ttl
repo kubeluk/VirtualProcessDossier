@@ -49,37 +49,32 @@ activity:heating ssn:hasInput param:targetLaminateTemperatureTop ,
 param:toolConfiguration a ssn:Input ;
     rdfs:label "Tool configuration"@en ;
     rdfs:comment "Press tool; defines the part geometry."@en ;
-    rdfs:comment "Werkzeug für Presse (gibt Geometrie)"@de ;
     dcterms:source "Journal column H: TOOL Configuration" .
 
 param:gripperTensionHeating a ssn:Input ;
     rdfs:label "Gripper tension during heating"@en ;
-    rdfs:comment "Setpoint of the proportional valve while heating; translated into a pressure on the cylinders. Unit not stated in the journal."@en ;
-    rdfs:comment "Stellwert wird übersetzt in einen Druck auf die Zylinder Stellwert während Aufheizen"@de ;
+    rdfs:comment "Setpoint of the proportional valve while heating; translated into a pressure on the gripper cylinders."@en ;
     dcterms:source "Journal column N: Tension heating / Setpoint of proportional valve" .
 
 param:gripperTensionForming a ssn:Input ;
     rdfs:label "Gripper tension during forming"@en ;
-    rdfs:comment "Setpoint of the proportional valve while forming; translated into a pressure on the cylinders. Unit not stated in the journal."@en ;
-    rdfs:comment "Stellwert während Formen"@de ;
+    rdfs:comment "Setpoint of the proportional valve while forming; translated into a pressure on the gripper cylinders."@en ;
     dcterms:source "Journal column O: Tension forming / Setpoint of proportional valve" .
 
 param:gripperReworkForce a ssn:Input ;
     rdfs:label "Gripper rework force"@en ;
-    rdfs:comment "Setpoint of the proportional valve for the rework force. Unit not stated in the journal."@en ;
+    rdfs:comment "Setpoint of the proportional valve for the rework force."@en ;
     dcterms:source "Journal column P: Rework force / Setpoint of proportional valve" .
 
 param:gripperPosition a ssn:Input ;
     rdfs:label "Gripper positions"@en ;
-    rdfs:comment "Position of one gripper along its side of the gripper frame: signed distance from the middle of the side (for:referencePoint), positive towards the top on the right and left sides and to the right on the top and bottom sides; one setting per gripper (for:gripper). The journal gives one distance for all grippers (e.g. 110 mm), or the name of a configuration."@en ;
-    rdfs:comment "Wie Position der Greifer global beschreiben?? Symmetrielinie -> von dort aus 110mm nach außen Laminat pro Seite zwei Greifer"@de ;
+    rdfs:comment "Position of one gripper along its side of the gripper frame: signed distance from the middle of the side, positive towards the top on the right and left sides and towards the right on the top and bottom sides."@en ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "Journal column Q: Gripper positions" .
 
 param:remainingPressPath a ssn:Input ;
     rdfs:label "Remaining press path"@en ;
     rdfs:comment "Distance before the part thickness at which the press stops."@en ;
-    rdfs:comment "wie viel mm vor Bauteildicke soll Presse stehen bleiben?"@de ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "Journal column R: Remaining Press Path [mm]" .
 
@@ -97,96 +92,84 @@ param:moldTemperatureBottom a ssn:Input ;
 
 param:moldInletTemperatureTop a ssn:Input ;
     rdfs:label "Mold inlet temperature top"@en ;
-    rdfs:comment "Inlet temperature of the upper mold temperature control (read as a setting; to be confirmed)."@en ;
+    rdfs:comment "Inlet temperature of the upper mold temperature control."@en ;
     qudt:hasQuantityKind quantitykind:Temperature ;
     dcterms:source "Journal column U: Mold- Temperature / Inlet top [°C]" .
 
 param:moldInletTemperatureBottom a ssn:Input ;
     rdfs:label "Mold inlet temperature bottom"@en ;
-    rdfs:comment "Inlet temperature of the lower mold temperature control (read as a setting; to be confirmed)."@en ;
+    rdfs:comment "Inlet temperature of the lower mold temperature control."@en ;
     qudt:hasQuantityKind quantitykind:Temperature ;
     dcterms:source "Journal column V: Mold- Temperature / Inlet bottom [°C]" .
 
 param:targetLaminateTemperatureTop a ssn:Input ;
     rdfs:label "Temperature IR field top part"@en ;
     rdfs:comment "Target temperature the top pyrometer shall measure on the laminate surface."@en ;
-    rdfs:comment "Zieltemperatur die die beiden Pyrometer am Laminat messen sollen Welche Temperatur für oberes und unteres Heizfeld?"@de ;
     qudt:hasQuantityKind quantitykind:Temperature ;
     dcterms:source "Journal column Y: Temperature IR field / top part [°C]" .
 
 param:targetLaminateTemperatureBottom a ssn:Input ;
     rdfs:label "Temperature IR field bottom part"@en ;
     rdfs:comment "Target temperature the bottom pyrometer shall measure on the laminate surface."@en ;
-    rdfs:comment "Zieltemperatur die die beiden Pyrometer am Laminat messen sollen Welche Temperatur für oberes und unteres Heizfeld?"@de ;
     qudt:hasQuantityKind quantitykind:Temperature ;
     dcterms:source "Journal column Z: Temperature IR field / bottom part [°C]" .
 
 param:heatingZonePowerTopMiddle a ssn:Input ;
     rdfs:label "Heating zone power top part (middle)"@en ;
-    rdfs:comment "Power of the upper heating field per zone. Zone: middle."@en ;
-    rdfs:comment "Heizfeld hat drei Zonen"@de ;
+    rdfs:comment "Power of the middle zone of the upper heating field."@en ;
     qudt:hasQuantityKind quantitykind:DimensionlessRatio ;
     dcterms:source "Journal column AA: Heating zone control (power) / top part (middle, edge, corner) [%]" .
 
 param:heatingZonePowerTopEdge a ssn:Input ;
     rdfs:label "Heating zone power top part (edge)"@en ;
-    rdfs:comment "Power of the upper heating field per zone. Zone: edge."@en ;
-    rdfs:comment "Heizfeld hat drei Zonen"@de ;
+    rdfs:comment "Power of the edge zone of the upper heating field."@en ;
     qudt:hasQuantityKind quantitykind:DimensionlessRatio ;
     dcterms:source "Journal column AA: Heating zone control (power) / top part (middle, edge, corner) [%]" .
 
 param:heatingZonePowerTopCorner a ssn:Input ;
     rdfs:label "Heating zone power top part (corner)"@en ;
-    rdfs:comment "Power of the upper heating field per zone. Zone: corner."@en ;
-    rdfs:comment "Heizfeld hat drei Zonen"@de ;
+    rdfs:comment "Power of the corner zone of the upper heating field."@en ;
     qudt:hasQuantityKind quantitykind:DimensionlessRatio ;
     dcterms:source "Journal column AA: Heating zone control (power) / top part (middle, edge, corner) [%]" .
 
 param:heatingZonePowerBottomMiddle a ssn:Input ;
     rdfs:label "Heating zone power bottom part (middle)"@en ;
-    rdfs:comment "Power of the lower heating field per zone. Zone: middle."@en ;
-    rdfs:comment "Heizfeld hat drei Zonen"@de ;
+    rdfs:comment "Power of the middle zone of the lower heating field."@en ;
     qudt:hasQuantityKind quantitykind:DimensionlessRatio ;
     dcterms:source "Journal column AB: Heating zone control (power) / bottom part (middle, edge, corner) [%]" .
 
 param:heatingZonePowerBottomEdge a ssn:Input ;
     rdfs:label "Heating zone power bottom part (edge)"@en ;
-    rdfs:comment "Power of the lower heating field per zone. Zone: edge."@en ;
-    rdfs:comment "Heizfeld hat drei Zonen"@de ;
+    rdfs:comment "Power of the edge zone of the lower heating field."@en ;
     qudt:hasQuantityKind quantitykind:DimensionlessRatio ;
     dcterms:source "Journal column AB: Heating zone control (power) / bottom part (middle, edge, corner) [%]" .
 
 param:heatingZonePowerBottomCorner a ssn:Input ;
     rdfs:label "Heating zone power bottom part (corner)"@en ;
-    rdfs:comment "Power of the lower heating field per zone. Zone: corner."@en ;
-    rdfs:comment "Heizfeld hat drei Zonen"@de ;
+    rdfs:comment "Power of the corner zone of the lower heating field."@en ;
     qudt:hasQuantityKind quantitykind:DimensionlessRatio ;
     dcterms:source "Journal column AB: Heating zone control (power) / bottom part (middle, edge, corner) [%]" .
 
 param:holdingTime a ssn:Input ;
     rdfs:label "Holding time"@en ;
     rdfs:comment "Time the temperature is held after the pyrometers reached the target temperature."@en ;
-    rdfs:comment "Wie lange soll Temperatur aufrechterhalten werden, nachdem die Pyrometer die Target-Temperatur gemessen haben?"@de ;
     qudt:hasQuantityKind quantitykind:Time ;
     dcterms:source "Journal column AC: Holding time after reaching target surface temperature [s]" .
 
 param:pressForce a ssn:Input ;
     rdfs:label "Press force"@en ;
-    rdfs:comment "Press force."@en ;
-    rdfs:comment "Input in Presse"@de ;
+    rdfs:comment "Target force of the press."@en ;
     qudt:hasQuantityKind quantitykind:Force ;
     dcterms:source "Journal column AD: Press force [kN]" .
 
 param:closingSpeedProfile a ssn:Input ;
     rdfs:label "Closing speed profile"@en ;
-    rdfs:comment "Closing speed of the press as pairs position-speed (mm before the zero reference point - mm/s); the press computes a curve from it."@en ;
-    rdfs:comment "60-80 -> bei 60mm vor Null-Referenzpunkt soll Presse eine Schließgeschwindikeit von 80 mm/s haben Input in Presse (sie errechnet sich daraus eine Kurve)"@de ;
+    rdfs:comment "Closing speed of the press as position–speed pairs (position in mm before the zero reference point, speed in mm/s); the press computes a curve from them."@en ;
     dcterms:source "Journal column AE: Closing speed [mm-mm/s]" .
 
 param:coolingTime a ssn:Input ;
     rdfs:label "Cooling time"@en ;
     rdfs:comment "Time the press stays closed before it opens again."@en ;
-    rdfs:comment "Wie lange ist Presse geschlossen, bis sie wieder öffnet"@de ;
     qudt:hasQuantityKind quantitykind:Time ;
     dcterms:source "Journal column AF: Cooling time [s]" .
 

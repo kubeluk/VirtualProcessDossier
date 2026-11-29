@@ -21,6 +21,12 @@ const NESTED = `(rdf:first|rdf:rest|for:profile|for:position|for:speed|sosa:hasR
 const closure = (root = '?root') =>
   `${root} ${NESTED}* ?s . FILTER(?s = ${root} || isBlank(?s)) ?s ?p ?o .`
 
+/** Binds `variable` to a label of `subject`, preferring English or untagged over other languages. */
+const preferredLabel = (subject: string, variable: string) =>
+  `OPTIONAL { ${subject} rdfs:label ${variable}En FILTER(LANG(${variable}En) IN ("en", "")) }
+    OPTIONAL { ${subject} rdfs:label ${variable}Any }
+    BIND(COALESCE(${variable}En, ${variable}Any) AS ${variable})`
+
 /** Roots of a run's context: steps, settings, laminate, journal, measurements and (optionally) data. */
 function runRoots(run: string, withData = true) {
   return `
@@ -169,8 +175,8 @@ export class KnowledgeRepository {
       OPTIONAL { ?uri rdfs:label ?label } OPTIONAL { ?uri dct:identifier ?trial }
       OPTIONAL { ?uri dct:date ?date } OPTIONAL { ?uri wild:hasState ?state }
       OPTIONAL { ?uri wild:workflowInstanceOf ?model . OPTIONAL { ?model rdfs:label ?modelLabel } }
-      OPTIONAL { ?uri dct:isPartOf ?study . ?study a prov:Plan . OPTIONAL { ?study rdfs:label ?studyLabel }
-        OPTIONAL { ?study dct:isPartOf ?campaign . OPTIONAL { ?campaign rdfs:label ?campaignLabel } } }
+      OPTIONAL { ?uri dct:isPartOf ?study . ?study a prov:Plan . ${preferredLabel('?study', '?studyLabel')}
+        OPTIONAL { ?study dct:isPartOf ?campaign . ${preferredLabel('?campaign', '?campaignLabel')} } }
       OPTIONAL { ?load wild:inWorkflowInstance ?uri ; prov:used ?laminate . ?laminate a for:Laminate .
         OPTIONAL { ?laminate dct:identifier ?panel } OPTIONAL { ?laminate rdfs:label ?material } }
       ${constraints.join('\n')}`

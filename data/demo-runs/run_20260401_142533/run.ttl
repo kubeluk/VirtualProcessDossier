@@ -27,8 +27,8 @@
 ## Workflow Instance
 
 <workflow/instance/aplus-37#it> a wild:WorkflowInstance ;
-    rdfs:label "Stamp forming run #70F1.1 (Aplus, Laminataufbau 37)" ;
-    rdfs:comment "Execution of the ICT stamp forming workflow for run #70F1.1_Aplus_Laminataufbau_37_20260401_142533." ;
+    rdfs:label "Stamp forming run 70F1.1" ;
+    rdfs:comment "Stamp forming of laminate 70F_1.1 with the ICT workflow." ;
     wild:workflowInstanceOf workflow:stampFormingIct ;
     wild:hasState wild:done .
 
@@ -45,10 +45,10 @@
     dcterms:isPartOf <study/umformstudie-laminataufbau#it> .
 
 <study/umformstudie-laminataufbau#it> a prov:Plan ;
-    rdfs:label "Umformstudie Laminataufbau"@de ;
+    rdfs:label "Umformstudie Laminataufbau"@de , "Forming study: laminate layup"@en ;
     dcterms:isPartOf <campaign/ki-for-2026-01#it> .
 
-<campaign/ki-for-2026-01#it> rdfs:label "KI-FOR Kampagne 2026 01"@de .
+<campaign/ki-for-2026-01#it> rdfs:label "KI-FOR Kampagne 2026 01"@de , "KI-FOR campaign 2026-01"@en .
 
 ### Journal Measurements
 

@@ -68,7 +68,7 @@ activity:inspection a wild:SequentialActivity ;
 ### Actuation
 
 activity:load a wild:AtomicActivity ;
-    rdfs:label "Load sheet" ;
+    rdfs:label "Load laminate" ;
     rdfs:comment "The loading activity involves placing a laminate into the gripper frame." .
 
 activity:gripping a wild:AtomicActivity ;
@@ -78,7 +78,7 @@ activity:gripping a wild:AtomicActivity ;
 
 activity:moveToOven a wild:AtomicActivity ;
     rdfs:label "Move to oven" ;
-    rdfs:comment "The moving activity involves transfering the laminate from the loading station to the oven." .
+    rdfs:comment "The moving activity involves transferring the laminate from the loading station to the oven." .
 
 activity:heating a wild:AtomicActivity ;
     rdfs:label "Heating" ;
@@ -87,7 +87,7 @@ activity:heating a wild:AtomicActivity ;
 
 activity:moveToPress a wild:AtomicActivity ;
     rdfs:label "Move to press" ;
-    rdfs:comment "The moving activity involves transfering the laminate from the oven to the press." .
+    rdfs:comment "The moving activity involves transferring the laminate from the oven to the press." .
 
 activity:pressing a wild:AtomicActivity ;
     rdfs:label "Pressing" ;
@@ -96,11 +96,11 @@ activity:pressing a wild:AtomicActivity ;
 
 activity:moveToInspection a wild:AtomicActivity ;
     rdfs:label "Move to inspection" ;
-    rdfs:comment "The moving activity involves transfering the laminate in the gripper frame from the press to the quality check." .
+    rdfs:comment "The moving activity involves transferring the laminate in the gripper frame from the press to the quality check." .
 
 activity:moveToUnload a wild:AtomicActivity ;
     rdfs:label "Move to unload" ;
-    rdfs:comment "The moving activity involves transfering the laminate in the gripper frame from the quality check to the unload station." .
+    rdfs:comment "The moving activity involves transferring the laminate in the gripper frame from the quality check to the unload station." .
 
 activity:unload a wild:AtomicActivity ;
     rdfs:label "Unload" ;

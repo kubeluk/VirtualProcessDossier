@@ -27,8 +27,8 @@ describe('run context of aplus-37', () => {
     expect(value(g, run, NS.dct + 'identifier')).toBe('115')
     expect(value(g, run, NS.dct + 'date')).toBe('2026-04-01T14:25:00+02:00')
     const { study, campaign } = runStudy(g, run)
-    expect(label(g, study)).toBe('Umformstudie Laminataufbau')
-    expect(label(g, campaign)).toBe('KI-FOR Kampagne 2026 01')
+    expect(label(g, study)).toBe('Forming study: laminate layup')
+    expect(label(g, campaign)).toBe('KI-FOR campaign 2026-01')
     expect(runLaminate(g, run)).toBe(exampleLaminate)
     expect(value(g, exampleLaminate, NS.dct + 'identifier')).toBe('70F_1.1')
   })
@@ -134,7 +134,12 @@ describe('data in context of aplus-37', () => {
     const without = data.channels.filter((c) => !c.sensor).map((c) => c.name)
     expect(without).toHaveLength(13)
     expect(without).toEqual(
-      expect.arrayContaining(['Pos Ext 1 [mm]', 'WVP [mm/s]', 'T 1 [°C]', 'T O soll [°C]']),
+      expect.arrayContaining([
+        'Pos Ext 1',
+        'WVP',
+        'T 1',
+        'Laminate top surface target temperature',
+      ]),
     )
     expect(data.channels.every((c) => c.downloads.length === 1)).toBe(true)
   })
@@ -181,19 +186,19 @@ describe('data in context of aplus-37', () => {
   it('CQ8: datasets of the pressing step, cut to its window', async () => {
     const g = await dataGraph()
     const channels = datasetsOfStep(g, run, NS.activity + 'pressing')
-    expect(channels.map((c) => c.name.replace(/ \[.*\]$/, '')).sort()).toEqual(
+    expect(channels.map((c) => c.name).sort()).toEqual(
       [
-        'F AZ',
-        'F Netto',
-        'F PLL',
-        'P Kav',
-        'SEZ',
-        'SP 1',
-        'SP 2',
-        'SP 3',
-        'SP 4',
-        'WSEZ',
-        'WSP',
+        'Cavity pressure',
+        'Press force AZ',
+        'Press force PLL',
+        'Press net force',
+        'Press position SEZ',
+        'Press position SP 1',
+        'Press position SP 2',
+        'Press position SP 3',
+        'Press position SP 4',
+        'Press position WSEZ',
+        'Press position WSP',
       ].sort(),
     )
     const slices = channels.flatMap((c) => relevantSlices(g, run, c))

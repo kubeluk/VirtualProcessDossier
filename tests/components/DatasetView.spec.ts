@@ -12,7 +12,7 @@ afterEach(() => vi.restoreAllMocks())
 it('explains Kraft 3: sensor, gripper, window and its gripper settings (CQ6, CQ7)', async () => {
   const { wrapper } = await mountView(DatasetView, { uri: kraft3 }, '/dataset')
   const text = wrapper.text()
-  expect(wrapper.get('h1').text()).toBe('Kraft 3 [N]')
+  expect(wrapper.get('h1').text()).toBe('Gripper 3 force')
   expect(text).toContain('Gripper 3 force sensor')
   expect(text).toContain('Gripper force')
   expect(text).toContain('Gripping 7.52–168.26 s')

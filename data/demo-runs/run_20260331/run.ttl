@@ -27,8 +27,8 @@
 ## Workflow Instance
 
 <workflow/instance/demo-5.7#it> a wild:WorkflowInstance ;
-    rdfs:label "Stamp forming run demo 5.7 (KI-FOR demo journal)" ;
-    rdfs:comment "Execution of the ICT stamp forming workflow for demo panel 5.7 (journal row aktuell!10 of KI-FOR_Kampagne-Demo.xlsx; no machine export)." ;
+    rdfs:label "Stamp forming run 5.7" ;
+    rdfs:comment "Stamp forming of laminate 5.7 with the ICT workflow." ;
     wild:workflowInstanceOf workflow:stampFormingIct ;
     wild:hasState wild:done .
 
@@ -44,10 +44,10 @@
     dcterms:isPartOf <study/demo-verzug-temperaturabhaengig#it> .
 
 <study/demo-verzug-temperaturabhaengig#it> a prov:Plan ;
-    rdfs:label "Verzug Temperaturabhängig"@de ;
+    rdfs:label "Verzug Temperaturabhängig"@de , "Temperature-dependent warpage"@en ;
     dcterms:isPartOf <campaign/ki-for-demo#it> .
 
-<campaign/ki-for-demo#it> rdfs:label "KI-FOR Demo"@de .
+<campaign/ki-for-demo#it> rdfs:label "KI-FOR Demo"@de , "KI-FOR demo campaign"@en .
 
 ### Journal Measurements
 

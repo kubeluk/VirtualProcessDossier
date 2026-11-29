@@ -44,13 +44,13 @@ property:transferTime a sosa:ObservableProperty ;
 
 property:transferAndPressingTime a sosa:ObservableProperty ;
     rdfs:label "Transfer and pressing time"@en ;
-    rdfs:comment "Time from leaving the IR field to contact of the press in the UT signal transmitter."@en ;
+    rdfs:comment "Time from leaving the IR field to contact of the press."@en ;
     qudt:hasQuantityKind quantitykind:Time ;
     dcterms:source "Journal column AI: transfer+ pressing time / leaving IR field to contact presse in UT signalgeber [s]" .
 
 property:totalCycleTime a sosa:ObservableProperty ;
     rdfs:label "Total cycle time"@en ;
-    rdfs:comment "Start to end including press time."@en ;
+    rdfs:comment "Time from start to end of the cycle, including press time."@en ;
     qudt:hasQuantityKind quantitykind:Time ;
     dcterms:source "Journal column AJ: Total cycle time / Start to End, inkl. Press time" .
 
@@ -65,19 +65,19 @@ property:totalCycleTime a sosa:ObservableProperty ;
 
 property:laminateTopSurfaceTemperature a sosa:ObservableProperty ;
     rdfs:label "Laminate top surface temperature"@en ;
-    rdfs:comment "Temperature of the upper surface of the laminate inside the IR oven (sensor to be confirmed)."@en ;
+    rdfs:comment "Temperature of the upper surface of the laminate inside the IR oven."@en ;
     qudt:hasQuantityKind quantitykind:Temperature ;
     dcterms:source "Machine export channel: T O [°C]" .
 
 property:laminateBottomSurfaceTemperature a sosa:ObservableProperty ;
     rdfs:label "Laminate bottom surface temperature"@en ;
-    rdfs:comment "Temperature of the lower surface of the laminate inside the IR oven (sensor to be confirmed)."@en ;
+    rdfs:comment "Temperature of the lower surface of the laminate inside the IR oven."@en ;
     qudt:hasQuantityKind quantitykind:Temperature ;
     dcterms:source "Machine export channel: T U [°C]" .
 
 property:heaterPowerOutput a sosa:ObservableProperty ;
     rdfs:label "Heater power output"@en ;
-    rdfs:comment "Power output of an IR heating zone or heater group, as a share of its maximum (mapping of zones to IR fields and relation of zones to groups to be confirmed)."@en ;
+    rdfs:comment "Power output of an IR heating zone or heater group, as a share of its maximum."@en ;
     qudt:hasQuantityKind quantitykind:DimensionlessRatio ;
     dcterms:source "Machine export channels: Zone 1–6 [%], Leistung oben [%], Leistung unten [%]" .
 
@@ -85,19 +85,19 @@ property:heaterPowerOutput a sosa:ObservableProperty ;
 
 property:cavityPressure a sosa:ObservableProperty ;
     rdfs:label "Cavity pressure"@en ;
-    rdfs:comment "Pressure in the press tool cavity (measuring point and gauge or absolute reference to be confirmed)."@en ;
+    rdfs:comment "Pressure in the press tool cavity."@en ;
     qudt:hasQuantityKind quantitykind:Pressure ;
     dcterms:source "Machine export channel: P Kav [bar]" .
 
 property:pressPosition a sosa:ObservableProperty ;
     rdfs:label "Press position"@en ;
-    rdfs:comment "Position of a press axis or measuring point (meaning of SEZ, WSEZ, WSP and SP, moving part and zero reference to be confirmed)."@en ;
+    rdfs:comment "Position of a press axis or measuring point."@en ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "Machine export channels: SEZ [mm], WSEZ [mm], WSP [mm], SP 1–4 [mm]" .
 
 property:pressForce a sosa:ObservableProperty ;
     rdfs:label "Press force"@en ;
-    rdfs:comment "Force acting in the press (point of action of PLL and AZ, and terms of the net force, to be confirmed)."@en ;
+    rdfs:comment "Force acting in the press."@en ;
     qudt:hasQuantityKind quantitykind:Force ;
     dcterms:source "Machine export channels: F Netto [kN], F PLL [kN], F AZ [kN]" .
 
@@ -105,19 +105,19 @@ property:pressForce a sosa:ObservableProperty ;
 
 property:gripperForce a sosa:ObservableProperty ;
     rdfs:label "Gripper force"@en ;
-    rdfs:comment "Force measured at a gripper (load direction and sign to be confirmed)."@en ;
+    rdfs:comment "Force measured at a gripper."@en ;
     qudt:hasQuantityKind quantitykind:Force ;
     dcterms:source "Machine export channels: Kraft 1–8 [N]" .
 
 property:gripperAngle a sosa:ObservableProperty ;
     rdfs:label "Gripper angle"@en ;
-    rdfs:comment "Angle of a gripper (zero position and positive rotation to be confirmed)."@en ;
+    rdfs:comment "Angle of a gripper."@en ;
     qudt:hasQuantityKind quantitykind:PlaneAngle ;
     dcterms:source "Machine export channels: Winkel 1–8 [°]" .
 
 property:gripperExtension a sosa:ObservableProperty ;
     rdfs:label "Gripper extension"@en ;
-    rdfs:comment "Extension of a gripper (assumed meaning of the Pos. channels; zero reference to be confirmed)."@en ;
+    rdfs:comment "Extension of a gripper."@en ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "Machine export channels: Pos. 1–8 [mm]" .
 

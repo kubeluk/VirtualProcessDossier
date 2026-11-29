@@ -27,8 +27,8 @@
 ## Workflow Instance
 
 <workflow/instance/demo-7.6#it> a wild:WorkflowInstance ;
-    rdfs:label "Stamp forming run demo 7.6 (KI-FOR demo journal)" ;
-    rdfs:comment "Execution of the ICT stamp forming workflow for demo panel 7.6 (journal row aktuell!9 of KI-FOR_Kampagne-Demo.xlsx; machine export Zuschnittstudie_gross_2_20260924_162325.txt)." ;
+    rdfs:label "Stamp forming run 7.6" ;
+    rdfs:comment "Stamp forming of laminate 7.6 with the ICT workflow. Remark: Zuschnitt groß 2." ;
     wild:workflowInstanceOf workflow:stampFormingIct ;
     wild:hasState wild:done .
 
@@ -40,15 +40,14 @@
 
 <workflow/instance/demo-7.6#it> prov:wasDerivedFrom vpd:journal-demo ;
     dcterms:source "aktuell!9" ;
-    rdfs:comment "Zuschnitt_groß_2" ;
     dcterms:date "2026-09-24T16:23:00+02:00"^^xsd:dateTime ;
     dcterms:isPartOf <study/demo-umformstudie-laminatzuschnitt#it> .
 
 <study/demo-umformstudie-laminatzuschnitt#it> a prov:Plan ;
-    rdfs:label "Umformstudie Laminatzuschnitt"@de ;
+    rdfs:label "Umformstudie Laminatzuschnitt"@de , "Forming study: laminate blank cut"@en ;
     dcterms:isPartOf <campaign/ki-for-demo#it> .
 
-<campaign/ki-for-demo#it> rdfs:label "KI-FOR Demo"@de .
+<campaign/ki-for-demo#it> rdfs:label "KI-FOR Demo"@de , "KI-FOR demo campaign"@en .
 
 # <<< journal context demo-7.6 <<<
 

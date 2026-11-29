@@ -27,8 +27,8 @@
 ## Workflow Instance
 
 <workflow/instance/demo-J2.1#it> a wild:WorkflowInstance ;
-    rdfs:label "Stamp forming run demo J2.1 (KI-FOR demo journal)" ;
-    rdfs:comment "Execution of the ICT stamp forming workflow for demo panel J2.1 (journal row aktuell!14 of KI-FOR_Kampagne-Demo.xlsx; no machine export)." ;
+    rdfs:label "Stamp forming run J2.1" ;
+    rdfs:comment "Stamp forming of laminate J2.1 with the ICT workflow." ;
     wild:workflowInstanceOf workflow:stampFormingIct ;
     wild:hasState wild:done .
 
@@ -44,10 +44,10 @@
     dcterms:isPartOf <study/demo-temperaturstudie-werkzeugtemperatur#it> .
 
 <study/demo-temperaturstudie-werkzeugtemperatur#it> a prov:Plan ;
-    rdfs:label "Temperaturstudie Werkzeugtemperatur"@de ;
+    rdfs:label "Temperaturstudie Werkzeugtemperatur"@de , "Temperature study: tool temperature"@en ;
     dcterms:isPartOf <campaign/ki-for-demo#it> .
 
-<campaign/ki-for-demo#it> rdfs:label "KI-FOR Demo"@de .
+<campaign/ki-for-demo#it> rdfs:label "KI-FOR Demo"@de , "KI-FOR demo campaign"@en .
 
 ### Journal Measurements
 

@@ -106,8 +106,8 @@ vpd:demo-7.6-source a dcat:DatasetSeries ;
     ] .
 
 vpd:demo-7.6-01-p-kav-ds a dcat:Dataset , sosa:Result ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – P Kav [bar]" ;
-    dcterms:description "Time series of P Kav [bar] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2)." ;
+    dcterms:title "Run 7.6 – Cavity pressure" ;
+    dcterms:description "Cavity pressure in run 7.6." ;
     qudt:unit unit:BAR ;
     qudt:hasQuantityKind quantitykind:Pressure ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -130,8 +130,8 @@ observation:demo-7.6-01-p-kav-obs a sosa:Observation ;
     prov:endedAtTime "2026-09-24T16:23:25+02:00"^^xsd:dateTime .
 
 vpd:demo-7.6-02-pos-ext-1-ds a dcat:Dataset ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – Pos Ext 1 [mm]" ;
-    dcterms:description "Time series of Pos Ext 1 [mm] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2). All values are 0 in this run." ;
+    dcterms:title "Run 7.6 – Pos Ext 1" ;
+    dcterms:description "Pos Ext 1 in run 7.6. All values are 0 in this run." ;
     qudt:unit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -144,8 +144,8 @@ vpd:demo-7.6-02-pos-ext-1-ds a dcat:Dataset ;
     ] .
 
 vpd:demo-7.6-03-pos-ext-2-ds a dcat:Dataset ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – Pos Ext 2 [mm]" ;
-    dcterms:description "Time series of Pos Ext 2 [mm] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2). All values are 0 in this run." ;
+    dcterms:title "Run 7.6 – Pos Ext 2" ;
+    dcterms:description "Pos Ext 2 in run 7.6. All values are 0 in this run." ;
     qudt:unit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -158,8 +158,8 @@ vpd:demo-7.6-03-pos-ext-2-ds a dcat:Dataset ;
     ] .
 
 vpd:demo-7.6-04-pos-ext-3-ds a dcat:Dataset ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – Pos Ext 3 [mm]" ;
-    dcterms:description "Time series of Pos Ext 3 [mm] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2). All values are 0 in this run." ;
+    dcterms:title "Run 7.6 – Pos Ext 3" ;
+    dcterms:description "Pos Ext 3 in run 7.6. All values are 0 in this run." ;
     qudt:unit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -172,8 +172,8 @@ vpd:demo-7.6-04-pos-ext-3-ds a dcat:Dataset ;
     ] .
 
 vpd:demo-7.6-05-pos-ext-4-ds a dcat:Dataset ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – Pos Ext 4 [mm]" ;
-    dcterms:description "Time series of Pos Ext 4 [mm] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2). All values are 0 in this run." ;
+    dcterms:title "Run 7.6 – Pos Ext 4" ;
+    dcterms:description "Pos Ext 4 in run 7.6. All values are 0 in this run." ;
     qudt:unit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -186,8 +186,8 @@ vpd:demo-7.6-05-pos-ext-4-ds a dcat:Dataset ;
     ] .
 
 vpd:demo-7.6-06-wsez-ds a dcat:Dataset , sosa:Result ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – WSEZ [mm]" ;
-    dcterms:description "Time series of WSEZ [mm] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2)." ;
+    dcterms:title "Run 7.6 – Press position WSEZ" ;
+    dcterms:description "Press position WSEZ in run 7.6." ;
     qudt:unit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -210,8 +210,8 @@ observation:demo-7.6-06-wsez-obs a sosa:Observation ;
     prov:endedAtTime "2026-09-24T16:23:25+02:00"^^xsd:dateTime .
 
 vpd:demo-7.6-07-wsp-ds a dcat:Dataset , sosa:Result ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – WSP [mm]" ;
-    dcterms:description "Time series of WSP [mm] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2)." ;
+    dcterms:title "Run 7.6 – Press position WSP" ;
+    dcterms:description "Press position WSP in run 7.6." ;
     qudt:unit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -234,8 +234,8 @@ observation:demo-7.6-07-wsp-obs a sosa:Observation ;
     prov:endedAtTime "2026-09-24T16:23:25+02:00"^^xsd:dateTime .
 
 vpd:demo-7.6-08-wvp-ds a dcat:Dataset ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – WVP [mm/s]" ;
-    dcterms:description "Time series of WVP [mm/s] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2). All values are 0 in this run." ;
+    dcterms:title "Run 7.6 – WVP" ;
+    dcterms:description "WVP in run 7.6. All values are 0 in this run." ;
     qudt:unit unit:MilliM-PER-SEC ;
     qudt:hasQuantityKind quantitykind:LinearVelocity ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -248,8 +248,8 @@ vpd:demo-7.6-08-wvp-ds a dcat:Dataset ;
     ] .
 
 vpd:demo-7.6-09-sp-1-ds a dcat:Dataset , sosa:Result ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – SP 1 [mm]" ;
-    dcterms:description "Time series of SP 1 [mm] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2)." ;
+    dcterms:title "Run 7.6 – Press position SP 1" ;
+    dcterms:description "Press position SP 1 in run 7.6." ;
     qudt:unit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -272,8 +272,8 @@ observation:demo-7.6-09-sp-1-obs a sosa:Observation ;
     prov:endedAtTime "2026-09-24T16:23:25+02:00"^^xsd:dateTime .
 
 vpd:demo-7.6-10-sp-2-ds a dcat:Dataset , sosa:Result ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – SP 2 [mm]" ;
-    dcterms:description "Time series of SP 2 [mm] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2)." ;
+    dcterms:title "Run 7.6 – Press position SP 2" ;
+    dcterms:description "Press position SP 2 in run 7.6." ;
     qudt:unit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -296,8 +296,8 @@ observation:demo-7.6-10-sp-2-obs a sosa:Observation ;
     prov:endedAtTime "2026-09-24T16:23:25+02:00"^^xsd:dateTime .
 
 vpd:demo-7.6-11-sp-3-ds a dcat:Dataset , sosa:Result ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – SP 3 [mm]" ;
-    dcterms:description "Time series of SP 3 [mm] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2)." ;
+    dcterms:title "Run 7.6 – Press position SP 3" ;
+    dcterms:description "Press position SP 3 in run 7.6." ;
     qudt:unit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -320,8 +320,8 @@ observation:demo-7.6-11-sp-3-obs a sosa:Observation ;
     prov:endedAtTime "2026-09-24T16:23:25+02:00"^^xsd:dateTime .
 
 vpd:demo-7.6-12-sp-4-ds a dcat:Dataset , sosa:Result ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – SP 4 [mm]" ;
-    dcterms:description "Time series of SP 4 [mm] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2)." ;
+    dcterms:title "Run 7.6 – Press position SP 4" ;
+    dcterms:description "Press position SP 4 in run 7.6." ;
     qudt:unit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -344,8 +344,8 @@ observation:demo-7.6-12-sp-4-obs a sosa:Observation ;
     prov:endedAtTime "2026-09-24T16:23:25+02:00"^^xsd:dateTime .
 
 vpd:demo-7.6-13-f-netto-ds a dcat:Dataset , sosa:Result ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – F Netto [kN]" ;
-    dcterms:description "Time series of F Netto [kN] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2)." ;
+    dcterms:title "Run 7.6 – Press net force" ;
+    dcterms:description "Press net force in run 7.6." ;
     qudt:unit unit:KiloN ;
     qudt:hasQuantityKind quantitykind:Force ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -368,8 +368,8 @@ observation:demo-7.6-13-f-netto-obs a sosa:Observation ;
     prov:endedAtTime "2026-09-24T16:23:25+02:00"^^xsd:dateTime .
 
 vpd:demo-7.6-14-f-pll-ds a dcat:Dataset , sosa:Result ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – F PLL [kN]" ;
-    dcterms:description "Time series of F PLL [kN] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2)." ;
+    dcterms:title "Run 7.6 – Press force PLL" ;
+    dcterms:description "Press force PLL in run 7.6." ;
     qudt:unit unit:KiloN ;
     qudt:hasQuantityKind quantitykind:Force ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -392,8 +392,8 @@ observation:demo-7.6-14-f-pll-obs a sosa:Observation ;
     prov:endedAtTime "2026-09-24T16:23:25+02:00"^^xsd:dateTime .
 
 vpd:demo-7.6-15-f-az-ds a dcat:Dataset , sosa:Result ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – F AZ [kN]" ;
-    dcterms:description "Time series of F AZ [kN] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2)." ;
+    dcterms:title "Run 7.6 – Press force AZ" ;
+    dcterms:description "Press force AZ in run 7.6." ;
     qudt:unit unit:KiloN ;
     qudt:hasQuantityKind quantitykind:Force ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -416,8 +416,8 @@ observation:demo-7.6-15-f-az-obs a sosa:Observation ;
     prov:endedAtTime "2026-09-24T16:23:25+02:00"^^xsd:dateTime .
 
 vpd:demo-7.6-16-sez-ds a dcat:Dataset , sosa:Result ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – SEZ [mm]" ;
-    dcterms:description "Time series of SEZ [mm] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2)." ;
+    dcterms:title "Run 7.6 – Press position SEZ" ;
+    dcterms:description "Press position SEZ in run 7.6." ;
     qudt:unit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -440,8 +440,8 @@ observation:demo-7.6-16-sez-obs a sosa:Observation ;
     prov:endedAtTime "2026-09-24T16:23:25+02:00"^^xsd:dateTime .
 
 vpd:demo-7.6-17-t-1-ds a dcat:Dataset ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – T 1 [°C]" ;
-    dcterms:description "Time series of T 1 [°C] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2). All values are 888888 (placeholder: sensor not connected) in this run." ;
+    dcterms:title "Run 7.6 – T 1" ;
+    dcterms:description "T 1 in run 7.6. Sensor not connected in this run (all values 888888)." ;
     qudt:unit unit:DEG_C ;
     qudt:hasQuantityKind quantitykind:Temperature ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -454,8 +454,8 @@ vpd:demo-7.6-17-t-1-ds a dcat:Dataset ;
     ] .
 
 vpd:demo-7.6-18-t-2-ds a dcat:Dataset ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – T 2 [°C]" ;
-    dcterms:description "Time series of T 2 [°C] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2). All values are 888888 (placeholder: sensor not connected) in this run." ;
+    dcterms:title "Run 7.6 – T 2" ;
+    dcterms:description "T 2 in run 7.6. Sensor not connected in this run (all values 888888)." ;
     qudt:unit unit:DEG_C ;
     qudt:hasQuantityKind quantitykind:Temperature ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -468,8 +468,8 @@ vpd:demo-7.6-18-t-2-ds a dcat:Dataset ;
     ] .
 
 vpd:demo-7.6-19-t-3-ds a dcat:Dataset ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – T 3 [°C]" ;
-    dcterms:description "Time series of T 3 [°C] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2). All values are 888888 (placeholder: sensor not connected) in this run." ;
+    dcterms:title "Run 7.6 – T 3" ;
+    dcterms:description "T 3 in run 7.6. Sensor not connected in this run (all values 888888)." ;
     qudt:unit unit:DEG_C ;
     qudt:hasQuantityKind quantitykind:Temperature ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -482,8 +482,8 @@ vpd:demo-7.6-19-t-3-ds a dcat:Dataset ;
     ] .
 
 vpd:demo-7.6-20-t-4-ds a dcat:Dataset ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – T 4 [°C]" ;
-    dcterms:description "Time series of T 4 [°C] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2). All values are 888888 (placeholder: sensor not connected) in this run." ;
+    dcterms:title "Run 7.6 – T 4" ;
+    dcterms:description "T 4 in run 7.6. Sensor not connected in this run (all values 888888)." ;
     qudt:unit unit:DEG_C ;
     qudt:hasQuantityKind quantitykind:Temperature ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -496,8 +496,8 @@ vpd:demo-7.6-20-t-4-ds a dcat:Dataset ;
     ] .
 
 vpd:demo-7.6-21-t-5-ds a dcat:Dataset ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – T 5 [°C]" ;
-    dcterms:description "Time series of T 5 [°C] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2). All values are 888888 (placeholder: sensor not connected) in this run." ;
+    dcterms:title "Run 7.6 – T 5" ;
+    dcterms:description "T 5 in run 7.6. Sensor not connected in this run (all values 888888)." ;
     qudt:unit unit:DEG_C ;
     qudt:hasQuantityKind quantitykind:Temperature ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -510,8 +510,8 @@ vpd:demo-7.6-21-t-5-ds a dcat:Dataset ;
     ] .
 
 vpd:demo-7.6-22-t-6-ds a dcat:Dataset ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – T 6 [°C]" ;
-    dcterms:description "Time series of T 6 [°C] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2). All values are 888888 (placeholder: sensor not connected) in this run." ;
+    dcterms:title "Run 7.6 – T 6" ;
+    dcterms:description "T 6 in run 7.6. Sensor not connected in this run (all values 888888)." ;
     qudt:unit unit:DEG_C ;
     qudt:hasQuantityKind quantitykind:Temperature ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -524,8 +524,8 @@ vpd:demo-7.6-22-t-6-ds a dcat:Dataset ;
     ] .
 
 vpd:demo-7.6-23-t-o-ds a dcat:Dataset , sosa:Result ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – T O [°C]" ;
-    dcterms:description "Time series of T O [°C] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2)." ;
+    dcterms:title "Run 7.6 – Laminate top surface temperature" ;
+    dcterms:description "Laminate top surface temperature in run 7.6." ;
     qudt:unit unit:DEG_C ;
     qudt:hasQuantityKind quantitykind:Temperature ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -548,8 +548,8 @@ observation:demo-7.6-23-t-o-obs a sosa:Observation ;
     prov:endedAtTime "2026-09-24T16:23:25+02:00"^^xsd:dateTime .
 
 vpd:demo-7.6-24-t-u-ds a dcat:Dataset , sosa:Result ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – T U [°C]" ;
-    dcterms:description "Time series of T U [°C] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2)." ;
+    dcterms:title "Run 7.6 – Laminate bottom surface temperature" ;
+    dcterms:description "Laminate bottom surface temperature in run 7.6." ;
     qudt:unit unit:DEG_C ;
     qudt:hasQuantityKind quantitykind:Temperature ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -572,8 +572,8 @@ observation:demo-7.6-24-t-u-obs a sosa:Observation ;
     prov:endedAtTime "2026-09-24T16:23:25+02:00"^^xsd:dateTime .
 
 vpd:demo-7.6-25-t-o-soll-ds a dcat:Dataset ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – T O soll [°C]" ;
-    dcterms:description "Time series of T O soll [°C] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2). Setpoint (recipe value), not an observation. Constant at 280 in this run." ;
+    dcterms:title "Run 7.6 – Laminate top surface target temperature" ;
+    dcterms:description "Laminate top surface target temperature in run 7.6. Setpoint, not a measurement; constant at 280 °C in this run." ;
     qudt:unit unit:DEG_C ;
     qudt:hasQuantityKind quantitykind:Temperature ;
     dcterms:subject param:targetLaminateTemperatureTop ;
@@ -587,8 +587,8 @@ vpd:demo-7.6-25-t-o-soll-ds a dcat:Dataset ;
     ] .
 
 vpd:demo-7.6-26-t-u-soll-ds a dcat:Dataset ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – T U soll [°C]" ;
-    dcterms:description "Time series of T U soll [°C] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2). Setpoint (recipe value), not an observation. Constant at 280 in this run." ;
+    dcterms:title "Run 7.6 – Laminate bottom surface target temperature" ;
+    dcterms:description "Laminate bottom surface target temperature in run 7.6. Setpoint, not a measurement; constant at 280 °C in this run." ;
     qudt:unit unit:DEG_C ;
     qudt:hasQuantityKind quantitykind:Temperature ;
     dcterms:subject param:targetLaminateTemperatureBottom ;
@@ -602,8 +602,8 @@ vpd:demo-7.6-26-t-u-soll-ds a dcat:Dataset ;
     ] .
 
 vpd:demo-7.6-27-zone-1-ds a dcat:Dataset , sosa:Result ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – Zone 1 [%]" ;
-    dcterms:description "Time series of Zone 1 [%] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2)." ;
+    dcterms:title "Run 7.6 – Heating zone 1 power output" ;
+    dcterms:description "Heating zone 1 power output in run 7.6." ;
     qudt:unit unit:PERCENT ;
     qudt:hasQuantityKind quantitykind:DimensionlessRatio ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -626,8 +626,8 @@ observation:demo-7.6-27-zone-1-obs a sosa:Observation ;
     prov:endedAtTime "2026-09-24T16:23:25+02:00"^^xsd:dateTime .
 
 vpd:demo-7.6-28-zone-2-ds a dcat:Dataset , sosa:Result ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – Zone 2 [%]" ;
-    dcterms:description "Time series of Zone 2 [%] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2)." ;
+    dcterms:title "Run 7.6 – Heating zone 2 power output" ;
+    dcterms:description "Heating zone 2 power output in run 7.6." ;
     qudt:unit unit:PERCENT ;
     qudt:hasQuantityKind quantitykind:DimensionlessRatio ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -650,8 +650,8 @@ observation:demo-7.6-28-zone-2-obs a sosa:Observation ;
     prov:endedAtTime "2026-09-24T16:23:25+02:00"^^xsd:dateTime .
 
 vpd:demo-7.6-29-zone-3-ds a dcat:Dataset , sosa:Result ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – Zone 3 [%]" ;
-    dcterms:description "Time series of Zone 3 [%] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2)." ;
+    dcterms:title "Run 7.6 – Heating zone 3 power output" ;
+    dcterms:description "Heating zone 3 power output in run 7.6." ;
     qudt:unit unit:PERCENT ;
     qudt:hasQuantityKind quantitykind:DimensionlessRatio ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -674,8 +674,8 @@ observation:demo-7.6-29-zone-3-obs a sosa:Observation ;
     prov:endedAtTime "2026-09-24T16:23:25+02:00"^^xsd:dateTime .
 
 vpd:demo-7.6-30-zone-4-ds a dcat:Dataset , sosa:Result ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – Zone 4 [%]" ;
-    dcterms:description "Time series of Zone 4 [%] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2)." ;
+    dcterms:title "Run 7.6 – Heating zone 4 power output" ;
+    dcterms:description "Heating zone 4 power output in run 7.6." ;
     qudt:unit unit:PERCENT ;
     qudt:hasQuantityKind quantitykind:DimensionlessRatio ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -698,8 +698,8 @@ observation:demo-7.6-30-zone-4-obs a sosa:Observation ;
     prov:endedAtTime "2026-09-24T16:23:25+02:00"^^xsd:dateTime .
 
 vpd:demo-7.6-31-zone-5-ds a dcat:Dataset , sosa:Result ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – Zone 5 [%]" ;
-    dcterms:description "Time series of Zone 5 [%] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2)." ;
+    dcterms:title "Run 7.6 – Heating zone 5 power output" ;
+    dcterms:description "Heating zone 5 power output in run 7.6." ;
     qudt:unit unit:PERCENT ;
     qudt:hasQuantityKind quantitykind:DimensionlessRatio ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -722,8 +722,8 @@ observation:demo-7.6-31-zone-5-obs a sosa:Observation ;
     prov:endedAtTime "2026-09-24T16:23:25+02:00"^^xsd:dateTime .
 
 vpd:demo-7.6-32-zone-6-ds a dcat:Dataset , sosa:Result ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – Zone 6 [%]" ;
-    dcterms:description "Time series of Zone 6 [%] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2)." ;
+    dcterms:title "Run 7.6 – Heating zone 6 power output" ;
+    dcterms:description "Heating zone 6 power output in run 7.6." ;
     qudt:unit unit:PERCENT ;
     qudt:hasQuantityKind quantitykind:DimensionlessRatio ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -746,8 +746,8 @@ observation:demo-7.6-32-zone-6-obs a sosa:Observation ;
     prov:endedAtTime "2026-09-24T16:23:25+02:00"^^xsd:dateTime .
 
 vpd:demo-7.6-33-leistung-oben-ds a dcat:Dataset , sosa:Result ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – Leistung oben [%]" ;
-    dcterms:description "Time series of Leistung oben [%] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2)." ;
+    dcterms:title "Run 7.6 – Heater group power output top" ;
+    dcterms:description "Heater group power output top in run 7.6." ;
     qudt:unit unit:PERCENT ;
     qudt:hasQuantityKind quantitykind:DimensionlessRatio ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -770,8 +770,8 @@ observation:demo-7.6-33-leistung-oben-obs a sosa:Observation ;
     prov:endedAtTime "2026-09-24T16:23:25+02:00"^^xsd:dateTime .
 
 vpd:demo-7.6-34-leistung-unten-ds a dcat:Dataset , sosa:Result ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – Leistung unten [%]" ;
-    dcterms:description "Time series of Leistung unten [%] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2)." ;
+    dcterms:title "Run 7.6 – Heater group power output bottom" ;
+    dcterms:description "Heater group power output bottom in run 7.6." ;
     qudt:unit unit:PERCENT ;
     qudt:hasQuantityKind quantitykind:DimensionlessRatio ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -794,8 +794,8 @@ observation:demo-7.6-34-leistung-unten-obs a sosa:Observation ;
     prov:endedAtTime "2026-09-24T16:23:25+02:00"^^xsd:dateTime .
 
 vpd:demo-7.6-35-kraft-1-ds a dcat:Dataset , sosa:Result ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – Kraft 1 [N]" ;
-    dcterms:description "Time series of Kraft 1 [N] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2)." ;
+    dcterms:title "Run 7.6 – Gripper 1 force" ;
+    dcterms:description "Gripper 1 force in run 7.6." ;
     qudt:unit unit:N ;
     qudt:hasQuantityKind quantitykind:Force ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -818,8 +818,8 @@ observation:demo-7.6-35-kraft-1-obs a sosa:Observation ;
     prov:endedAtTime "2026-09-24T16:23:25+02:00"^^xsd:dateTime .
 
 vpd:demo-7.6-36-kraft-2-ds a dcat:Dataset , sosa:Result ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – Kraft 2 [N]" ;
-    dcterms:description "Time series of Kraft 2 [N] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2)." ;
+    dcterms:title "Run 7.6 – Gripper 2 force" ;
+    dcterms:description "Gripper 2 force in run 7.6." ;
     qudt:unit unit:N ;
     qudt:hasQuantityKind quantitykind:Force ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -842,8 +842,8 @@ observation:demo-7.6-36-kraft-2-obs a sosa:Observation ;
     prov:endedAtTime "2026-09-24T16:23:25+02:00"^^xsd:dateTime .
 
 vpd:demo-7.6-37-kraft-3-ds a dcat:Dataset , sosa:Result ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – Kraft 3 [N]" ;
-    dcterms:description "Time series of Kraft 3 [N] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2)." ;
+    dcterms:title "Run 7.6 – Gripper 3 force" ;
+    dcterms:description "Gripper 3 force in run 7.6." ;
     qudt:unit unit:N ;
     qudt:hasQuantityKind quantitykind:Force ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -866,8 +866,8 @@ observation:demo-7.6-37-kraft-3-obs a sosa:Observation ;
     prov:endedAtTime "2026-09-24T16:23:25+02:00"^^xsd:dateTime .
 
 vpd:demo-7.6-38-kraft-4-ds a dcat:Dataset , sosa:Result ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – Kraft 4 [N]" ;
-    dcterms:description "Time series of Kraft 4 [N] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2)." ;
+    dcterms:title "Run 7.6 – Gripper 4 force" ;
+    dcterms:description "Gripper 4 force in run 7.6." ;
     qudt:unit unit:N ;
     qudt:hasQuantityKind quantitykind:Force ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -890,8 +890,8 @@ observation:demo-7.6-38-kraft-4-obs a sosa:Observation ;
     prov:endedAtTime "2026-09-24T16:23:25+02:00"^^xsd:dateTime .
 
 vpd:demo-7.6-39-kraft-5-ds a dcat:Dataset , sosa:Result ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – Kraft 5 [N]" ;
-    dcterms:description "Time series of Kraft 5 [N] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2)." ;
+    dcterms:title "Run 7.6 – Gripper 5 force" ;
+    dcterms:description "Gripper 5 force in run 7.6." ;
     qudt:unit unit:N ;
     qudt:hasQuantityKind quantitykind:Force ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -914,8 +914,8 @@ observation:demo-7.6-39-kraft-5-obs a sosa:Observation ;
     prov:endedAtTime "2026-09-24T16:23:25+02:00"^^xsd:dateTime .
 
 vpd:demo-7.6-40-kraft-6-ds a dcat:Dataset , sosa:Result ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – Kraft 6 [N]" ;
-    dcterms:description "Time series of Kraft 6 [N] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2)." ;
+    dcterms:title "Run 7.6 – Gripper 6 force" ;
+    dcterms:description "Gripper 6 force in run 7.6." ;
     qudt:unit unit:N ;
     qudt:hasQuantityKind quantitykind:Force ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -938,8 +938,8 @@ observation:demo-7.6-40-kraft-6-obs a sosa:Observation ;
     prov:endedAtTime "2026-09-24T16:23:25+02:00"^^xsd:dateTime .
 
 vpd:demo-7.6-41-kraft-7-ds a dcat:Dataset , sosa:Result ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – Kraft 7 [N]" ;
-    dcterms:description "Time series of Kraft 7 [N] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2)." ;
+    dcterms:title "Run 7.6 – Gripper 7 force" ;
+    dcterms:description "Gripper 7 force in run 7.6." ;
     qudt:unit unit:N ;
     qudt:hasQuantityKind quantitykind:Force ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -962,8 +962,8 @@ observation:demo-7.6-41-kraft-7-obs a sosa:Observation ;
     prov:endedAtTime "2026-09-24T16:23:25+02:00"^^xsd:dateTime .
 
 vpd:demo-7.6-42-kraft-8-ds a dcat:Dataset , sosa:Result ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – Kraft 8 [N]" ;
-    dcterms:description "Time series of Kraft 8 [N] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2)." ;
+    dcterms:title "Run 7.6 – Gripper 8 force" ;
+    dcterms:description "Gripper 8 force in run 7.6." ;
     qudt:unit unit:N ;
     qudt:hasQuantityKind quantitykind:Force ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -986,8 +986,8 @@ observation:demo-7.6-42-kraft-8-obs a sosa:Observation ;
     prov:endedAtTime "2026-09-24T16:23:25+02:00"^^xsd:dateTime .
 
 vpd:demo-7.6-43-winkel-1-ds a dcat:Dataset , sosa:Result ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – Winkel 1 [°]" ;
-    dcterms:description "Time series of Winkel 1 [°] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2)." ;
+    dcterms:title "Run 7.6 – Gripper 1 angle" ;
+    dcterms:description "Gripper 1 angle in run 7.6." ;
     qudt:unit unit:DEG ;
     qudt:hasQuantityKind quantitykind:PlaneAngle ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -1010,8 +1010,8 @@ observation:demo-7.6-43-winkel-1-obs a sosa:Observation ;
     prov:endedAtTime "2026-09-24T16:23:25+02:00"^^xsd:dateTime .
 
 vpd:demo-7.6-44-winkel-2-ds a dcat:Dataset , sosa:Result ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – Winkel 2 [°]" ;
-    dcterms:description "Time series of Winkel 2 [°] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2)." ;
+    dcterms:title "Run 7.6 – Gripper 2 angle" ;
+    dcterms:description "Gripper 2 angle in run 7.6." ;
     qudt:unit unit:DEG ;
     qudt:hasQuantityKind quantitykind:PlaneAngle ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -1034,8 +1034,8 @@ observation:demo-7.6-44-winkel-2-obs a sosa:Observation ;
     prov:endedAtTime "2026-09-24T16:23:25+02:00"^^xsd:dateTime .
 
 vpd:demo-7.6-45-winkel-3-ds a dcat:Dataset , sosa:Result ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – Winkel 3 [°]" ;
-    dcterms:description "Time series of Winkel 3 [°] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2)." ;
+    dcterms:title "Run 7.6 – Gripper 3 angle" ;
+    dcterms:description "Gripper 3 angle in run 7.6." ;
     qudt:unit unit:DEG ;
     qudt:hasQuantityKind quantitykind:PlaneAngle ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -1058,8 +1058,8 @@ observation:demo-7.6-45-winkel-3-obs a sosa:Observation ;
     prov:endedAtTime "2026-09-24T16:23:25+02:00"^^xsd:dateTime .
 
 vpd:demo-7.6-46-winkel-4-ds a dcat:Dataset , sosa:Result ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – Winkel 4 [°]" ;
-    dcterms:description "Time series of Winkel 4 [°] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2)." ;
+    dcterms:title "Run 7.6 – Gripper 4 angle" ;
+    dcterms:description "Gripper 4 angle in run 7.6." ;
     qudt:unit unit:DEG ;
     qudt:hasQuantityKind quantitykind:PlaneAngle ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -1082,8 +1082,8 @@ observation:demo-7.6-46-winkel-4-obs a sosa:Observation ;
     prov:endedAtTime "2026-09-24T16:23:25+02:00"^^xsd:dateTime .
 
 vpd:demo-7.6-47-winkel-5-ds a dcat:Dataset , sosa:Result ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – Winkel 5 [°]" ;
-    dcterms:description "Time series of Winkel 5 [°] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2)." ;
+    dcterms:title "Run 7.6 – Gripper 5 angle" ;
+    dcterms:description "Gripper 5 angle in run 7.6." ;
     qudt:unit unit:DEG ;
     qudt:hasQuantityKind quantitykind:PlaneAngle ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -1106,8 +1106,8 @@ observation:demo-7.6-47-winkel-5-obs a sosa:Observation ;
     prov:endedAtTime "2026-09-24T16:23:25+02:00"^^xsd:dateTime .
 
 vpd:demo-7.6-48-winkel-6-ds a dcat:Dataset , sosa:Result ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – Winkel 6 [°]" ;
-    dcterms:description "Time series of Winkel 6 [°] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2)." ;
+    dcterms:title "Run 7.6 – Gripper 6 angle" ;
+    dcterms:description "Gripper 6 angle in run 7.6." ;
     qudt:unit unit:DEG ;
     qudt:hasQuantityKind quantitykind:PlaneAngle ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -1130,8 +1130,8 @@ observation:demo-7.6-48-winkel-6-obs a sosa:Observation ;
     prov:endedAtTime "2026-09-24T16:23:25+02:00"^^xsd:dateTime .
 
 vpd:demo-7.6-49-winkel-7-ds a dcat:Dataset , sosa:Result ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – Winkel 7 [°]" ;
-    dcterms:description "Time series of Winkel 7 [°] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2)." ;
+    dcterms:title "Run 7.6 – Gripper 7 angle" ;
+    dcterms:description "Gripper 7 angle in run 7.6." ;
     qudt:unit unit:DEG ;
     qudt:hasQuantityKind quantitykind:PlaneAngle ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -1154,8 +1154,8 @@ observation:demo-7.6-49-winkel-7-obs a sosa:Observation ;
     prov:endedAtTime "2026-09-24T16:23:25+02:00"^^xsd:dateTime .
 
 vpd:demo-7.6-50-winkel-8-ds a dcat:Dataset , sosa:Result ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – Winkel 8 [°]" ;
-    dcterms:description "Time series of Winkel 8 [°] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2)." ;
+    dcterms:title "Run 7.6 – Gripper 8 angle" ;
+    dcterms:description "Gripper 8 angle in run 7.6." ;
     qudt:unit unit:DEG ;
     qudt:hasQuantityKind quantitykind:PlaneAngle ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -1178,8 +1178,8 @@ observation:demo-7.6-50-winkel-8-obs a sosa:Observation ;
     prov:endedAtTime "2026-09-24T16:23:25+02:00"^^xsd:dateTime .
 
 vpd:demo-7.6-51-pos-1-ds a dcat:Dataset , sosa:Result ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – Pos. 1 [mm]" ;
-    dcterms:description "Time series of Pos. 1 [mm] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2)." ;
+    dcterms:title "Run 7.6 – Gripper 1 extension" ;
+    dcterms:description "Gripper 1 extension in run 7.6." ;
     qudt:unit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -1202,8 +1202,8 @@ observation:demo-7.6-51-pos-1-obs a sosa:Observation ;
     prov:endedAtTime "2026-09-24T16:23:25+02:00"^^xsd:dateTime .
 
 vpd:demo-7.6-52-pos-2-ds a dcat:Dataset , sosa:Result ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – Pos. 2 [mm]" ;
-    dcterms:description "Time series of Pos. 2 [mm] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2)." ;
+    dcterms:title "Run 7.6 – Gripper 2 extension" ;
+    dcterms:description "Gripper 2 extension in run 7.6." ;
     qudt:unit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -1226,8 +1226,8 @@ observation:demo-7.6-52-pos-2-obs a sosa:Observation ;
     prov:endedAtTime "2026-09-24T16:23:25+02:00"^^xsd:dateTime .
 
 vpd:demo-7.6-53-pos-3-ds a dcat:Dataset , sosa:Result ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – Pos. 3 [mm]" ;
-    dcterms:description "Time series of Pos. 3 [mm] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2)." ;
+    dcterms:title "Run 7.6 – Gripper 3 extension" ;
+    dcterms:description "Gripper 3 extension in run 7.6." ;
     qudt:unit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -1250,8 +1250,8 @@ observation:demo-7.6-53-pos-3-obs a sosa:Observation ;
     prov:endedAtTime "2026-09-24T16:23:25+02:00"^^xsd:dateTime .
 
 vpd:demo-7.6-54-pos-4-ds a dcat:Dataset , sosa:Result ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – Pos. 4 [mm]" ;
-    dcterms:description "Time series of Pos. 4 [mm] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2)." ;
+    dcterms:title "Run 7.6 – Gripper 4 extension" ;
+    dcterms:description "Gripper 4 extension in run 7.6." ;
     qudt:unit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -1274,8 +1274,8 @@ observation:demo-7.6-54-pos-4-obs a sosa:Observation ;
     prov:endedAtTime "2026-09-24T16:23:25+02:00"^^xsd:dateTime .
 
 vpd:demo-7.6-55-pos-5-ds a dcat:Dataset , sosa:Result ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – Pos. 5 [mm]" ;
-    dcterms:description "Time series of Pos. 5 [mm] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2)." ;
+    dcterms:title "Run 7.6 – Gripper 5 extension" ;
+    dcterms:description "Gripper 5 extension in run 7.6." ;
     qudt:unit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -1298,8 +1298,8 @@ observation:demo-7.6-55-pos-5-obs a sosa:Observation ;
     prov:endedAtTime "2026-09-24T16:23:25+02:00"^^xsd:dateTime .
 
 vpd:demo-7.6-56-pos-6-ds a dcat:Dataset , sosa:Result ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – Pos. 6 [mm]" ;
-    dcterms:description "Time series of Pos. 6 [mm] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2)." ;
+    dcterms:title "Run 7.6 – Gripper 6 extension" ;
+    dcterms:description "Gripper 6 extension in run 7.6." ;
     qudt:unit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -1322,8 +1322,8 @@ observation:demo-7.6-56-pos-6-obs a sosa:Observation ;
     prov:endedAtTime "2026-09-24T16:23:25+02:00"^^xsd:dateTime .
 
 vpd:demo-7.6-57-pos-7-ds a dcat:Dataset , sosa:Result ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – Pos. 7 [mm]" ;
-    dcterms:description "Time series of Pos. 7 [mm] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2)." ;
+    dcterms:title "Run 7.6 – Gripper 7 extension" ;
+    dcterms:description "Gripper 7 extension in run 7.6." ;
     qudt:unit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;
@@ -1346,8 +1346,8 @@ observation:demo-7.6-57-pos-7-obs a sosa:Observation ;
     prov:endedAtTime "2026-09-24T16:23:25+02:00"^^xsd:dateTime .
 
 vpd:demo-7.6-58-pos-8-ds a dcat:Dataset , sosa:Result ;
-    dcterms:title "Zuschnittstudie_gross_2_20260924_162325 – Pos. 8 [mm]" ;
-    dcterms:description "Time series of Pos. 8 [mm] from run Zuschnittstudie_gross_2_20260924_162325 (Demo 7.6, Zuschnittstudie groß 2)." ;
+    dcterms:title "Run 7.6 – Gripper 8 extension" ;
+    dcterms:description "Gripper 8 extension in run 7.6." ;
     qudt:unit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     prov:wasDerivedFrom vpd:demo-7.6-source ;

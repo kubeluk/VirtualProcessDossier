@@ -22,7 +22,7 @@ SELECT ?trial ?study ?panel ?step ?from ?to ?parameter ?value ?unit WHERE {
   VALUES ?ds { vpd:aplus-37-37-kraft-3-ds }
   ?ds prov:wasGeneratedBy ?obs . ?obs sosa:madeBySensor ?s ; dcterms:isPartOf ?run .
   ?s for:hasRelevanceDuringActivity ?step ; sosa:isHostedBy ?host .
-  ?run dcterms:identifier ?trial ; dcterms:isPartOf/rdfs:label ?study .
+  ?run dcterms:identifier ?trial ; dcterms:isPartOf/rdfs:label ?study . FILTER(LANG(?study) IN ("en", ""))
   ?load wild:inWorkflowInstance ?run ; wild:activityInstanceOf activity:load ; prov:used/dcterms:identifier ?panel .
   ?i wild:inWorkflowInstance ?run ; wild:activityInstanceOf ?step ;
      prov:startedAtTime ?from ; prov:endedAtTime ?to ; prov:used ?set .

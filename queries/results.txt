@@ -1,6 +1,6 @@
 == CQ01-runs
 run,trial,date,study,campaign,panel,material
-workflow/instance/aplus-37#it,115,2026-04-01T14:25:00+02:00,Umformstudie Laminataufbau,KI-FOR Kampagne 2026 01,70F_1.1,A+ PA6-GF70 & Folie
+workflow/instance/aplus-37#it,115,2026-04-01T14:25:00+02:00,Forming study: laminate layup,KI-FOR campaign 2026-01,70F_1.1,A+ PA6-GF70 & Folie
 
 == CQ02-steps-of-run
 model,parent,composition,step,start,end
@@ -129,15 +129,15 @@ source export,vpd#aplus-37-source,,text/tab-separated-values,http://example.com/
 
 == CQ06-what-dataset-observes
 ds,sensor,host,property,foi,unit,quantityKind
-vpd#aplus-37-23-t-o-ds,Laminate top surface temperature sensor (T O),IR oven,Laminate top surface temperature,70F_1.1,http://qudt.org/vocab/unit/DEG_C,http://qudt.org/vocab/quantitykind/Temperature
+vpd#aplus-37-23-t-o-ds,Laminate top surface temperature sensor,IR oven,Laminate top surface temperature,70F_1.1,http://qudt.org/vocab/unit/DEG_C,http://qudt.org/vocab/quantitykind/Temperature
 vpd#aplus-37-37-kraft-3-ds,Gripper 3 force sensor,Gripper 3,Gripper force,Gripper 3,http://qudt.org/vocab/unit/N,http://qudt.org/vocab/quantitykind/Force
 
 == CQ07-context-of-dataset
 trial,study,panel,step,from,to,parameter,value,unit
-115,Umformstudie Laminataufbau,70F_1.1,activity#gripping,2026-04-01T14:22:38.7+02:00,2026-04-01T14:25:19.44+02:00,param#gripperPosition,110,http://qudt.org/vocab/unit/MilliM
-115,Umformstudie Laminataufbau,70F_1.1,activity#gripping,2026-04-01T14:22:38.7+02:00,2026-04-01T14:25:19.44+02:00,param#gripperReworkForce,0,
-115,Umformstudie Laminataufbau,70F_1.1,activity#gripping,2026-04-01T14:22:38.7+02:00,2026-04-01T14:25:19.44+02:00,param#gripperTensionForming,300,
-115,Umformstudie Laminataufbau,70F_1.1,activity#gripping,2026-04-01T14:22:38.7+02:00,2026-04-01T14:25:19.44+02:00,param#gripperTensionHeating,100,
+115,Forming study: laminate layup,70F_1.1,activity#gripping,2026-04-01T14:22:38.7+02:00,2026-04-01T14:25:19.44+02:00,param#gripperPosition,110,http://qudt.org/vocab/unit/MilliM
+115,Forming study: laminate layup,70F_1.1,activity#gripping,2026-04-01T14:22:38.7+02:00,2026-04-01T14:25:19.44+02:00,param#gripperReworkForce,0,
+115,Forming study: laminate layup,70F_1.1,activity#gripping,2026-04-01T14:22:38.7+02:00,2026-04-01T14:25:19.44+02:00,param#gripperTensionForming,300,
+115,Forming study: laminate layup,70F_1.1,activity#gripping,2026-04-01T14:22:38.7+02:00,2026-04-01T14:25:19.44+02:00,param#gripperTensionHeating,100,
 
 == CQ08-data-of-step
 kind,item,from,to,value,unit

@@ -21,7 +21,7 @@ SELECT ?run ?trial ?date ?study ?campaign ?panel ?material WHERE {
   ?run a wild:WorkflowInstance .
   OPTIONAL { ?run dcterms:identifier ?trial }
   OPTIONAL { ?run dcterms:date ?date }
-  OPTIONAL { ?run dcterms:isPartOf ?s . ?s a prov:Plan ; rdfs:label ?study .
-             OPTIONAL { ?s dcterms:isPartOf ?c . ?c rdfs:label ?campaign } }
+  OPTIONAL { ?run dcterms:isPartOf ?s . ?s a prov:Plan ; rdfs:label ?study . FILTER(LANG(?study) IN ("en", ""))
+             OPTIONAL { ?s dcterms:isPartOf ?c . ?c rdfs:label ?campaign FILTER(LANG(?campaign) IN ("en", "")) } }
   OPTIONAL { ?load wild:inWorkflowInstance ?run ; prov:used ?lam . ?lam a for:Laminate ; dcterms:identifier ?panel ; rdfs:label ?material }
 } ORDER BY ?date

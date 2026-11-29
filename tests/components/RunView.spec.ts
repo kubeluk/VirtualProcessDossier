@@ -15,7 +15,7 @@ it('shows the run header, the timeline and the first timed step', async () => {
   const { wrapper, update } = await mountView(RunView, { uri: exampleRun }, '/run')
   const text = wrapper.text()
   expect(text).toContain('Trial 115')
-  expect(text).toContain('Umformstudie Laminataufbau')
+  expect(text).toContain('Forming study: laminate layup')
   expect(text).toContain('70F_1.1')
   const rows = wrapper.findAll('.timeline-row').map((r) => r.text())
   expect(rows.some((r) => r.includes('Heating') && r.includes('17.16–87.48 s'))).toBe(true)
@@ -37,11 +37,7 @@ it('selects a step: settings, window and the data of interest (CQ3, CQ8)', async
   expect(panel.text()).toContain('1000 kN')
   expect(panel.text()).not.toContain('aktuell!')
   expect(
-    panel
-      .findAll('tbody tr')
-      .filter(
-        (r) => r.text().includes('[bar]') || r.text().includes('[kN]') || r.text().includes('[mm]'),
-      ).length,
+    panel.findAll('tbody tr').filter((r) => r.text().includes('CSV')).length,
   ).toBeGreaterThanOrEqual(11)
   const heating = wrapper.findAll('button.timeline-row').find((b) => b.text().includes('Heating'))!
   await heating.trigger('click')

@@ -94,7 +94,7 @@
     qudt:numericValue 47 ;
     qudt:unit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
-    rdfs:comment "LogEI configuration; distance from the symmetry axis taken from the needle points in laminate.ttl."@en ;
+    rdfs:comment "Gripper configuration LogEI."@en ;
     dcterms:source "aktuell!Q12" ;
     prov:wasDerivedFrom vpd:journal-demo .
 
@@ -105,7 +105,7 @@
     qudt:numericValue -101 ;
     qudt:unit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
-    rdfs:comment "LogEI configuration; distance from the symmetry axis taken from the needle points in laminate.ttl."@en ;
+    rdfs:comment "Gripper configuration LogEI."@en ;
     dcterms:source "aktuell!Q12" ;
     prov:wasDerivedFrom vpd:journal-demo .
 
@@ -116,7 +116,7 @@
     qudt:numericValue 89 ;
     qudt:unit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
-    rdfs:comment "LogEI configuration; distance from the symmetry axis taken from the needle points in laminate.ttl."@en ;
+    rdfs:comment "Gripper configuration LogEI."@en ;
     dcterms:source "aktuell!Q12" ;
     prov:wasDerivedFrom vpd:journal-demo .
 
@@ -127,7 +127,7 @@
     qudt:numericValue -94 ;
     qudt:unit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
-    rdfs:comment "LogEI configuration; distance from the symmetry axis taken from the needle points in laminate.ttl."@en ;
+    rdfs:comment "Gripper configuration LogEI."@en ;
     dcterms:source "aktuell!Q12" ;
     prov:wasDerivedFrom vpd:journal-demo .
 
@@ -138,7 +138,7 @@
     qudt:numericValue 114 ;
     qudt:unit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
-    rdfs:comment "LogEI configuration; distance from the symmetry axis taken from the needle points in laminate.ttl."@en ;
+    rdfs:comment "Gripper configuration LogEI."@en ;
     dcterms:source "aktuell!Q12" ;
     prov:wasDerivedFrom vpd:journal-demo .
 
@@ -149,7 +149,7 @@
     qudt:numericValue -114 ;
     qudt:unit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
-    rdfs:comment "LogEI configuration; distance from the symmetry axis taken from the needle points in laminate.ttl."@en ;
+    rdfs:comment "Gripper configuration LogEI."@en ;
     dcterms:source "aktuell!Q12" ;
     prov:wasDerivedFrom vpd:journal-demo .
 
@@ -160,7 +160,7 @@
     qudt:numericValue 103 ;
     qudt:unit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
-    rdfs:comment "LogEI configuration; distance from the symmetry axis taken from the needle points in laminate.ttl."@en ;
+    rdfs:comment "Gripper configuration LogEI."@en ;
     dcterms:source "aktuell!Q12" ;
     prov:wasDerivedFrom vpd:journal-demo .
 
@@ -171,7 +171,7 @@
     qudt:numericValue -105 ;
     qudt:unit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
-    rdfs:comment "LogEI configuration; distance from the symmetry axis taken from the needle points in laminate.ttl."@en ;
+    rdfs:comment "Gripper configuration LogEI."@en ;
     dcterms:source "aktuell!Q12" ;
     prov:wasDerivedFrom vpd:journal-demo .
 
