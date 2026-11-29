@@ -101,8 +101,8 @@ laminate:origin
 ## Needle Points (hand-written)
 
 # The gripper position of this run is the named configuration LogEI (aktuell!Q12), so the generator writes no needle
-# points. These coordinates of the LogEI configuration come from the hand-made material-demo.ttl;
-# same order and conventions as the generated needle points.
+# points. These coordinates match the hand-written per-gripper settings in parameter-values.ttl (15 mm inside the
+# edge, at the gripper position); same order and conventions as the generated needle points.
 
 <laminate/demo-3_6#it> param:hasNeedlePoint <laminate/demo-3_6#needle-1>, <laminate/demo-3_6#needle-2>, <laminate/demo-3_6#needle-3>, <laminate/demo-3_6#needle-4>, <laminate/demo-3_6#needle-5>, <laminate/demo-3_6#needle-6>, <laminate/demo-3_6#needle-7>, <laminate/demo-3_6#needle-8> .
 

@@ -11,6 +11,10 @@
 # Process only. The laminate stays in the gripper frame for the inspection, where a camera scans it from four angles.
 # Sensors and logged channels are not activities here; they are described as sensors with
 # for:hasRelevanceDuringActivity (see docs/observation-context.md). Inspection is a real observation step.
+#
+# The in-frame setup is the FoFa demonstrator, a physical system of its own (vpd/systems-inframe.ttl). It shares no
+# activity with the ICT model (workflow-ict.ttl): the steps both setups have carry the suffix Fofa here (loadFofa,
+# grippingFofa, ...), so that ssn:implementedBy and ssn:hasInput (vpd/inputs-inframe.ttl) name this system only.
 
 ## Stamp Forming
 
@@ -27,28 +31,28 @@ activity:stampFormingFlow a wild:SequentialActivity ;
     ssn:implementedBy <system/demonstrator#it> ;
     rdfs:label "Stamp Forming Behaviour" ;
     rdfs:comment "The stamp forming activity loads the laminate, runs gripping in parallel with manufacturing and inspection, and unloads the formed laminate." ;
-    wild:hasChildActivities ( activity:load activity:run activity:unload ) ;
-    wild:hasChildActivity activity:load ;
+    wild:hasChildActivities ( activity:loadFofa activity:run activity:unloadFofa ) ;
+    wild:hasChildActivity activity:loadFofa ;
     wild:hasChildActivity activity:run ;
-    wild:hasChildActivity activity:unload .
+    wild:hasChildActivity activity:unloadFofa .
 
 ## Composite Activities
 
 activity:run a wild:ParallelActivity ;
     rdfs:label "Run" ;
     rdfs:comment "The run activity holds the laminate in the gripper frame while it is manufactured and inspected." ;
-    wild:hasChildActivities ( activity:gripping activity:manufacture ) ;
-    wild:hasChildActivity activity:gripping ;
+    wild:hasChildActivities ( activity:grippingFofa activity:manufacture ) ;
+    wild:hasChildActivity activity:grippingFofa ;
     wild:hasChildActivity activity:manufacture .
 
 activity:manufacture a wild:SequentialActivity ;
     rdfs:label "Manufacture" ;
     rdfs:comment "The manufacturing activity sequences transfer to the oven, heating, transfer to the press, pressing, transfer to inspection, inspection, and transfer to unloading." ;
-    wild:hasChildActivities ( activity:moveToOven activity:heating activity:moveToPress activity:pressing activity:moveToInspection activity:inspection activity:moveToUnload ) ;
-    wild:hasChildActivity activity:moveToOven ;
-    wild:hasChildActivity activity:heating ;
-    wild:hasChildActivity activity:moveToPress ;
-    wild:hasChildActivity activity:pressing ;
+    wild:hasChildActivities ( activity:moveToOvenFofa activity:heatingFofa activity:moveToPressFofa activity:pressingFofa activity:moveToInspection activity:inspection activity:moveToUnload ) ;
+    wild:hasChildActivity activity:moveToOvenFofa ;
+    wild:hasChildActivity activity:heatingFofa ;
+    wild:hasChildActivity activity:moveToPressFofa ;
+    wild:hasChildActivity activity:pressingFofa ;
     wild:hasChildActivity activity:moveToInspection ;
     wild:hasChildActivity activity:inspection ;
     wild:hasChildActivity activity:moveToUnload .
@@ -67,42 +71,46 @@ activity:inspection a wild:SequentialActivity ;
 
 ### Actuation
 
-activity:load a wild:AtomicActivity ;
+activity:loadFofa a wild:AtomicActivity ;
     rdfs:label "Load laminate" ;
     rdfs:comment "The loading activity involves placing a laminate into the gripper frame." .
 
-activity:gripping a wild:AtomicActivity ;
+activity:grippingFofa a wild:AtomicActivity ;
     rdfs:label "Gripping" ;
     rdfs:comment "The gripping activity involves the use of the gripper frame to hold the laminate from loading until unloading, while it is moved, heated and pressed." ;
-    ssn:implementedBy <system/frame/1#it> .
+    ssn:implementedBy <system/frame/2#it> .
 
-activity:moveToOven a wild:AtomicActivity ;
+activity:moveToOvenFofa a wild:AtomicActivity ;
     rdfs:label "Move to oven" ;
-    rdfs:comment "The moving activity involves transferring the laminate from the loading station to the oven." .
+    rdfs:comment "The moving activity involves transferring the laminate from the loading station to the oven." ;
+    ssn:implementedBy <system/axis/1#it> .
 
-activity:heating a wild:AtomicActivity ;
+activity:heatingFofa a wild:AtomicActivity ;
     rdfs:label "Heating" ;
     rdfs:comment "The heating activity involves the use of the IR oven to heat the laminate to the desired temperature." ;
-    ssn:implementedBy <system/oven/1#it> .
+    ssn:implementedBy <system/oven/2#it> .
 
-activity:moveToPress a wild:AtomicActivity ;
+activity:moveToPressFofa a wild:AtomicActivity ;
     rdfs:label "Move to press" ;
-    rdfs:comment "The moving activity involves transferring the laminate from the oven to the press." .
+    rdfs:comment "The moving activity involves transferring the laminate from the oven to the press." ;
+    ssn:implementedBy <system/axis/1#it> .
 
-activity:pressing a wild:AtomicActivity ;
+activity:pressingFofa a wild:AtomicActivity ;
     rdfs:label "Pressing" ;
     rdfs:comment "The pressing activity involves the use of the press to shape the laminate." ;
-    ssn:implementedBy <system/press/1#it> .
+    ssn:implementedBy <system/press/2#it> .
 
 activity:moveToInspection a wild:AtomicActivity ;
     rdfs:label "Move to inspection" ;
-    rdfs:comment "The moving activity involves transferring the laminate in the gripper frame from the press to the quality check." .
+    rdfs:comment "The moving activity involves transferring the laminate in the gripper frame from the press to the quality check." ;
+    ssn:implementedBy <system/axis/1#it> .
 
 activity:moveToUnload a wild:AtomicActivity ;
     rdfs:label "Move to unload" ;
-    rdfs:comment "The moving activity involves transferring the laminate in the gripper frame from the quality check to the unload station." .
+    rdfs:comment "The moving activity involves transferring the laminate in the gripper frame from the quality check to the unload station." ;
+    ssn:implementedBy <system/axis/1#it> .
 
-activity:unload a wild:AtomicActivity ;
+activity:unloadFofa a wild:AtomicActivity ;
     rdfs:label "Unload" ;
     rdfs:comment "The unloading activity involves the removal of the formed laminate from the gripper frame." .
 

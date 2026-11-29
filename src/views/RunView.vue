@@ -375,16 +375,16 @@ const t0 = computed(() => loggingStart(g.value, uri.value))
         </div>
         <ChannelTable :graph="g" :run="uri" :channels="group.channels" />
       </section>
-      <section v-if="withoutSensor.length" class="card flush">
-        <div class="card-head">
+      <details v-if="withoutSensor.length" class="card flush without-sensor">
+        <summary class="card-head">
           <h3>Channels without a sensor</h3>
           <span class="muted small"
             >{{ withoutSensor.length }} channels: logged, but not yet described as sensor
             readings</span
           >
-        </div>
+        </summary>
         <ChannelTable :graph="g" :run="uri" :channels="withoutSensor" compact />
-      </section>
+      </details>
       <p v-if="!data.channels.length" class="notice">No channel data is recorded for this run.</p>
       <p class="small muted">
         <RouterLink :to="{ path: '/datasets', query: { run: uri } }"

@@ -18,7 +18,8 @@ describe('EquipmentView', () => {
         expect.stringContaining('Gripper frame'),
       ]),
     )
-    const press = machines.find((m) => m.find('h3').text().startsWith('Press'))!
+    // The ICT press; the FoFa demonstrator has a press of its own.
+    const press = machines.find((m) => /^Press\b(?! \(FoFa)/.test(m.find('h3').text()))!
     expect(press.text()).toContain('11 sensors')
     const groups = press.findAll('details.sensor-group')
     expect(groups.map((d) => d.find('summary').text())).toEqual([

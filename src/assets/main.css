@@ -329,6 +329,21 @@ th.num {
 .card.flush > .card-head {
   padding: 16px 20px 0;
 }
+.card.flush > summary.card-head {
+  padding-bottom: 16px;
+  margin-bottom: 0;
+  list-style: none;
+}
+.card.flush > summary.card-head::-webkit-details-marker {
+  display: none;
+}
+.card.flush > summary.card-head h3::before {
+  content: '▸ ';
+  color: var(--muted);
+}
+.card.flush[open] > summary.card-head h3::before {
+  content: '▾ ';
+}
 .card-head {
   display: flex;
   flex-wrap: wrap;

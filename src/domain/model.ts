@@ -46,6 +46,7 @@ export function describeState(iri: string): string {
     initialized: 'Initialized',
     done: 'Completed',
     active: 'Active',
+    uninitialized: 'Not recorded',
   }
   return iri ? (states[iri.replace(NS.wild, '')] ?? iri.replace(NS.wild, '')) : 'Not recorded'
 }

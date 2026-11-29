@@ -35,7 +35,12 @@ describe('run context of aplus-37', () => {
 
   it('CQ1: spring runs belong to campaign 2026-01, September runs to 2026-02', async () => {
     const g = await dataGraph()
-    const runs = typed(g, NS.wild + 'WorkflowInstance').map((t) => t.value)
+    // The journal runs of the ICT setup; the FoFa PLC runs have no study yet.
+    const runs = typed(g, NS.wild + 'WorkflowInstance')
+      .map((t) => t.value)
+      .filter(
+        (r) => value(g, r, NS.wild + 'workflowInstanceOf') === NS.workflow + 'stampFormingIct',
+      )
     expect(runs).toHaveLength(11)
     const byCampaign = runs.map((r) => [
       value(g, r, NS.dct + 'date').slice(0, 7),

@@ -117,6 +117,7 @@ export function unit(iri: string): string {
     KiloN: 'kN',
     BAR: 'bar',
     DEG_C: '°C',
+    K: 'K',
     SEC: 's',
     'MilliM-PER-SEC': 'mm/s',
     DEG: '°',
