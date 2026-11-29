@@ -44,7 +44,14 @@
 <workflow/instance/demo-3_6#gripping> prov:used <workflow/instance/demo-3_6#setting-gripperTensionHeating> ,
         <workflow/instance/demo-3_6#setting-gripperTensionForming> ,
         <workflow/instance/demo-3_6#setting-gripperReworkForce> ,
-        <workflow/instance/demo-3_6#setting-gripperPosition> .
+        <workflow/instance/demo-3_6#setting-gripperPosition-1> ,
+        <workflow/instance/demo-3_6#setting-gripperPosition-2> ,
+        <workflow/instance/demo-3_6#setting-gripperPosition-3> ,
+        <workflow/instance/demo-3_6#setting-gripperPosition-4> ,
+        <workflow/instance/demo-3_6#setting-gripperPosition-5> ,
+        <workflow/instance/demo-3_6#setting-gripperPosition-6> ,
+        <workflow/instance/demo-3_6#setting-gripperPosition-7> ,
+        <workflow/instance/demo-3_6#setting-gripperPosition-8> .
 
 <workflow/instance/demo-3_6#heating> prov:used <workflow/instance/demo-3_6#setting-targetLaminateTemperatureTop> ,
         <workflow/instance/demo-3_6#setting-targetLaminateTemperatureBottom> ,
@@ -80,9 +87,91 @@
     dcterms:source "aktuell!P12" ;
     prov:wasDerivedFrom vpd:journal-demo .
 
-<workflow/instance/demo-3_6#setting-gripperPosition> a for:Setting , prov:Entity ;
+<workflow/instance/demo-3_6#setting-gripperPosition-1> a for:Setting , prov:Entity ;
     for:parameter param:gripperPosition ;
-    rdf:value "LogEI" ;
+    for:gripper <system/frame/1#gripper-1> ;
+    for:referencePoint gripperframe:side-right ;
+    qudt:numericValue 47 ;
+    qudt:unit unit:MilliM ;
+    qudt:hasQuantityKind quantitykind:Length ;
+    rdfs:comment "LogEI configuration; distance from the symmetry axis taken from the needle points in laminate.ttl."@en ;
+    dcterms:source "aktuell!Q12" ;
+    prov:wasDerivedFrom vpd:journal-demo .
+
+<workflow/instance/demo-3_6#setting-gripperPosition-2> a for:Setting , prov:Entity ;
+    for:parameter param:gripperPosition ;
+    for:gripper <system/frame/1#gripper-2> ;
+    for:referencePoint gripperframe:side-right ;
+    qudt:numericValue -101 ;
+    qudt:unit unit:MilliM ;
+    qudt:hasQuantityKind quantitykind:Length ;
+    rdfs:comment "LogEI configuration; distance from the symmetry axis taken from the needle points in laminate.ttl."@en ;
+    dcterms:source "aktuell!Q12" ;
+    prov:wasDerivedFrom vpd:journal-demo .
+
+<workflow/instance/demo-3_6#setting-gripperPosition-3> a for:Setting , prov:Entity ;
+    for:parameter param:gripperPosition ;
+    for:gripper <system/frame/1#gripper-3> ;
+    for:referencePoint gripperframe:side-left ;
+    qudt:numericValue 89 ;
+    qudt:unit unit:MilliM ;
+    qudt:hasQuantityKind quantitykind:Length ;
+    rdfs:comment "LogEI configuration; distance from the symmetry axis taken from the needle points in laminate.ttl."@en ;
+    dcterms:source "aktuell!Q12" ;
+    prov:wasDerivedFrom vpd:journal-demo .
+
+<workflow/instance/demo-3_6#setting-gripperPosition-4> a for:Setting , prov:Entity ;
+    for:parameter param:gripperPosition ;
+    for:gripper <system/frame/1#gripper-4> ;
+    for:referencePoint gripperframe:side-left ;
+    qudt:numericValue -94 ;
+    qudt:unit unit:MilliM ;
+    qudt:hasQuantityKind quantitykind:Length ;
+    rdfs:comment "LogEI configuration; distance from the symmetry axis taken from the needle points in laminate.ttl."@en ;
+    dcterms:source "aktuell!Q12" ;
+    prov:wasDerivedFrom vpd:journal-demo .
+
+<workflow/instance/demo-3_6#setting-gripperPosition-5> a for:Setting , prov:Entity ;
+    for:parameter param:gripperPosition ;
+    for:gripper <system/frame/1#gripper-5> ;
+    for:referencePoint gripperframe:side-top ;
+    qudt:numericValue 114 ;
+    qudt:unit unit:MilliM ;
+    qudt:hasQuantityKind quantitykind:Length ;
+    rdfs:comment "LogEI configuration; distance from the symmetry axis taken from the needle points in laminate.ttl."@en ;
+    dcterms:source "aktuell!Q12" ;
+    prov:wasDerivedFrom vpd:journal-demo .
+
+<workflow/instance/demo-3_6#setting-gripperPosition-6> a for:Setting , prov:Entity ;
+    for:parameter param:gripperPosition ;
+    for:gripper <system/frame/1#gripper-6> ;
+    for:referencePoint gripperframe:side-top ;
+    qudt:numericValue -114 ;
+    qudt:unit unit:MilliM ;
+    qudt:hasQuantityKind quantitykind:Length ;
+    rdfs:comment "LogEI configuration; distance from the symmetry axis taken from the needle points in laminate.ttl."@en ;
+    dcterms:source "aktuell!Q12" ;
+    prov:wasDerivedFrom vpd:journal-demo .
+
+<workflow/instance/demo-3_6#setting-gripperPosition-7> a for:Setting , prov:Entity ;
+    for:parameter param:gripperPosition ;
+    for:gripper <system/frame/1#gripper-7> ;
+    for:referencePoint gripperframe:side-bottom ;
+    qudt:numericValue 103 ;
+    qudt:unit unit:MilliM ;
+    qudt:hasQuantityKind quantitykind:Length ;
+    rdfs:comment "LogEI configuration; distance from the symmetry axis taken from the needle points in laminate.ttl."@en ;
+    dcterms:source "aktuell!Q12" ;
+    prov:wasDerivedFrom vpd:journal-demo .
+
+<workflow/instance/demo-3_6#setting-gripperPosition-8> a for:Setting , prov:Entity ;
+    for:parameter param:gripperPosition ;
+    for:gripper <system/frame/1#gripper-8> ;
+    for:referencePoint gripperframe:side-bottom ;
+    qudt:numericValue -105 ;
+    qudt:unit unit:MilliM ;
+    qudt:hasQuantityKind quantitykind:Length ;
+    rdfs:comment "LogEI configuration; distance from the symmetry axis taken from the needle points in laminate.ttl."@en ;
     dcterms:source "aktuell!Q12" ;
     prov:wasDerivedFrom vpd:journal-demo .
 
