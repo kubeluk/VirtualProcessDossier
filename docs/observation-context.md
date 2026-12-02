@@ -1,6 +1,6 @@
 # Observation context: process workflow and measurement setup
 
-This note records a modelling decision. It replaces the earlier approach (until commit `2c3f1d6`), where every
+This note records a modelling decision. It replaces the earlier approach, where every
 logged channel had its own observation activity in the workflow. Examples refer to
 run aplus-37 (`#70F1.1_Aplus_Laminataufbau_37_20260401_142533`).
 
@@ -82,8 +82,7 @@ observation:aplus-37-23-T_O-obs a sosa:Observation ;
 
 The meaningful slice of T O in aplus-37 is then a query: the instance of the activity the sensor is
 `for:hasRelevanceDuringActivity` in this run, cut to its times. If needed, slices can be materialised as datasets with
-`prov:wasDerivedFrom` the channel and a link to the activity instance (the "step slice" of
-`drafts/hybrid-observations/`), but they are derived, not modelled by hand.
+`prov:wasDerivedFrom` the channel and a link to the activity instance (a "step slice"), but they are derived, not modelled by hand.
 
 ## 4. Meaning of `for:hasRelevanceDuringActivity`
 
@@ -127,12 +126,13 @@ process is not.
 ## 7. Consequences for this folder
 
 - Both workflow models are process-only; the 45 channel observation activities and the observe wrappers are gone.
-  Two models remain because there are two setups whose *processes* differ: in `data/workflow-ict.ttl` (the example
-  data) the laminate is removed from the grippers and then photographed once; in `data/workflow.ttl` it stays in the
-  frame and a camera scans it from four angles. That difference, not the sensors, is what the `Ict` suffix marks now.
+  Two models remain because there are two setups whose *processes* differ: in `data/workflow-ict.ttl` (the KI-FOR
+  campaign runs) the laminate is removed from the grippers and then photographed once; in `data/workflow.ttl` (the FoFa
+  in-frame demonstrator) it stays in the frame and a camera scans it from four angles. That difference, not the sensors, is what the `Ict` suffix marks now.
 - The channel observations in `vpd.ttl` drop `wild:activityInstanceOf` / `wild:inWorkflowInstance` and get
   `sosa:madeBySensor` (and `sosa:hasFeatureOfInterest` where known) instead.
-- A measurement-setup file describes sensors: host machine, observed property, `for:hasRelevanceDuringActivity`.
+- One measurement-setup file per setup describes its sensors (host machine, observed property,
+  `for:hasRelevanceDuringActivity`): `data/systems.ttl` for ICT, `data/systems-inframe.ttl` for the FoFa demonstrator.
 - Step times are given: every activity instance has `prov:startedAtTime` and `prov:endedAtTime`. Slicing a channel
   needs nothing else.
 - CQs served (`docs/competency-questions.md`): CQ2 (step times), CQ6 (sensor, machine, property and feature of a
@@ -143,7 +143,6 @@ process is not.
 
 - `for:` is provisional; its terms are declared in `data/vocabulary.ttl`. `for:hasRelevanceDuringActivity` could later be
   derived from sensor host and material location.
-- Whether a channel is a `sosa:Sensor` or a channel of a sensor (`ssn:System` with subsystems) depends on
-  `Columns.md`.
+- Whether a channel is a `sosa:Sensor` or a channel of a sensor (`ssn:System` with subsystems) is undecided.
 - Controller outputs (Zone, Leistung) and setpoints (`T O/U soll`) are not sensor readings and need their own pattern
   (`sosa:Actuation` or plan values).

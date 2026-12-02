@@ -19,13 +19,13 @@ The server only needs a Vite app that builds to `dist/` and talks to `/sparql` a
 
 ## Code to reuse unchanged
 
-- `src/domain/`: RDF terms, workflow initialization, laminate logic, validation.
+- `src/domain/`: RDF terms, workflow and run context, laminate logic, validation.
 - `src/services/repository.ts`: SPARQL queries and guarded writes.
 - `src/stores/`: reuse where possible; adapt only the shape the views need.
 - `data/`, `scripts/seed.ts`, and the unit/integration tests for the domain contract
   (see AGENTS.md, Domain Contract).
 
-The UI writes to the production dataset, so a new look must not mean new SPARQL writes.
+The UI is read-only for now; the upcoming writers will write to the production dataset, so a new look must not mean new SPARQL writes.
 
 ## Code free to redesign
 
@@ -50,9 +50,9 @@ The UI writes to the production dataset, so a new look must not mean new SPARQL 
 1. `npm run build && npm run lint && npm test`.
 2. `docker compose up --build`, then on `http://localhost:8080`:
    - Hard-refresh a deep page (for example a laminate detail page).
-   - Open `/id/laminate/1` and confirm it lands on that laminate.
-   - Equipment, runs, datasets, and run preparation load; no 404s in dev tools.
-3. Optionally preview against real data with `npm run dev:remote` (writes hit production).
+   - Open `/id/laminate/aplus-37` and confirm it lands on that laminate.
+   - Overview, runs, datasets, laminates, measurement setup and workflows load; no 404s in dev tools.
+3. Optionally preview against real data with `npm run dev:remote` (it reads the deployed dataset).
 
 ## Timing
 

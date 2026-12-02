@@ -17,7 +17,7 @@ docker compose up --build
 - UI: http://localhost:8080
 - Fuseki: http://localhost:3030 (development credentials: admin / admin)
 
-On an empty store, the seed service validates every Turtle file below `data/` against `data/shapes.ttl` and loads them in one request, keeping their identities, values and URLs. That covers the shared models plus every run folder in `data/demo-runs/`. Seeding generates no extra records.
+On an empty store, the seed service validates every Turtle file below `data/` against the SHACL shapes in `data/` (`shapes.ttl`, `shapes-inframe.ttl`) and loads them in one request, keeping their identities, values and URLs. That covers the shared models plus every run folder in `data/demo-runs/`. Seeding generates no extra records.
 
 A nonempty store is never changed: the seed does not migrate or replace existing records. To explicitly reset this project's development data:
 
@@ -59,7 +59,7 @@ npm run lint
 npm test
 ```
 
-Lint is read-only. The unit tests run the competency questions on the `data/` files: the example answers for run aplus-37 in `docs/competency-questions.md`. They also cover seed validation, the repository's request contract (reads only to `/sparql`, writes only to `/update`), date parsing and QR labels. Component tests render the run, dataset and laminate pages from the same data.
+Lint is read-only. The unit tests run the competency questions on the `data/` files: the example answers for run aplus-37 in `docs/competency-questions.md`. They also cover the FoFa PLC run, seed validation, the repository's request contract (reads only to `/sparql`, writes only to `/update`), date parsing and QR labels. Component tests render the run, dataset, laminate and measurement-setup pages from the same data.
 
 ## Deploy the UI against an existing Fuseki
 
@@ -150,9 +150,9 @@ Browser testing is left to the user. See [the manual checks](docs/ui-verificatio
 
 ## Model and implementation
 
-The authoritative model is in [data](data): `workflow*.ttl` (process models), `inputs.ttl` (parameters per activity), `properties.ttl`, `systems.ttl` (machines and sensors with `for:hasRelevanceDuringActivity`), `reference-points.ttl`, `vocabulary.ttl`, `shapes.ttl`, and one folder per run in `data/demo-runs/`. The SPARQL queries for the competency questions are in [queries](queries) (`queries/run.sh`).
+The authoritative model is in [data](data): `workflow*.ttl` (process models), `inputs.ttl` (parameters per activity), `properties.ttl`, `systems.ttl` (machines and sensors with `for:hasRelevanceDuringActivity`), `reference-points.ttl`, `vocabulary.ttl`, `shapes.ttl`, and one folder per run in `data/demo-runs/`. The FoFa in-frame demonstrator adds its own `inputs-inframe.ttl`, `systems-inframe.ttl` and `shapes-inframe.ttl`; its runs come from PLC uploads instead of the journal. The SPARQL queries for the competency questions are in [queries](queries) (`queries/run.sh`).
 
-- A run is a `wild:WorkflowInstance` with trial (`dcterms:identifier`), date, study (`dcterms:isPartOf` a `prov:Plan`, part of a campaign) and the journal it was derived from.
+- A run is a `wild:WorkflowInstance` with trial (`dcterms:identifier`), date, study (`dcterms:isPartOf` a `prov:Plan`, part of a campaign) and the journal or PLC upload it was derived from.
 - The laminate is what the `activity:load` instance `prov:used`. Laminates follow the laminate pattern (`parameter:` = `http://purl.org/for/parameter#`); needle points have `for:x`/`for:y` relative to `laminate:origin`.
 - Settings are `for:Setting` resources used by the activity instance they apply to (`prov:used`), with `for:parameter` (`param:` = `http://purl.org/for/param#`), a value and unit, or an ordered `for:profile`. Per-gripper settings name `for:gripper` and `for:referencePoint`.
 - Step times are `prov:startedAtTime`/`prov:endedAtTime` on activity instances. The UI shows them in seconds from the start of logging and never fills missing times.

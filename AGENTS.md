@@ -6,7 +6,7 @@ This file is the single source of truth for repository instructions.
 
 Virtual Process Dossier is a Vue 3/TypeScript UI backed by an RDF store (Apache Jena Fuseki).
 
-- `src/domain/`: RDF terms, workflow initialization, laminate logic, and validation.
+- `src/domain/`: RDF terms, workflow and run context, laminate logic, and validation.
 - `src/services/repository.ts`: SPARQL queries and guarded writes.
 - `src/components/`, `src/views/`: reusable UI and routed pages; `src/stores/` holds Pinia state.
 - `src/assets/`: styles.
@@ -55,13 +55,13 @@ Never automatically clear, migrate, or reseed nonempty application data. Use `.e
 
 ## Domain Contract
 
-- A run is a `wild:WorkflowInstance` (`wild:workflowInstanceOf` a workflow model) with `dcterms:identifier` (trial), `dcterms:date`, `dcterms:isPartOf` a study (`prov:Plan`, part of a campaign), and `prov:wasDerivedFrom` its journal.
+- A run is a `wild:WorkflowInstance` (`wild:workflowInstanceOf` a workflow model) with `dcterms:identifier` (trial), `dcterms:date`, `dcterms:isPartOf` a study (`prov:Plan`, part of a campaign), and `prov:wasDerivedFrom` its journal or PLC upload.
 - Activity instances (`wild:inWorkflowInstance`, `wild:activityInstanceOf`) carry the given `prov:startedAtTime`/`prov:endedAtTime`. Never fabricate or fill missing times or states.
 - Settings are `for:Setting` with `for:parameter` (`param:` = `http://purl.org/for/param#`), `prov:used` by the activity instance they apply to; per-gripper settings name `for:gripper` and `for:referencePoint`; profiles are ordered `for:profile` lists. Preserve exact namespaces, units and list order.
 - The laminate is `prov:used` by the `activity:load` instance. The laminate pattern uses `parameter:` = `http://purl.org/for/parameter#`; needle points have `for:x`/`for:y`.
 - Channel datasets are `sosa:hasResult` of observations that are `dcterms:isPartOf` the run and `sosa:madeBySensor` a sensor. A sensor's `for:hasRelevanceDuringActivity` names the workflow activity whose window is of interest; compute the slice from that activity's instance in the same run, never store it. Channels without a sensor stay visible as such.
 - Provenance follows `prov:wasDerivedFrom`/`prov:hadPrimarySource` and `dcterms:source` (journal cells).
-- The UI is read-only for now. Keep the write path (`update`, `guardedInsert`, `validateGraph`) for upcoming writers: validate a new graph against `data/shapes.ttl` before any write; new identities are fresh and repeated submissions are guarded.
+- The UI is read-only for now. Keep the write path (`update`, `guardedInsert`, `validateGraph`) for upcoming writers: validate a new graph against the shapes in `data/` (`shapes*.ttl`) before any write; new identities are fresh and repeated submissions are guarded.
 - Seed every Turtle file below `data/` only into an empty dataset. Each seeded run has a single state; a laminate is used by at most one run.
 
 ## User Flows

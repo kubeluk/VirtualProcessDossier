@@ -23,7 +23,7 @@ The repository test checks that every read goes to `/sparql` and that the kept w
 
 The user performs browser testing; no automated end-to-end suite is included.
 
-1. Start a fresh development stack (`docker compose down -v && docker compose up --build`) and confirm the overview shows 11 runs, 11 laminates, 45 sensors, the campaigns *KI-FOR campaign 2026-01* (7 runs) and *KI-FOR campaign 2026-02* (4 runs), and their studies.
+1. Start a fresh development stack (`docker compose down -v && docker compose up --build`) and confirm the overview shows 12 runs, 11 laminates, 74 sensors, the campaigns *KI-FOR campaign 2026-01* (7 runs), *KI-FOR campaign 2026-02* (4 runs) and *FoFa Demonstrator Runs* (1 run), and their studies.
 2. Open **What happened in a run?** (trial 115). Check the header (date, study, laminate 70F_1.1, workflow, 58 datasets). On the timeline, the bars must match CQ2; Load, Unload and Photograph laminate show *No times recorded*.
 3. Click each timed step. Heating shows the IR oven, 280/280 °C, holding time 10 s and zone powers; pressing shows 1000 kN, the closing profile (expand its five points) and the eleven press channels; gripping shows tension, rework force, the gripper-frame plot with grippers 1–8 at ±110 mm and the eight needle points. The URL keeps the step; reload and navigate back.
 4. Open the *Settings*, *Laminate* and *Data* tabs. Data groups channels by IR oven, press and gripper frame and lists the 13 channels without a sensor separately. No page shows journal cells (`aktuell!…`), a Source column, the journal (xlsx) or the source export (txt).
@@ -31,9 +31,10 @@ The user performs browser testing; no automated end-to-end suite is included.
 6. On Datasets, use **Example: 280 °C heating, laminates with film**. Exactly T O and T U of trial 115 must remain. Change the value to 270 (no results), clear the filters, filter by machine, sensor and step, and page through the results. Only channels are listed (no Kind filter).
 7. Open the measurement setup and the workflows. Each machine lists its sensors collapsed by observed property and states once the step they are relevant during; expanding a group lists its sensors by name, without channel headers; the ICT workflow shows its composition, machines and parameters per step.
 8. Open demo runs without channel data: they must show their settings and laminate and state that no channel data is recorded, without errors.
-9. Explore *All metadata* on run, dataset and laminate pages: nested quantities, ordered lists and referring records.
-10. Repeat the main navigation on a narrow screen and with the keyboard only (timeline rows are buttons).
-11. Check dev tools: no 404s and no `/update` requests.
+9. Open the FoFa run of 2026-11-27. It follows the in-frame workflow; load, move to oven and heating show *Not recorded* and no times; the laminate is missing and stays marked as not recorded. Its press and gripper frame are the FoFa demonstrator's, separate from the ICT machines of the same name.
+10. Explore *All metadata* on run, dataset and laminate pages: nested quantities, ordered lists and referring records.
+11. Repeat the main navigation on a narrow screen and with the keyboard only (timeline rows are buttons).
+12. Check dev tools: no 404s and no `/update` requests.
 
 ## Laminate QR labels and persistent entry
 
@@ -46,6 +47,6 @@ Follow the README's [direct UI route test](../README.md#test-the-ui-route-withou
 
 ## Startup behaviour
 
-- Empty dataset: validate all of `data/` against `data/shapes.ttl`, then load it in one Graph Store request before the UI starts.
+- Empty dataset: validate all of `data/` against its SHACL shapes (`shapes.ttl`, `shapes-inframe.ttl`), then load it in one Graph Store request before the UI starts.
 - Nonempty dataset: preserve all triples and skip loading.
 - Invalid data or a failed upload: the seed exits unsuccessfully, and Compose does not start the UI through its seed dependency.
