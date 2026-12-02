@@ -12,7 +12,15 @@ import {
   workflowTree,
 } from '../../src/domain/model'
 import { readLaminate } from '../../src/domain/laminate'
-import { DATA, canonical, exampleLaminate, exampleRun, kraft3 } from '../helpers'
+import {
+  DATA,
+  bottomTemperature,
+  canonical,
+  exampleLaminate,
+  exampleRun,
+  kraft3,
+  topTemperature,
+} from '../helpers'
 
 const url = process.env.FUSEKI_URL ?? 'http://localhost:3330'
 const dataset = 'vpd_it_' + Date.now()
@@ -52,12 +60,12 @@ describe('seeding a real Fuseki', () => {
 describe('competency questions against Fuseki', () => {
   it('CQ1: lists runs with study, campaign and laminate', async () => {
     const runs = await repo.listRuns({}, 100)
-    expect(runs.total).toBe(11)
+    expect(runs.total).toBe(12)
     const example = runs.items.find((r) => r.uri === exampleRun)!
     expect(example).toMatchObject({
       trial: '115',
-      studyLabel: 'Umformstudie Laminataufbau',
-      campaignLabel: 'KI-FOR campaign 2026-01',
+      study: BASE + 'study/umformstudie-laminataufbau#it',
+      campaign: BASE + 'campaign/ki-for-2026-01#it',
       panel: '70F_1.1',
       material: 'A+ PA6-GF70 & Folie',
       datasetCount: 58,
@@ -92,7 +100,7 @@ describe('competency questions against Fuseki', () => {
       film: '1',
       quantityKind: 'http://qudt.org/vocab/quantitykind/Temperature',
     })
-    expect(cq9.items.map((d) => d.label.split(' – ')[1]).sort()).toEqual(['T O [°C]', 'T U [°C]'])
+    expect(cq9.items.map((d) => d.uri).sort()).toEqual([topTemperature, bottomTemperature])
     expect(
       (await repo.listDatasets({ step: NS.activity + 'pressing', run: exampleRun })).total,
     ).toBe(11)
