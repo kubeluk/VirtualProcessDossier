@@ -102,7 +102,7 @@ vpd:demo-7.3-source a dcat:DatasetSeries ;
     dcat:mediaType "text/tab-separated-values" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401.txt> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401.txt> ;
     ] .
 
 vpd:demo-7.3-01-p-kav-ds a dcat:Dataset , sosa:Result ;
@@ -116,7 +116,7 @@ vpd:demo-7.3-01-p-kav-ds a dcat:Dataset , sosa:Result ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/01_P_Kav_bar.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/01_P_Kav_bar.csv> ;
     ] ;
     prov:wasGeneratedBy observation:demo-7.3-01-p-kav-obs .
 
@@ -140,7 +140,7 @@ vpd:demo-7.3-02-pos-ext-1-ds a dcat:Dataset ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/02_Pos_Ext_1_mm.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/02_Pos_Ext_1_mm.csv> ;
     ] .
 
 vpd:demo-7.3-03-pos-ext-2-ds a dcat:Dataset ;
@@ -154,7 +154,7 @@ vpd:demo-7.3-03-pos-ext-2-ds a dcat:Dataset ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/03_Pos_Ext_2_mm.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/03_Pos_Ext_2_mm.csv> ;
     ] .
 
 vpd:demo-7.3-04-pos-ext-3-ds a dcat:Dataset ;
@@ -168,7 +168,7 @@ vpd:demo-7.3-04-pos-ext-3-ds a dcat:Dataset ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/04_Pos_Ext_3_mm.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/04_Pos_Ext_3_mm.csv> ;
     ] .
 
 vpd:demo-7.3-05-pos-ext-4-ds a dcat:Dataset ;
@@ -182,7 +182,7 @@ vpd:demo-7.3-05-pos-ext-4-ds a dcat:Dataset ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/05_Pos_Ext_4_mm.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/05_Pos_Ext_4_mm.csv> ;
     ] .
 
 vpd:demo-7.3-06-wsez-ds a dcat:Dataset , sosa:Result ;
@@ -196,7 +196,7 @@ vpd:demo-7.3-06-wsez-ds a dcat:Dataset , sosa:Result ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/06_WSEZ_mm.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/06_WSEZ_mm.csv> ;
     ] ;
     prov:wasGeneratedBy observation:demo-7.3-06-wsez-obs .
 
@@ -220,7 +220,7 @@ vpd:demo-7.3-07-wsp-ds a dcat:Dataset , sosa:Result ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/07_WSP_mm.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/07_WSP_mm.csv> ;
     ] ;
     prov:wasGeneratedBy observation:demo-7.3-07-wsp-obs .
 
@@ -244,7 +244,7 @@ vpd:demo-7.3-08-wvp-ds a dcat:Dataset ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/08_WVP_mm_s.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/08_WVP_mm_s.csv> ;
     ] .
 
 vpd:demo-7.3-09-sp-1-ds a dcat:Dataset , sosa:Result ;
@@ -258,7 +258,7 @@ vpd:demo-7.3-09-sp-1-ds a dcat:Dataset , sosa:Result ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/09_SP_1_mm.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/09_SP_1_mm.csv> ;
     ] ;
     prov:wasGeneratedBy observation:demo-7.3-09-sp-1-obs .
 
@@ -282,7 +282,7 @@ vpd:demo-7.3-10-sp-2-ds a dcat:Dataset , sosa:Result ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/10_SP_2_mm.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/10_SP_2_mm.csv> ;
     ] ;
     prov:wasGeneratedBy observation:demo-7.3-10-sp-2-obs .
 
@@ -306,7 +306,7 @@ vpd:demo-7.3-11-sp-3-ds a dcat:Dataset , sosa:Result ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/11_SP_3_mm.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/11_SP_3_mm.csv> ;
     ] ;
     prov:wasGeneratedBy observation:demo-7.3-11-sp-3-obs .
 
@@ -330,7 +330,7 @@ vpd:demo-7.3-12-sp-4-ds a dcat:Dataset , sosa:Result ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/12_SP_4_mm.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/12_SP_4_mm.csv> ;
     ] ;
     prov:wasGeneratedBy observation:demo-7.3-12-sp-4-obs .
 
@@ -354,7 +354,7 @@ vpd:demo-7.3-13-f-netto-ds a dcat:Dataset , sosa:Result ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/13_F_Netto_kN.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/13_F_Netto_kN.csv> ;
     ] ;
     prov:wasGeneratedBy observation:demo-7.3-13-f-netto-obs .
 
@@ -378,7 +378,7 @@ vpd:demo-7.3-14-f-pll-ds a dcat:Dataset , sosa:Result ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/14_F_PLL_kN.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/14_F_PLL_kN.csv> ;
     ] ;
     prov:wasGeneratedBy observation:demo-7.3-14-f-pll-obs .
 
@@ -402,7 +402,7 @@ vpd:demo-7.3-15-f-az-ds a dcat:Dataset , sosa:Result ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/15_F_AZ_kN.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/15_F_AZ_kN.csv> ;
     ] ;
     prov:wasGeneratedBy observation:demo-7.3-15-f-az-obs .
 
@@ -426,7 +426,7 @@ vpd:demo-7.3-16-sez-ds a dcat:Dataset , sosa:Result ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/16_SEZ_mm.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/16_SEZ_mm.csv> ;
     ] ;
     prov:wasGeneratedBy observation:demo-7.3-16-sez-obs .
 
@@ -450,7 +450,7 @@ vpd:demo-7.3-17-t-1-ds a dcat:Dataset ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/17_T_1_%C2%B0C.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/17_T_1_%C2%B0C.csv> ;
     ] .
 
 vpd:demo-7.3-18-t-2-ds a dcat:Dataset ;
@@ -464,7 +464,7 @@ vpd:demo-7.3-18-t-2-ds a dcat:Dataset ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/18_T_2_%C2%B0C.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/18_T_2_%C2%B0C.csv> ;
     ] .
 
 vpd:demo-7.3-19-t-3-ds a dcat:Dataset ;
@@ -478,7 +478,7 @@ vpd:demo-7.3-19-t-3-ds a dcat:Dataset ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/19_T_3_%C2%B0C.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/19_T_3_%C2%B0C.csv> ;
     ] .
 
 vpd:demo-7.3-20-t-4-ds a dcat:Dataset ;
@@ -492,7 +492,7 @@ vpd:demo-7.3-20-t-4-ds a dcat:Dataset ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/20_T_4_%C2%B0C.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/20_T_4_%C2%B0C.csv> ;
     ] .
 
 vpd:demo-7.3-21-t-5-ds a dcat:Dataset ;
@@ -506,7 +506,7 @@ vpd:demo-7.3-21-t-5-ds a dcat:Dataset ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/21_T_5_%C2%B0C.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/21_T_5_%C2%B0C.csv> ;
     ] .
 
 vpd:demo-7.3-22-t-6-ds a dcat:Dataset ;
@@ -520,7 +520,7 @@ vpd:demo-7.3-22-t-6-ds a dcat:Dataset ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/22_T_6_%C2%B0C.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/22_T_6_%C2%B0C.csv> ;
     ] .
 
 vpd:demo-7.3-23-t-o-ds a dcat:Dataset , sosa:Result ;
@@ -534,7 +534,7 @@ vpd:demo-7.3-23-t-o-ds a dcat:Dataset , sosa:Result ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/23_T_O_%C2%B0C.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/23_T_O_%C2%B0C.csv> ;
     ] ;
     prov:wasGeneratedBy observation:demo-7.3-23-t-o-obs .
 
@@ -558,7 +558,7 @@ vpd:demo-7.3-24-t-u-ds a dcat:Dataset , sosa:Result ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/24_T_U_%C2%B0C.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/24_T_U_%C2%B0C.csv> ;
     ] ;
     prov:wasGeneratedBy observation:demo-7.3-24-t-u-obs .
 
@@ -583,7 +583,7 @@ vpd:demo-7.3-25-t-o-soll-ds a dcat:Dataset ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/25_T_O_soll_%C2%B0C.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/25_T_O_soll_%C2%B0C.csv> ;
     ] .
 
 vpd:demo-7.3-26-t-u-soll-ds a dcat:Dataset ;
@@ -598,7 +598,7 @@ vpd:demo-7.3-26-t-u-soll-ds a dcat:Dataset ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/26_T_U_soll_%C2%B0C.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/26_T_U_soll_%C2%B0C.csv> ;
     ] .
 
 vpd:demo-7.3-27-zone-1-ds a dcat:Dataset , sosa:Result ;
@@ -612,7 +612,7 @@ vpd:demo-7.3-27-zone-1-ds a dcat:Dataset , sosa:Result ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/27_Zone_1_%25.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/27_Zone_1_%25.csv> ;
     ] ;
     prov:wasGeneratedBy observation:demo-7.3-27-zone-1-obs .
 
@@ -636,7 +636,7 @@ vpd:demo-7.3-28-zone-2-ds a dcat:Dataset , sosa:Result ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/28_Zone_2_%25.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/28_Zone_2_%25.csv> ;
     ] ;
     prov:wasGeneratedBy observation:demo-7.3-28-zone-2-obs .
 
@@ -660,7 +660,7 @@ vpd:demo-7.3-29-zone-3-ds a dcat:Dataset , sosa:Result ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/29_Zone_3_%25.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/29_Zone_3_%25.csv> ;
     ] ;
     prov:wasGeneratedBy observation:demo-7.3-29-zone-3-obs .
 
@@ -684,7 +684,7 @@ vpd:demo-7.3-30-zone-4-ds a dcat:Dataset , sosa:Result ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/30_Zone_4_%25.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/30_Zone_4_%25.csv> ;
     ] ;
     prov:wasGeneratedBy observation:demo-7.3-30-zone-4-obs .
 
@@ -708,7 +708,7 @@ vpd:demo-7.3-31-zone-5-ds a dcat:Dataset , sosa:Result ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/31_Zone_5_%25.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/31_Zone_5_%25.csv> ;
     ] ;
     prov:wasGeneratedBy observation:demo-7.3-31-zone-5-obs .
 
@@ -732,7 +732,7 @@ vpd:demo-7.3-32-zone-6-ds a dcat:Dataset , sosa:Result ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/32_Zone_6_%25.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/32_Zone_6_%25.csv> ;
     ] ;
     prov:wasGeneratedBy observation:demo-7.3-32-zone-6-obs .
 
@@ -756,7 +756,7 @@ vpd:demo-7.3-33-leistung-oben-ds a dcat:Dataset , sosa:Result ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/33_Leistung_oben_%25.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/33_Leistung_oben_%25.csv> ;
     ] ;
     prov:wasGeneratedBy observation:demo-7.3-33-leistung-oben-obs .
 
@@ -780,7 +780,7 @@ vpd:demo-7.3-34-leistung-unten-ds a dcat:Dataset , sosa:Result ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/34_Leistung_unten_%25.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/34_Leistung_unten_%25.csv> ;
     ] ;
     prov:wasGeneratedBy observation:demo-7.3-34-leistung-unten-obs .
 
@@ -804,7 +804,7 @@ vpd:demo-7.3-35-kraft-1-ds a dcat:Dataset , sosa:Result ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/35_Kraft_1_N.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/35_Kraft_1_N.csv> ;
     ] ;
     prov:wasGeneratedBy observation:demo-7.3-35-kraft-1-obs .
 
@@ -828,7 +828,7 @@ vpd:demo-7.3-36-kraft-2-ds a dcat:Dataset , sosa:Result ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/36_Kraft_2_N.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/36_Kraft_2_N.csv> ;
     ] ;
     prov:wasGeneratedBy observation:demo-7.3-36-kraft-2-obs .
 
@@ -852,7 +852,7 @@ vpd:demo-7.3-37-kraft-3-ds a dcat:Dataset , sosa:Result ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/37_Kraft_3_N.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/37_Kraft_3_N.csv> ;
     ] ;
     prov:wasGeneratedBy observation:demo-7.3-37-kraft-3-obs .
 
@@ -876,7 +876,7 @@ vpd:demo-7.3-38-kraft-4-ds a dcat:Dataset , sosa:Result ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/38_Kraft_4_N.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/38_Kraft_4_N.csv> ;
     ] ;
     prov:wasGeneratedBy observation:demo-7.3-38-kraft-4-obs .
 
@@ -900,7 +900,7 @@ vpd:demo-7.3-39-kraft-5-ds a dcat:Dataset , sosa:Result ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/39_Kraft_5_N.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/39_Kraft_5_N.csv> ;
     ] ;
     prov:wasGeneratedBy observation:demo-7.3-39-kraft-5-obs .
 
@@ -924,7 +924,7 @@ vpd:demo-7.3-40-kraft-6-ds a dcat:Dataset , sosa:Result ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/40_Kraft_6_N.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/40_Kraft_6_N.csv> ;
     ] ;
     prov:wasGeneratedBy observation:demo-7.3-40-kraft-6-obs .
 
@@ -948,7 +948,7 @@ vpd:demo-7.3-41-kraft-7-ds a dcat:Dataset , sosa:Result ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/41_Kraft_7_N.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/41_Kraft_7_N.csv> ;
     ] ;
     prov:wasGeneratedBy observation:demo-7.3-41-kraft-7-obs .
 
@@ -972,7 +972,7 @@ vpd:demo-7.3-42-kraft-8-ds a dcat:Dataset , sosa:Result ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/42_Kraft_8_N.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/42_Kraft_8_N.csv> ;
     ] ;
     prov:wasGeneratedBy observation:demo-7.3-42-kraft-8-obs .
 
@@ -996,7 +996,7 @@ vpd:demo-7.3-43-winkel-1-ds a dcat:Dataset , sosa:Result ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/43_Winkel_1_%C2%B0.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/43_Winkel_1_%C2%B0.csv> ;
     ] ;
     prov:wasGeneratedBy observation:demo-7.3-43-winkel-1-obs .
 
@@ -1020,7 +1020,7 @@ vpd:demo-7.3-44-winkel-2-ds a dcat:Dataset , sosa:Result ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/44_Winkel_2_%C2%B0.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/44_Winkel_2_%C2%B0.csv> ;
     ] ;
     prov:wasGeneratedBy observation:demo-7.3-44-winkel-2-obs .
 
@@ -1044,7 +1044,7 @@ vpd:demo-7.3-45-winkel-3-ds a dcat:Dataset , sosa:Result ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/45_Winkel_3_%C2%B0.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/45_Winkel_3_%C2%B0.csv> ;
     ] ;
     prov:wasGeneratedBy observation:demo-7.3-45-winkel-3-obs .
 
@@ -1068,7 +1068,7 @@ vpd:demo-7.3-46-winkel-4-ds a dcat:Dataset , sosa:Result ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/46_Winkel_4_%C2%B0.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/46_Winkel_4_%C2%B0.csv> ;
     ] ;
     prov:wasGeneratedBy observation:demo-7.3-46-winkel-4-obs .
 
@@ -1092,7 +1092,7 @@ vpd:demo-7.3-47-winkel-5-ds a dcat:Dataset , sosa:Result ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/47_Winkel_5_%C2%B0.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/47_Winkel_5_%C2%B0.csv> ;
     ] ;
     prov:wasGeneratedBy observation:demo-7.3-47-winkel-5-obs .
 
@@ -1116,7 +1116,7 @@ vpd:demo-7.3-48-winkel-6-ds a dcat:Dataset , sosa:Result ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/48_Winkel_6_%C2%B0.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/48_Winkel_6_%C2%B0.csv> ;
     ] ;
     prov:wasGeneratedBy observation:demo-7.3-48-winkel-6-obs .
 
@@ -1140,7 +1140,7 @@ vpd:demo-7.3-49-winkel-7-ds a dcat:Dataset , sosa:Result ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/49_Winkel_7_%C2%B0.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/49_Winkel_7_%C2%B0.csv> ;
     ] ;
     prov:wasGeneratedBy observation:demo-7.3-49-winkel-7-obs .
 
@@ -1164,7 +1164,7 @@ vpd:demo-7.3-50-winkel-8-ds a dcat:Dataset , sosa:Result ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/50_Winkel_8_%C2%B0.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/50_Winkel_8_%C2%B0.csv> ;
     ] ;
     prov:wasGeneratedBy observation:demo-7.3-50-winkel-8-obs .
 
@@ -1188,7 +1188,7 @@ vpd:demo-7.3-51-pos-1-ds a dcat:Dataset , sosa:Result ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/51_Pos_1_mm.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/51_Pos_1_mm.csv> ;
     ] ;
     prov:wasGeneratedBy observation:demo-7.3-51-pos-1-obs .
 
@@ -1212,7 +1212,7 @@ vpd:demo-7.3-52-pos-2-ds a dcat:Dataset , sosa:Result ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/52_Pos_2_mm.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/52_Pos_2_mm.csv> ;
     ] ;
     prov:wasGeneratedBy observation:demo-7.3-52-pos-2-obs .
 
@@ -1236,7 +1236,7 @@ vpd:demo-7.3-53-pos-3-ds a dcat:Dataset , sosa:Result ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/53_Pos_3_mm.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/53_Pos_3_mm.csv> ;
     ] ;
     prov:wasGeneratedBy observation:demo-7.3-53-pos-3-obs .
 
@@ -1260,7 +1260,7 @@ vpd:demo-7.3-54-pos-4-ds a dcat:Dataset , sosa:Result ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/54_Pos_4_mm.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/54_Pos_4_mm.csv> ;
     ] ;
     prov:wasGeneratedBy observation:demo-7.3-54-pos-4-obs .
 
@@ -1284,7 +1284,7 @@ vpd:demo-7.3-55-pos-5-ds a dcat:Dataset , sosa:Result ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/55_Pos_5_mm.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/55_Pos_5_mm.csv> ;
     ] ;
     prov:wasGeneratedBy observation:demo-7.3-55-pos-5-obs .
 
@@ -1308,7 +1308,7 @@ vpd:demo-7.3-56-pos-6-ds a dcat:Dataset , sosa:Result ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/56_Pos_6_mm.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/56_Pos_6_mm.csv> ;
     ] ;
     prov:wasGeneratedBy observation:demo-7.3-56-pos-6-obs .
 
@@ -1332,7 +1332,7 @@ vpd:demo-7.3-57-pos-7-ds a dcat:Dataset , sosa:Result ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/57_Pos_7_mm.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/57_Pos_7_mm.csv> ;
     ] ;
     prov:wasGeneratedBy observation:demo-7.3-57-pos-7-obs .
 
@@ -1356,7 +1356,7 @@ vpd:demo-7.3-58-pos-8-ds a dcat:Dataset , sosa:Result ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/Zuschnittstudie_klein_3_20260924_164401_split/58_Pos_8_mm.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_2/Zuschnittstudie_klein_3_20260924_164401_split/58_Pos_8_mm.csv> ;
     ] ;
     prov:wasGeneratedBy observation:demo-7.3-58-pos-8-obs .
 

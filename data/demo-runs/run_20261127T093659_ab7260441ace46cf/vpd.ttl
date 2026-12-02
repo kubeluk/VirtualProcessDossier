@@ -163,7 +163,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-upload a dcat:DatasetSeries ;
     dcterms:isPartOf <http://purl.org/for/workflow/instance/run_20261127T093659_ab7260441ace46cf#it> ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-upload-complete-ds a dcat:Dataset ;
@@ -173,7 +173,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-upload-complete-ds a dcat:Dataset ;
     dcat:mediaType "application/json" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/_UPLOAD_COMPLETE.json> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/_UPLOAD_COMPLETE.json> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-diagnostics-errors-ds a dcat:Dataset ;
@@ -183,7 +183,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-diagnostics-errors-ds a dcat:Dataset ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/diagnostics/errors.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/diagnostics/errors.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-diagnostics-events-ds a dcat:Dataset ;
@@ -193,7 +193,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-diagnostics-events-ds a dcat:Dataset ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/diagnostics/events.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/diagnostics/events.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-diagnostics-press-start-20261127t093710481z-0000000001-csv-ds a dcat:Dataset ;
@@ -203,7 +203,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-diagnostics-press-start-20261127t093710
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/diagnostics/press_start_20261127T093710481Z_0000000001.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/diagnostics/press_start_20261127T093710481Z_0000000001.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-diagnostics-press-start-20261127t093710481z-0000000001-json-ds a dcat:Dataset ;
@@ -213,7 +213,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-diagnostics-press-start-20261127t093710
     dcat:mediaType "application/json" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/diagnostics/press_start_20261127T093710481Z_0000000001.json> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/diagnostics/press_start_20261127T093710481Z_0000000001.json> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-diagnostics-process-steps-ds a dcat:Dataset ;
@@ -223,7 +223,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-diagnostics-process-steps-ds a dcat:Dat
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/diagnostics/process_steps.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/diagnostics/process_steps.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-inspection-merged-merge-report-ds a dcat:Dataset ;
@@ -233,7 +233,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-inspection-merged-merge-report-ds a dca
     dcat:mediaType "application/json" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/inspection/merged/merge_report.json> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/inspection/merged/merge_report.json> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-inspection-merged-merged-ds a dcat:Dataset ;
@@ -247,7 +247,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-inspection-merged-merged-ds a dcat:Data
     dcat:mediaType "application/octet-stream" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/inspection/merged/merged.ply> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/inspection/merged/merged.ply> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-inspection-request-0000000001-capture-001-ds a dcat:Dataset , sosa:Result ;
@@ -257,7 +257,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-inspection-request-0000000001-capture-0
     dcat:mediaType "application/octet-stream" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/inspection/request_0000000001/capture_001.zdf> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/inspection/request_0000000001/capture_001.zdf> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-capture-1-obs .
 
@@ -268,7 +268,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-inspection-request-0000000001-capture-i
     dcat:mediaType "application/json" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/inspection/request_0000000001/capture_info.json> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/inspection/request_0000000001/capture_info.json> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-inspection-request-0000000002-capture-002-ds a dcat:Dataset , sosa:Result ;
@@ -278,7 +278,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-inspection-request-0000000002-capture-0
     dcat:mediaType "application/octet-stream" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/inspection/request_0000000002/capture_002.zdf> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/inspection/request_0000000002/capture_002.zdf> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-capture-2-obs .
 
@@ -289,7 +289,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-inspection-request-0000000002-capture-i
     dcat:mediaType "application/json" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/inspection/request_0000000002/capture_info.json> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/inspection/request_0000000002/capture_info.json> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-inspection-request-0000000003-capture-003-ds a dcat:Dataset , sosa:Result ;
@@ -299,7 +299,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-inspection-request-0000000003-capture-0
     dcat:mediaType "application/octet-stream" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/inspection/request_0000000003/capture_003.zdf> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/inspection/request_0000000003/capture_003.zdf> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-capture-3-obs .
 
@@ -310,7 +310,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-inspection-request-0000000003-capture-i
     dcat:mediaType "application/json" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/inspection/request_0000000003/capture_info.json> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/inspection/request_0000000003/capture_info.json> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-inspection-request-0000000004-capture-004-ds a dcat:Dataset , sosa:Result ;
@@ -320,7 +320,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-inspection-request-0000000004-capture-0
     dcat:mediaType "application/octet-stream" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/inspection/request_0000000004/capture_004.zdf> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/inspection/request_0000000004/capture_004.zdf> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-capture-4-obs .
 
@@ -331,7 +331,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-inspection-request-0000000004-capture-i
     dcat:mediaType "application/json" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/inspection/request_0000000004/capture_info.json> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/inspection/request_0000000004/capture_info.json> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-manifest-ds a dcat:Dataset ;
@@ -341,7 +341,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-manifest-ds a dcat:Dataset ;
     dcat:mediaType "application/json" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/manifest.json> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/manifest.json> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-metadata-ds a dcat:Dataset ;
@@ -351,7 +351,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-metadata-ds a dcat:Dataset ;
     dcat:mediaType "application/json" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/metadata.json> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/metadata.json> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds a dcat:Dataset ;
@@ -361,7 +361,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds a dcat:Dataset ;
     dcat:mediaType "application/json" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/parameters.json> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/parameters.json> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-quality-gripper-quality-ds a dcat:Dataset ;
@@ -371,7 +371,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-quality-gripper-quality-ds a dcat:Datas
     dcat:mediaType "application/jsonl" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/quality/gripper_quality.jsonl> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/quality/gripper_quality.jsonl> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-quality-quality-ds a dcat:Dataset ;
@@ -381,7 +381,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-quality-quality-ds a dcat:Dataset ;
     dcat:mediaType "application/jsonl" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/quality/quality.jsonl> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/quality/quality.jsonl> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-sensor-setup-gripper-calibration-ds a dcat:Dataset ;
@@ -391,7 +391,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-sensor-setup-gripper-calibration-ds a d
     dcat:mediaType "application/json" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/sensor_setup/gripper_calibration.json> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/sensor_setup/gripper_calibration.json> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-sensor-setup-gripper-sensor-config-ds a dcat:Dataset ;
@@ -401,7 +401,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-sensor-setup-gripper-sensor-config-ds a
     dcat:mediaType "application/json" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/sensor_setup/gripper_sensor_config.json> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/sensor_setup/gripper_sensor_config.json> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signal-catalog-ds a dcat:Dataset ;
@@ -411,7 +411,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signal-catalog-ds a dcat:Dataset ;
     dcat:mediaType "application/json" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signal_catalog.json> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signal_catalog.json> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g1-angle-ds a dcat:Dataset , sosa:Result ;
@@ -425,7 +425,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g1-angle-ds a dcat:Dat
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/grippers/G1/angle.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G1/angle.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-1-angle-obs .
 
@@ -440,7 +440,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g1-force-ds a dcat:Dat
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/grippers/G1/force.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G1/force.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-1-force-obs .
 
@@ -452,7 +452,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g1-position-ds a dcat:
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/grippers/G1/position.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G1/position.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-1-position-obs .
 
@@ -467,7 +467,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g2-angle-ds a dcat:Dat
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/grippers/G2/angle.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G2/angle.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-2-angle-obs .
 
@@ -482,7 +482,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g2-force-ds a dcat:Dat
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/grippers/G2/force.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G2/force.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-2-force-obs .
 
@@ -494,7 +494,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g2-position-ds a dcat:
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/grippers/G2/position.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G2/position.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-2-position-obs .
 
@@ -509,7 +509,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g3-angle-ds a dcat:Dat
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/grippers/G3/angle.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G3/angle.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-3-angle-obs .
 
@@ -524,7 +524,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g3-force-ds a dcat:Dat
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/grippers/G3/force.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G3/force.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-3-force-obs .
 
@@ -536,7 +536,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g3-position-ds a dcat:
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/grippers/G3/position.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G3/position.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-3-position-obs .
 
@@ -551,7 +551,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g4-angle-ds a dcat:Dat
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/grippers/G4/angle.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G4/angle.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-4-angle-obs .
 
@@ -566,7 +566,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g4-force-ds a dcat:Dat
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/grippers/G4/force.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G4/force.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-4-force-obs .
 
@@ -578,7 +578,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g4-position-ds a dcat:
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/grippers/G4/position.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G4/position.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-4-position-obs .
 
@@ -593,7 +593,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g5-angle-ds a dcat:Dat
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/grippers/G5/angle.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G5/angle.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-5-angle-obs .
 
@@ -608,7 +608,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g5-force-ds a dcat:Dat
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/grippers/G5/force.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G5/force.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-5-force-obs .
 
@@ -620,7 +620,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g5-position-ds a dcat:
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/grippers/G5/position.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G5/position.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-5-position-obs .
 
@@ -635,7 +635,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g6-angle-ds a dcat:Dat
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/grippers/G6/angle.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G6/angle.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-6-angle-obs .
 
@@ -650,7 +650,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g6-force-ds a dcat:Dat
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/grippers/G6/force.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G6/force.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-6-force-obs .
 
@@ -662,7 +662,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g6-position-ds a dcat:
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/grippers/G6/position.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G6/position.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-6-position-obs .
 
@@ -677,7 +677,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g7-angle-ds a dcat:Dat
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/grippers/G7/angle.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G7/angle.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-7-angle-obs .
 
@@ -692,7 +692,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g7-force-ds a dcat:Dat
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/grippers/G7/force.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G7/force.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-7-force-obs .
 
@@ -704,7 +704,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g7-position-ds a dcat:
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/grippers/G7/position.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G7/position.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-7-position-obs .
 
@@ -719,7 +719,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g8-angle-ds a dcat:Dat
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/grippers/G8/angle.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G8/angle.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-8-angle-obs .
 
@@ -734,7 +734,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g8-force-ds a dcat:Dat
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/grippers/G8/force.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G8/force.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-8-force-obs .
 
@@ -746,7 +746,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g8-position-ds a dcat:
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/grippers/G8/position.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G8/position.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-8-position-obs .
 
@@ -758,7 +758,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-active-ds a dcat:Dataset ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/active.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/active.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-axis-busy-ds a dcat:Dataset ;
@@ -769,7 +769,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-axis-busy-ds a dcat:Dataset
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/axis_busy.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/axis_busy.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-axis-powered-ds a dcat:Dataset ;
@@ -780,7 +780,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-axis-powered-ds a dcat:Data
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/axis_powered.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/axis_powered.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-axis-x-ds a dcat:Dataset ;
@@ -793,7 +793,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-axis-x-ds a dcat:Dataset ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/axis_x.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/axis_x.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-axis-x-debug-ds a dcat:Dataset ;
@@ -804,7 +804,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-axis-x-debug-ds a dcat:Data
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/axis_x_debug.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/axis_x_debug.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-axis-x-direct-ds a dcat:Dataset ;
@@ -815,7 +815,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-axis-x-direct-ds a dcat:Dat
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/axis_x_direct.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/axis_x_direct.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-complete-ds a dcat:Dataset ;
@@ -826,7 +826,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-complete-ds a dcat:Dataset 
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/complete.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/complete.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-debug-active-ds a dcat:Dataset ;
@@ -837,7 +837,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-debug-active-ds a dcat:Data
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/debug_active.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/debug_active.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-debug-blocked-ds a dcat:Dataset ;
@@ -848,7 +848,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-debug-blocked-ds a dcat:Dat
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/debug_blocked.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/debug_blocked.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-debug-error-ds a dcat:Dataset ;
@@ -859,7 +859,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-debug-error-ds a dcat:Datas
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/debug_error.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/debug_error.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-debug-error-id-ds a dcat:Dataset ;
@@ -870,7 +870,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-debug-error-id-ds a dcat:Da
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/debug_error_id.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/debug_error_id.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-debug-exiting-ds a dcat:Dataset ;
@@ -881,7 +881,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-debug-exiting-ds a dcat:Dat
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/debug_exiting.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/debug_exiting.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-debug-request-ds a dcat:Dataset ;
@@ -892,7 +892,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-debug-request-ds a dcat:Dat
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/debug_request.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/debug_request.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-error-ds a dcat:Dataset ;
@@ -903,7 +903,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-error-ds a dcat:Dataset ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/error.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/error.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-error-id-ds a dcat:Dataset ;
@@ -914,7 +914,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-error-id-ds a dcat:Dataset 
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/error_id.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/error_id.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-extension-commanded-ds a dcat:Dataset ;
@@ -925,7 +925,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-extension-commanded-ds a dc
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/extension_commanded.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/extension_commanded.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-frame-commanded-ds a dcat:Dataset ;
@@ -936,7 +936,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-frame-commanded-ds a dcat:D
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/frame_commanded.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/frame_commanded.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-from-inspection-ds a dcat:Dataset ;
@@ -947,7 +947,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-from-inspection-ds a dcat:D
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/from_inspection.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/from_inspection.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-from-oven-ds a dcat:Dataset ;
@@ -958,7 +958,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-from-oven-ds a dcat:Dataset
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/from_oven.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/from_oven.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-gripper-close-cmd-ds a dcat:Dataset ;
@@ -969,7 +969,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-gripper-close-cmd-ds a dcat
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/gripper_close_cmd.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/gripper_close_cmd.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-gripper-close-out-ds a dcat:Dataset ;
@@ -980,7 +980,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-gripper-close-out-ds a dcat
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/gripper_close_out.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/gripper_close_out.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-gripper-open-cmd-ds a dcat:Dataset ;
@@ -991,7 +991,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-gripper-open-cmd-ds a dcat:
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/gripper_open_cmd.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/gripper_open_cmd.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-gripper-open-out-ds a dcat:Dataset ;
@@ -1002,7 +1002,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-gripper-open-out-ds a dcat:
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/gripper_open_out.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/gripper_open_out.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-inspection-armed-ds a dcat:Dataset ;
@@ -1013,7 +1013,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-inspection-armed-ds a dcat:
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/inspection_armed.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/inspection_armed.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-inspection-busy-ds a dcat:Dataset ;
@@ -1024,7 +1024,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-inspection-busy-ds a dcat:D
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/inspection_busy.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/inspection_busy.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-inspection-completed-ds a dcat:Dataset ;
@@ -1035,7 +1035,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-inspection-completed-ds a d
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/inspection_completed.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/inspection_completed.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-inspection-done-ds a dcat:Dataset ;
@@ -1046,7 +1046,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-inspection-done-ds a dcat:D
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/inspection_done.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/inspection_done.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-inspection-failed-ds a dcat:Dataset ;
@@ -1057,7 +1057,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-inspection-failed-ds a dcat
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/inspection_failed.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/inspection_failed.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-inspection-index-ds a dcat:Dataset ;
@@ -1068,7 +1068,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-inspection-index-ds a dcat:
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/inspection_index.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/inspection_index.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-inspection-ready-ds a dcat:Dataset ;
@@ -1079,7 +1079,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-inspection-ready-ds a dcat:
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/inspection_ready.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/inspection_ready.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-inspection-request-ds a dcat:Dataset ;
@@ -1090,7 +1090,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-inspection-request-ds a dca
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/inspection_request.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/inspection_request.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-nok-reason-ds a dcat:Dataset ;
@@ -1101,7 +1101,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-nok-reason-ds a dcat:Datase
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/nok_reason.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/nok_reason.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-oven-act-ds a dcat:Dataset , sosa:Result ;
@@ -1114,7 +1114,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-oven-act-ds a dcat:Dataset 
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/oven_act.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/oven_act.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-oven-act-obs .
 
@@ -1126,7 +1126,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-oven-commanded-ds a dcat:Da
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/oven_commanded.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/oven_commanded.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-oven-ready-ds a dcat:Dataset ;
@@ -1137,7 +1137,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-oven-ready-ds a dcat:Datase
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/oven_ready.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/oven_ready.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-oven-set-ds a dcat:Dataset ;
@@ -1151,7 +1151,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-oven-set-ds a dcat:Dataset 
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/oven_set.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/oven_set.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-prep-active-ds a dcat:Dataset ;
@@ -1162,7 +1162,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-prep-active-ds a dcat:Datas
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/prep_active.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/prep_active.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-prep-ready-ds a dcat:Dataset ;
@@ -1173,7 +1173,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-prep-ready-ds a dcat:Datase
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/prep_ready.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/prep_ready.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-prepare-requested-ds a dcat:Dataset ;
@@ -1184,7 +1184,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-prepare-requested-ds a dcat
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/prepare_requested.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/prepare_requested.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-auto-connected-ds a dcat:Dataset ;
@@ -1195,7 +1195,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-auto-connected-ds a d
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/press_auto_connected.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/press_auto_connected.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-busy-ds a dcat:Dataset ;
@@ -1206,7 +1206,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-busy-ds a dcat:Datase
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/press_busy.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/press_busy.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-closed-raw-ds a dcat:Dataset ;
@@ -1217,7 +1217,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-closed-raw-ds a dcat:
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/press_closed_raw.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/press_closed_raw.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-connected-ds a dcat:Dataset ;
@@ -1228,7 +1228,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-connected-ds a dcat:D
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/press_connected.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/press_connected.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-debug-position-ds a dcat:Dataset ;
@@ -1239,7 +1239,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-debug-position-ds a d
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/press_debug_position.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/press_debug_position.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-debug-position-valid-ds a dcat:Dataset ;
@@ -1250,7 +1250,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-debug-position-valid-
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/press_debug_position_valid.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/press_debug_position_valid.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-error-id-ds a dcat:Dataset ;
@@ -1261,7 +1261,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-error-id-ds a dcat:Da
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/press_error_id.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/press_error_id.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-fault-ds a dcat:Dataset ;
@@ -1272,7 +1272,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-fault-ds a dcat:Datas
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/press_fault.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/press_fault.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-open-raw-ds a dcat:Dataset ;
@@ -1283,7 +1283,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-open-raw-ds a dcat:Da
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/press_open_raw.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/press_open_raw.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-position-raw-ds a dcat:Dataset , sosa:Result ;
@@ -1296,7 +1296,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-position-raw-ds a dca
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/press_position_raw.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/press_position_raw.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-press-position-raw-obs .
 
@@ -1308,7 +1308,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-position-valid-ds a d
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/press_position_valid.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/press_position_valid.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-program-ds a dcat:Dataset ;
@@ -1320,7 +1320,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-program-ds a dcat:Dat
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/press_program.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/press_program.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-program-busy-ds a dcat:Dataset ;
@@ -1331,7 +1331,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-program-busy-ds a dca
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/press_program_busy.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/press_program_busy.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-program-selected-ds a dcat:Dataset ;
@@ -1342,7 +1342,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-program-selected-ds a
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/press_program_selected.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/press_program_selected.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-reconnect-active-ds a dcat:Dataset ;
@@ -1353,7 +1353,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-reconnect-active-ds a
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/press_reconnect_active.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/press_reconnect_active.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-result-nok-ds a dcat:Dataset ;
@@ -1364,7 +1364,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-result-nok-ds a dcat:
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/press_result_nok.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/press_result_nok.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-result-ok-ds a dcat:Dataset ;
@@ -1375,7 +1375,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-result-ok-ds a dcat:D
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/press_result_ok.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/press_result_ok.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-trace-frozen-ds a dcat:Dataset ;
@@ -1386,7 +1386,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-trace-frozen-ds a dca
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/press_trace_frozen.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/press_trace_frozen.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-trace-id-ds a dcat:Dataset ;
@@ -1397,7 +1397,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-trace-id-ds a dcat:Da
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/press_trace_id.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/press_trace_id.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-trace-recording-ds a dcat:Dataset ;
@@ -1408,7 +1408,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-trace-recording-ds a 
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/press_trace_recording.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/press_trace_recording.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-reglo1-act-ds a dcat:Dataset , sosa:Result ;
@@ -1421,7 +1421,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-reglo1-act-ds a dcat:Datase
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/reglo1_act.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/reglo1_act.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-reglo1-act-obs .
 
@@ -1433,7 +1433,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-reglo1-commanded-ds a dcat:
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/reglo1_commanded.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/reglo1_commanded.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-reglo1-set-ds a dcat:Dataset ;
@@ -1447,7 +1447,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-reglo1-set-ds a dcat:Datase
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/reglo1_set.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/reglo1_set.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-reglo2-act-ds a dcat:Dataset , sosa:Result ;
@@ -1460,7 +1460,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-reglo2-act-ds a dcat:Datase
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/reglo2_act.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/reglo2_act.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-reglo2-act-obs .
 
@@ -1472,7 +1472,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-reglo2-commanded-ds a dcat:
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/reglo2_commanded.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/reglo2_commanded.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-reglo2-set-ds a dcat:Dataset ;
@@ -1486,7 +1486,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-reglo2-set-ds a dcat:Datase
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/reglo2_set.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/reglo2_set.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-skip-load-ds a dcat:Dataset ;
@@ -1497,7 +1497,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-skip-load-ds a dcat:Dataset
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/skip_load.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/skip_load.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-skip-prep-ds a dcat:Dataset ;
@@ -1508,7 +1508,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-skip-prep-ds a dcat:Dataset
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/skip_prep.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/skip_prep.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-station-inspection-ds a dcat:Dataset ;
@@ -1522,7 +1522,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-station-inspection-ds a dca
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/station_inspection.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/station_inspection.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-station-load-ds a dcat:Dataset ;
@@ -1536,7 +1536,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-station-load-ds a dcat:Data
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/station_load.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/station_load.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-station-load-scalar-ds a dcat:Dataset ;
@@ -1547,7 +1547,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-station-load-scalar-ds a dc
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/station_load_scalar.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/station_load_scalar.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-station-oven-ds a dcat:Dataset ;
@@ -1561,7 +1561,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-station-oven-ds a dcat:Data
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/station_oven.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/station_oven.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-station-press-ds a dcat:Dataset ;
@@ -1575,7 +1575,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-station-press-ds a dcat:Dat
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/station_press.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/station_press.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-step-ds a dcat:Dataset ;
@@ -1586,7 +1586,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-step-ds a dcat:Dataset ;
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/step.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/step.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-step-done-ds a dcat:Dataset ;
@@ -1597,7 +1597,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-step-done-ds a dcat:Dataset
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/step_done.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/step_done.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-step-index-ds a dcat:Dataset ;
@@ -1608,7 +1608,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-step-index-ds a dcat:Datase
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/step_index.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/step_index.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-step-mode-ds a dcat:Dataset ;
@@ -1619,7 +1619,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-step-mode-ds a dcat:Dataset
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/step_mode.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/step_mode.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-temperature-stable-time-ms-ds a dcat:Dataset ;
@@ -1631,7 +1631,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-temperature-stable-time-ms-
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/temperature_stable_time_ms.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/temperature_stable_time_ms.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-temperature-tolerance-ds a dcat:Dataset ;
@@ -1645,7 +1645,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-temperature-tolerance-ds a 
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/temperature_tolerance.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/temperature_tolerance.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-tension-extension-output-raw-ds a dcat:Dataset ;
@@ -1656,7 +1656,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-tension-extension-output-ra
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/tension_extension_output_raw.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/tension_extension_output_raw.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-tension-forming-ds a dcat:Dataset ;
@@ -1668,7 +1668,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-tension-forming-ds a dcat:D
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/tension_forming.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/tension_forming.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-tension-heating-ds a dcat:Dataset ;
@@ -1680,7 +1680,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-tension-heating-ds a dcat:D
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/tension_heating.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/tension_heating.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-tension-hold-ds a dcat:Dataset ;
@@ -1692,7 +1692,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-tension-hold-ds a dcat:Data
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/tension_hold.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/tension_hold.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-tension-output-raw-ds a dcat:Dataset ;
@@ -1703,7 +1703,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-tension-output-raw-ds a dca
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/tension_output_raw.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/tension_output_raw.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-torque-active-ds a dcat:Dataset ;
@@ -1714,7 +1714,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-torque-active-ds a dcat:Dat
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/torque_active.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/torque_active.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-valve-ext-requested-ds a dcat:Dataset ;
@@ -1725,7 +1725,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-valve-ext-requested-ds a dc
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/valve_ext_requested.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/valve_ext_requested.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-valve-hold-requested-ds a dcat:Dataset ;
@@ -1736,7 +1736,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-valve-hold-requested-ds a d
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/valve_hold_requested.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/valve_hold_requested.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-waiting-next-ds a dcat:Dataset ;
@@ -1747,7 +1747,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-waiting-next-ds a dcat:Data
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/waiting_next.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/waiting_next.csv> ;
     ] .
 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-yjkp-error-id-ds a dcat:Dataset ;
@@ -1758,7 +1758,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-yjkp-error-id-ds a dcat:Dat
     dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
-        dcat:downloadURL <http://example.com/data/run_20261127T093659_ab7260441ace46cf/signals/plc/yjkp_error_id.csv> ;
+        dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/yjkp_error_id.csv> ;
     ] .
 
 ## Observations

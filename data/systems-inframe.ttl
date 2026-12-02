@@ -16,7 +16,7 @@
 ## Machines
 
 <system/demonstrator#it> a ssn:System ;
-    rdfs:label "FoFa in-frame stamp forming demonstrator" ;
+    rdfs:label "FoFa demonstrator" ;
     rdfs:comment "The laminate stays in the gripper frame from loading to unloading; a linear axis carries the frame between the oven, the press and the inspection station." ;
     ssn:hasSubSystem <system/oven/2#it> ,
         <system/press/2#it> ,
@@ -25,17 +25,17 @@
         <system/inspector/1#it> .
 
 <system/oven/2#it> a ssn:System , sosa:Platform , sosa:FeatureOfInterest ;
-    rdfs:label "Oven (FoFa demonstrator)" .
+    rdfs:label "Oven" .
 
 <system/press/2#it> a ssn:System , sosa:Platform , sosa:FeatureOfInterest ;
-    rdfs:label "Press (FoFa demonstrator)" .
+    rdfs:label "Press" .
 
 <system/axis/1#it> a ssn:System , sosa:Platform ;
-    rdfs:label "Linear axis (FoFa demonstrator)" ;
+    rdfs:label "Linear axis" ;
     rdfs:comment "Carries the gripper frame between the load, press, oven and inspection stations." .
 
 <system/frame/2#it> a ssn:System , sosa:Platform ;
-    rdfs:label "Gripper frame (FoFa demonstrator)" ;
+    rdfs:label "Gripper frame" ;
     rdfs:comment "Right, left, top and bottom of this frame are as viewed from above, looking down onto the frame. The grippers are numbered as by the PLC (G1 to G8)." ;
     ssn:hasSubSystem <system/frame/2#gripper-1> ,
         <system/frame/2#gripper-2> ,
@@ -47,7 +47,7 @@
         <system/frame/2#gripper-8> .
 
 <system/inspector/1#it> a ssn:System , sosa:Platform ;
-    rdfs:label "Inspection station (FoFa demonstrator)" ;
+    rdfs:label "Inspection station" ;
     rdfs:comment "A 3D camera scans the formed laminate in the gripper frame from four poses." .
 
 <system/frame/2#gripper-1> a ssn:System , sosa:Platform , sosa:FeatureOfInterest ;

@@ -182,3 +182,14 @@
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-metadata-ds .
 
 # <<< upload run_20261127T093659_ab7260441ace46cf <<<
+
+<workflow/instance/run_20261127T093659_ab7260441ace46cf#it>
+    dcterms:isPartOf <study/demo-test-run#it> ;
+    dcterms:date "2026-11-27T09:36:00+02:00"^^xsd:dateTime .
+
+<study/demo-test-run#it>
+    a prov:Plan ;
+    rdfs:label "Test Run"@en ;
+    dcterms:isPartOf <campaign/ki-for-demonstrator-runs#it> .
+
+<campaign/ki-for-demonstrator-runs#it> rdfs:label "FoFa Demonstrator Runs"@en .
