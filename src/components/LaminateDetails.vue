@@ -2,14 +2,13 @@
 import { computed } from 'vue'
 import type { Store } from '../domain/rdf'
 import { label } from '../domain/rdf'
+import { LENGTH, WIDTH, sizeValue } from '../domain/laminate'
 import type { LaminateView } from '../domain/laminate'
 import { formatNumber } from '../utils/formatNumber'
 import PlyStack from './PlyStack.vue'
 import GripperFramePlot from './GripperFramePlot.vue'
 
 const props = defineProps<{ graph: Store; laminate: LaminateView }>()
-const size = (name: string) =>
-  Number(props.laminate.sizes.find((s) => s.label === name)?.value ?? NaN)
 const films = computed(() => props.laminate.plies.filter((p) => p.film).length)
 </script>
 <template>
@@ -43,8 +42,8 @@ const films = computed(() => props.laminate.plies.filter((p) => p.film).length)
       </div>
       <GripperFramePlot
         :needles="laminate.needles"
-        :length="size('Length')"
-        :width="size('Width')"
+        :length="sizeValue(laminate, LENGTH)"
+        :width="sizeValue(laminate, WIDTH)"
         title="Needle points on the laminate"
       />
       <details v-if="laminate.needles.length" class="disclosure">

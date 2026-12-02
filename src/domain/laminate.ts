@@ -35,7 +35,9 @@ export interface LaminateView {
   pliesError: string
   needles: Needle[]
 }
-const SIZE_ORDER = ['Length', 'Width', 'Thickness']
+export const LENGTH = NS.kind + 'Length'
+export const WIDTH = NS.kind + 'Width'
+const SIZE_ORDER = [LENGTH, WIDTH, NS.kind + 'Thickness']
 const trailing = (iri: string) => Number(iri.match(/(\d+)\D*$/)?.[1] ?? Number.MAX_SAFE_INTEGER)
 
 /** Reads a laminate of the VPD laminate pattern (CQ4). Missing parts stay empty, never defaulted. */
@@ -81,8 +83,8 @@ export function readLaminate(g: Store, uri: string): LaminateView {
       }
     })
     .sort((a, b) => {
-      const ia = SIZE_ORDER.indexOf(a.label),
-        ib = SIZE_ORDER.indexOf(b.label)
+      const ia = SIZE_ORDER.indexOf(a.kind),
+        ib = SIZE_ORDER.indexOf(b.kind)
       return (ia < 0 ? 9 : ia) - (ib < 0 ? 9 : ib)
     })
   const needles = objects(g, uri, NS.parameter + 'hasNeedlePoint')
@@ -107,6 +109,9 @@ export function readLaminate(g: Store, uri: string): LaminateView {
     needles,
   }
 }
+/** The size of the given quantity kind (a URI), NaN when the laminate states none. */
+export const sizeValue = (view: LaminateView | undefined, kind: string) =>
+  Number(view?.sizes.find((s) => s.kind === kind)?.value ?? NaN)
 export const sizeText = (view: LaminateView) =>
   view.sizes.length
     ? view.sizes.map((s) => s.value.replace(/\.0+$/, '')).join(' × ') +

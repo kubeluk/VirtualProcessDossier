@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { readLaminate, sizeText } from '../../src/domain/laminate'
+import { LENGTH, WIDTH, readLaminate, sizeText, sizeValue } from '../../src/domain/laminate'
 import { NS, parse } from '../../src/domain/rdf'
 import { dataGraph, exampleLaminate } from '../helpers'
 
@@ -11,6 +11,8 @@ it('reads the CQ4 laminate: size, layup, ten plies with two film plies, needle p
     '[0/45/F/-45/90]s',
   ])
   expect(sizeText(view)).toBe('400 × 400 × 2 mm')
+  expect(view.sizes.map((s) => s.kind)).toEqual([LENGTH, WIDTH, NS.kind + 'Thickness'])
+  expect([sizeValue(view, LENGTH), sizeValue(view, WIDTH)]).toEqual([400, 400])
   expect(view.plies).toHaveLength(10)
   expect(view.plies.map((p) => (p.film ? 'F' : Number(p.orientation)))).toEqual([
     0,
@@ -49,4 +51,5 @@ it('keeps missing laminate parts empty instead of inventing them', () => {
   expect(view.sizes).toEqual([])
   expect(view.needles).toEqual([])
   expect(sizeText(view)).toBe('')
+  expect(sizeValue(view, LENGTH)).toBeNaN()
 })

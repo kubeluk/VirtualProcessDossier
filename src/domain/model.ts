@@ -432,3 +432,17 @@ export function timeline(g: Store, run: string, root: ActivityNode): Timeline {
   const span = Math.max(lastStep, Number.isFinite(end) ? (end - t0) / 1000 : 0)
   return { rows, start: t0, span }
 }
+
+/**
+ * The top-level measurement setup a system or sensor belongs to: up the sensor's host, then up
+ * ssn:hasSubSystem until no system contains it. A system outside any setup is its own setup.
+ */
+export function setupOf(g: Store, uri: string): string {
+  let current = value(g, uri, NS.sosa + 'isHostedBy') || uri
+  for (const seen = new Set([current]); ; ) {
+    const parent = subjects(g, NS.ssn + 'hasSubSystem', current)[0]?.value
+    if (!parent || seen.has(parent)) return current
+    seen.add(parent)
+    current = parent
+  }
+}

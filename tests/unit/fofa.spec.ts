@@ -8,6 +8,7 @@ import {
   runLaminate,
   runStudy,
   settingsOf,
+  setupOf,
   timeline,
   workflowTree,
 } from '../../src/domain/model'
@@ -36,9 +37,12 @@ describe('FoFa PLC run', () => {
     }
   })
 
-  it('keeps the missing study and laminate explicit', async () => {
+  it('files the run under its study and keeps the missing laminate explicit', async () => {
     const g = await dataGraph()
-    expect(runStudy(g, run)).toEqual({ study: '', campaign: '' })
+    expect(runStudy(g, run)).toEqual({
+      study: BASE + 'study/demo-test-run#it',
+      campaign: BASE + 'campaign/ki-for-demonstrator-runs#it',
+    })
     expect(runLaminate(g, run)).toBe('')
   })
 
@@ -61,6 +65,17 @@ describe('FoFa PLC run', () => {
     const { channels } = runData(g, run)
     expect(channels).toHaveLength(136)
     expect(channels.filter((c) => c.sensor)).toHaveLength(32)
+  })
+})
+
+describe('machines and sensors shared by name with the ICT setup', () => {
+  it('are told apart by the setup their URI belongs to', async () => {
+    const g = await dataGraph()
+    expect(setupOf(g, BASE + 'system/press/1#it')).toBe(BASE + 'system/ict#it')
+    expect(setupOf(g, BASE + 'system/press/2#it')).toBe(BASE + 'system/demonstrator#it')
+    expect(setupOf(g, BASE + 'system/frame/1#kraft-1')).toBe(BASE + 'system/ict#it')
+    expect(setupOf(g, BASE + 'system/frame/2#force-1')).toBe(BASE + 'system/demonstrator#it')
+    expect(label(g, BASE + 'system/press/1#it')).toBe(label(g, BASE + 'system/press/2#it'))
   })
 })
 

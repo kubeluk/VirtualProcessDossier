@@ -18,8 +18,10 @@ describe('EquipmentView', () => {
         expect.stringContaining('Gripper frame'),
       ]),
     )
-    // The ICT press; the FoFa demonstrator has a press of its own.
-    const press = machines.find((m) => /^Press\b(?! \(FoFa)/.test(m.find('h3').text()))!
+    // Machines are told apart by URI: the FoFa demonstrator has a press and a frame of its own.
+    const machine = (uri: string) =>
+      machines.find((m) => m.find('h3 a').attributes('title') === uri)!
+    const press = machine(FOR + 'system/press/1#it')
     expect(press.text()).toContain('11 sensors')
     const groups = press.findAll('details.sensor-group')
     expect(groups.map((d) => d.find('summary').text())).toEqual([
@@ -32,7 +34,7 @@ describe('EquipmentView', () => {
     expect(press.findAll('.window')).toHaveLength(1)
     expect(press.find('.sensor-window').text()).toContain('Pressing')
 
-    const frame = machines.find((m) => m.find('h3').text().startsWith('Gripper frame'))!
+    const frame = machine(FOR + 'system/frame/1#it')
     expect(frame.text()).toContain('24 sensors')
     expect(frame.findAll('details.sensor-group')).toHaveLength(3)
     expect(update).not.toHaveBeenCalled()

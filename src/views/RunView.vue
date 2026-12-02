@@ -30,7 +30,7 @@ import {
   workflowTree,
   type Channel,
 } from '../domain/model'
-import { readLaminate } from '../domain/laminate'
+import { LENGTH, WIDTH, readLaminate, sizeValue } from '../domain/laminate'
 import { repository } from '../services/repository'
 import { useKnowledgeStore } from '../stores/knowledge'
 import { useLoad } from '../composables/useLoad'
@@ -123,8 +123,7 @@ const stepMeasurements = computed(() =>
   measurements.value.filter((m) => m.feature === stepInstance.value?.value),
 )
 const runMeasurements = computed(() => measurements.value.filter((m) => m.feature === uri.value))
-const size = (name: string) =>
-  Number(laminateView.value?.sizes.find((s) => s.label === name)?.value ?? NaN)
+const size = (kind: string) => sizeValue(laminateView.value, kind)
 
 // All settings, by step in workflow order (CQ3).
 const settingsByStep = computed(() =>
@@ -298,8 +297,8 @@ const t0 = computed(() => loggingStart(g.value, uri.value))
             v-if="stepPositions.length"
             :positions="stepPositions"
             :needles="laminateView?.needles"
-            :length="size('Length')"
-            :width="size('Width')"
+            :length="size(LENGTH)"
+            :width="size(WIDTH)"
             title="Gripper positions and needle points"
           />
         </div>
@@ -339,8 +338,8 @@ const t0 = computed(() => loggingStart(g.value, uri.value))
           <GripperFramePlot
             v-if="s.positions.length"
             :positions="s.positions"
-            :length="size('Length')"
-            :width="size('Width')"
+            :length="size(LENGTH)"
+            :width="size(WIDTH)"
             title="Gripper positions"
           />
         </div>

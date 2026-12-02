@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 import { NS, label, subjects, objects, isType, unit, human } from '../domain/rdf'
 import { repository } from '../services/repository'
+import { setupOf } from '../domain/model'
 import { useKnowledgeStore } from '../stores/knowledge'
 import { useLoad } from '../composables/useLoad'
 import { useQueryFilters } from '../composables/useQueryFilters'
@@ -64,6 +65,20 @@ const machines = computed(() =>
   ),
 )
 const sensors = computed(() => options(NS.sosa + 'Sensor'))
+// Machines and sensors of different setups can share a name; their setup tells them apart.
+const bySetup = (items: { uri: string; label: string }[]) => {
+  const groups = new Map<string, { uri: string; label: string; items: typeof items }>()
+  for (const item of items) {
+    const setup = setupOf(g.value, item.uri)
+    const group =
+      groups.get(setup) ??
+      groups.set(setup, { uri: setup, label: label(g.value, setup), items: [] }).get(setup)!
+    group.items.push(item)
+  }
+  return [...groups.values()].sort((a, b) => a.label.localeCompare(b.label))
+}
+const machineGroups = computed(() => bySetup(machines.value))
+const sensorGroups = computed(() => bySetup(sensors.value))
 const properties = computed(() =>
   options(NS.sosa + 'ObservableProperty').filter(
     (p) => subjects(g.value, NS.sosa + 'observes', p.uri).length,
@@ -164,13 +179,17 @@ const example = () =>
       <label class="field"
         >Machine<select :value="filters.host" @change="onInput('host', $event)">
           <option value="">All machines</option>
-          <option v-for="m in machines" :key="m.uri" :value="m.uri">{{ m.label }}</option>
+          <optgroup v-for="s in machineGroups" :key="s.uri" :label="s.label">
+            <option v-for="m in s.items" :key="m.uri" :value="m.uri">{{ m.label }}</option>
+          </optgroup>
         </select></label
       >
       <label class="field"
         >Sensor<select :value="filters.sensor" @change="onInput('sensor', $event)">
           <option value="">All sensors</option>
-          <option v-for="s in sensors" :key="s.uri" :value="s.uri">{{ s.label }}</option>
+          <optgroup v-for="group in sensorGroups" :key="group.uri" :label="group.label">
+            <option v-for="s in group.items" :key="s.uri" :value="s.uri">{{ s.label }}</option>
+          </optgroup>
         </select></label
       >
       <label class="field"
@@ -240,11 +259,8 @@ const example = () =>
             <tr v-for="d in items" :key="d.uri">
               <td>
                 <RouterLink :to="{ path: '/dataset', query: { uri: d.uri } }">{{
-                  d.label.includes(' – ') ? d.label.slice(d.label.lastIndexOf(' – ') + 3) : d.label
+                  d.label
                 }}</RouterLink>
-                <div v-if="d.label.includes(' – ')" class="muted small">
-                  {{ d.label.slice(0, d.label.lastIndexOf(' – ')) }}
-                </div>
               </td>
               <td>
                 <RouterLink v-if="d.run" :to="{ path: '/run', query: { uri: d.run } }">{{
