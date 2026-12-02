@@ -149,20 +149,20 @@ export interface Setting {
   profile: ProfilePoint[]
 }
 const unitOf = (g: Store, s: Term | undefined) => {
-  const iri = value(g, s, NS.qudt + 'unit') || value(g, s, NS.qudt + 'hasUnit')
+  const iri = value(g, s, NS.qudt + 'hasUnit')
   return iri ? unit(iri) : ''
 }
 export function readSetting(g: Store, setting: Term | string): Setting {
-  const numeric = value(g, setting, NS.qudt + 'numericValue')
+  const numeric = value(g, setting, NS.qudt + 'value')
   let profile: ProfilePoint[] = []
   try {
     profile = list(g, object(g, setting, NS.for + 'profile')).map((point) => {
       const position = object(g, point, NS.for + 'position')
       const speed = object(g, point, NS.for + 'speed')
       return {
-        position: value(g, position, NS.qudt + 'numericValue'),
+        position: value(g, position, NS.qudt + 'value'),
         positionUnit: unitOf(g, position),
-        speed: value(g, speed, NS.qudt + 'numericValue'),
+        speed: value(g, speed, NS.qudt + 'value'),
         speedUnit: unitOf(g, speed),
       }
     })
@@ -268,7 +268,7 @@ export function readDataset(g: Store, dataset: Term | string): Channel {
     ''
   const sensor = value(g, observation || undefined, NS.sosa + 'madeBySensor')
   const title = value(g, dataset, NS.dct + 'title') || label(g, dataset)
-  const quantityUnit = value(g, dataset, NS.qudt + 'unit')
+  const quantityUnit = value(g, dataset, NS.qudt + 'hasUnit')
   return {
     uri: typeof dataset === 'string' ? dataset : dataset.value,
     title,
@@ -385,7 +385,7 @@ export function journalMeasurements(g: Store, run: string): Measurement[] {
           uri: o.value,
           property: value(g, o, NS.sosa + 'observedProperty'),
           feature: value(g, o, NS.sosa + 'hasFeatureOfInterest'),
-          value: value(g, result, NS.qudt + 'numericValue') || value(g, result, NS.qudt + 'value'),
+          value: value(g, result, NS.qudt + 'value'),
           unit: unitOf(g, result),
         })),
     )

@@ -417,7 +417,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signal-catalog-ds a dcat:Dataset ;
 vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g1-angle-ds a dcat:Dataset , sosa:Result ;
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Gripper 1 angle" ;
     dcterms:description "Gripper 1 angle (s=Messbox 24CH.Greifer24[8]) in FoFa run 2026-11-27 09:36:59 UTC. 13917 samples, irregular (polled about every 0.01 s); per-sample status in quality/gripper_quality.jsonl." ;
-    qudt:unit unit:DEG ;
+    qudt:hasUnit unit:DEG ;
     qudt:hasQuantityKind quantitykind:PlaneAngle ;
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-sensor-setup-gripper-calibration-ds ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
@@ -432,7 +432,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g1-angle-ds a dcat:Dat
 vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g1-force-ds a dcat:Dataset , sosa:Result ;
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Gripper 1 force" ;
     dcterms:description "Gripper 1 force (s=Messbox 24CH.Greifer24[0]) in FoFa run 2026-11-27 09:36:59 UTC. 13917 samples, irregular (polled about every 0.01 s); per-sample status in quality/gripper_quality.jsonl." ;
-    qudt:unit unit:N ;
+    qudt:hasUnit unit:N ;
     qudt:hasQuantityKind quantitykind:Force ;
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-sensor-setup-gripper-calibration-ds ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
@@ -459,7 +459,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g1-position-ds a dcat:
 vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g2-angle-ds a dcat:Dataset , sosa:Result ;
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Gripper 2 angle" ;
     dcterms:description "Gripper 2 angle (s=Messbox 24CH.Greifer24[9]) in FoFa run 2026-11-27 09:36:59 UTC. 13917 samples, irregular (polled about every 0.01 s); per-sample status in quality/gripper_quality.jsonl." ;
-    qudt:unit unit:DEG ;
+    qudt:hasUnit unit:DEG ;
     qudt:hasQuantityKind quantitykind:PlaneAngle ;
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-sensor-setup-gripper-calibration-ds ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
@@ -474,7 +474,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g2-angle-ds a dcat:Dat
 vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g2-force-ds a dcat:Dataset , sosa:Result ;
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Gripper 2 force" ;
     dcterms:description "Gripper 2 force (s=Messbox 24CH.Greifer24[1]) in FoFa run 2026-11-27 09:36:59 UTC. 13917 samples, irregular (polled about every 0.01 s); per-sample status in quality/gripper_quality.jsonl." ;
-    qudt:unit unit:N ;
+    qudt:hasUnit unit:N ;
     qudt:hasQuantityKind quantitykind:Force ;
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-sensor-setup-gripper-calibration-ds ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
@@ -501,7 +501,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g2-position-ds a dcat:
 vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g3-angle-ds a dcat:Dataset , sosa:Result ;
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Gripper 3 angle" ;
     dcterms:description "Gripper 3 angle (s=Messbox 24CH.Greifer24[10]) in FoFa run 2026-11-27 09:36:59 UTC. 13917 samples, irregular (polled about every 0.01 s); per-sample status in quality/gripper_quality.jsonl." ;
-    qudt:unit unit:DEG ;
+    qudt:hasUnit unit:DEG ;
     qudt:hasQuantityKind quantitykind:PlaneAngle ;
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-sensor-setup-gripper-calibration-ds ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
@@ -516,7 +516,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g3-angle-ds a dcat:Dat
 vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g3-force-ds a dcat:Dataset , sosa:Result ;
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Gripper 3 force" ;
     dcterms:description "Gripper 3 force (s=Messbox 24CH.Greifer24[2]) in FoFa run 2026-11-27 09:36:59 UTC. 13917 samples, irregular (polled about every 0.01 s); per-sample status in quality/gripper_quality.jsonl." ;
-    qudt:unit unit:N ;
+    qudt:hasUnit unit:N ;
     qudt:hasQuantityKind quantitykind:Force ;
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-sensor-setup-gripper-calibration-ds ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
@@ -543,7 +543,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g3-position-ds a dcat:
 vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g4-angle-ds a dcat:Dataset , sosa:Result ;
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Gripper 4 angle" ;
     dcterms:description "Gripper 4 angle (s=Messbox 24CH.Greifer24[11]) in FoFa run 2026-11-27 09:36:59 UTC. 13917 samples, irregular (polled about every 0.01 s); per-sample status in quality/gripper_quality.jsonl." ;
-    qudt:unit unit:DEG ;
+    qudt:hasUnit unit:DEG ;
     qudt:hasQuantityKind quantitykind:PlaneAngle ;
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-sensor-setup-gripper-calibration-ds ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
@@ -558,7 +558,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g4-angle-ds a dcat:Dat
 vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g4-force-ds a dcat:Dataset , sosa:Result ;
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Gripper 4 force" ;
     dcterms:description "Gripper 4 force (s=Messbox 24CH.Greifer24[3]) in FoFa run 2026-11-27 09:36:59 UTC. 13917 samples, irregular (polled about every 0.01 s); per-sample status in quality/gripper_quality.jsonl." ;
-    qudt:unit unit:N ;
+    qudt:hasUnit unit:N ;
     qudt:hasQuantityKind quantitykind:Force ;
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-sensor-setup-gripper-calibration-ds ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
@@ -585,7 +585,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g4-position-ds a dcat:
 vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g5-angle-ds a dcat:Dataset , sosa:Result ;
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Gripper 5 angle" ;
     dcterms:description "Gripper 5 angle (s=Messbox 24CH.Greifer24[12]) in FoFa run 2026-11-27 09:36:59 UTC. 13917 samples, irregular (polled about every 0.01 s); per-sample status in quality/gripper_quality.jsonl." ;
-    qudt:unit unit:DEG ;
+    qudt:hasUnit unit:DEG ;
     qudt:hasQuantityKind quantitykind:PlaneAngle ;
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-sensor-setup-gripper-calibration-ds ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
@@ -600,7 +600,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g5-angle-ds a dcat:Dat
 vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g5-force-ds a dcat:Dataset , sosa:Result ;
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Gripper 5 force" ;
     dcterms:description "Gripper 5 force (s=Messbox 24CH.Greifer24[4]) in FoFa run 2026-11-27 09:36:59 UTC. 13917 samples, irregular (polled about every 0.01 s); per-sample status in quality/gripper_quality.jsonl." ;
-    qudt:unit unit:N ;
+    qudt:hasUnit unit:N ;
     qudt:hasQuantityKind quantitykind:Force ;
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-sensor-setup-gripper-calibration-ds ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
@@ -627,7 +627,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g5-position-ds a dcat:
 vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g6-angle-ds a dcat:Dataset , sosa:Result ;
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Gripper 6 angle" ;
     dcterms:description "Gripper 6 angle (s=Messbox 24CH.Greifer24[13]) in FoFa run 2026-11-27 09:36:59 UTC. 13917 samples, irregular (polled about every 0.01 s); per-sample status in quality/gripper_quality.jsonl." ;
-    qudt:unit unit:DEG ;
+    qudt:hasUnit unit:DEG ;
     qudt:hasQuantityKind quantitykind:PlaneAngle ;
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-sensor-setup-gripper-calibration-ds ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
@@ -642,7 +642,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g6-angle-ds a dcat:Dat
 vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g6-force-ds a dcat:Dataset , sosa:Result ;
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Gripper 6 force" ;
     dcterms:description "Gripper 6 force (s=Messbox 24CH.Greifer24[5]) in FoFa run 2026-11-27 09:36:59 UTC. 13917 samples, irregular (polled about every 0.01 s); per-sample status in quality/gripper_quality.jsonl." ;
-    qudt:unit unit:N ;
+    qudt:hasUnit unit:N ;
     qudt:hasQuantityKind quantitykind:Force ;
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-sensor-setup-gripper-calibration-ds ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
@@ -669,7 +669,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g6-position-ds a dcat:
 vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g7-angle-ds a dcat:Dataset , sosa:Result ;
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Gripper 7 angle" ;
     dcterms:description "Gripper 7 angle (s=Messbox 24CH.Greifer24[14]) in FoFa run 2026-11-27 09:36:59 UTC. 13917 samples, irregular (polled about every 0.01 s); per-sample status in quality/gripper_quality.jsonl." ;
-    qudt:unit unit:DEG ;
+    qudt:hasUnit unit:DEG ;
     qudt:hasQuantityKind quantitykind:PlaneAngle ;
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-sensor-setup-gripper-calibration-ds ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
@@ -684,7 +684,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g7-angle-ds a dcat:Dat
 vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g7-force-ds a dcat:Dataset , sosa:Result ;
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Gripper 7 force" ;
     dcterms:description "Gripper 7 force (s=Messbox 24CH.Greifer24[6]) in FoFa run 2026-11-27 09:36:59 UTC. 13917 samples, irregular (polled about every 0.01 s); per-sample status in quality/gripper_quality.jsonl." ;
-    qudt:unit unit:N ;
+    qudt:hasUnit unit:N ;
     qudt:hasQuantityKind quantitykind:Force ;
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-sensor-setup-gripper-calibration-ds ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
@@ -711,7 +711,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g7-position-ds a dcat:
 vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g8-angle-ds a dcat:Dataset , sosa:Result ;
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Gripper 8 angle" ;
     dcterms:description "Gripper 8 angle (s=Messbox 24CH.Greifer24[15]) in FoFa run 2026-11-27 09:36:59 UTC. 13917 samples, irregular (polled about every 0.01 s); per-sample status in quality/gripper_quality.jsonl." ;
-    qudt:unit unit:DEG ;
+    qudt:hasUnit unit:DEG ;
     qudt:hasQuantityKind quantitykind:PlaneAngle ;
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-sensor-setup-gripper-calibration-ds ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
@@ -726,7 +726,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g8-angle-ds a dcat:Dat
 vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g8-force-ds a dcat:Dataset , sosa:Result ;
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Gripper 8 force" ;
     dcterms:description "Gripper 8 force (s=Messbox 24CH.Greifer24[7]) in FoFa run 2026-11-27 09:36:59 UTC. 13917 samples, irregular (polled about every 0.01 s); per-sample status in quality/gripper_quality.jsonl." ;
-    qudt:unit unit:N ;
+    qudt:hasUnit unit:N ;
     qudt:hasQuantityKind quantitykind:Force ;
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-sensor-setup-gripper-calibration-ds ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
@@ -786,7 +786,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-axis-powered-ds a dcat:Data
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-axis-x-ds a dcat:Dataset ;
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Linear axis actual position" ;
     dcterms:description "Linear axis actual position (GVL_LA.fActualPosition) in FoFa run 2026-11-27 09:36:59 UTC. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl. Position of the carriage along the line; the stations are at station_load, station_press, station_oven and station_inspection. No observable property in the model yet, so no sensor." ;
-    qudt:unit unit:MilliM ;
+    qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
@@ -1107,7 +1107,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-nok-reason-ds a dcat:Datase
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-oven-act-ds a dcat:Dataset , sosa:Result ;
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Laminate temperature sensor (pyrometer)" ;
     dcterms:description "Laminate temperature sensor (pyrometer) (GVL_Oven.fActualTempC) in FoFa run 2026-11-27 09:36:59 UTC. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
-    qudt:unit unit:DEG_C ;
+    qudt:hasUnit unit:DEG_C ;
     qudt:hasQuantityKind quantitykind:Temperature ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
@@ -1143,7 +1143,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-oven-ready-ds a dcat:Datase
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-oven-set-ds a dcat:Dataset ;
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Oven temperature setpoint" ;
     dcterms:description "Oven temperature setpoint (GVL_Config.oven_temp) in FoFa run 2026-11-27 09:36:59 UTC. Constant at 280.0 °C in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
-    qudt:unit unit:DEG_C ;
+    qudt:hasUnit unit:DEG_C ;
     qudt:hasQuantityKind quantitykind:Temperature ;
     dcterms:subject param:ovenTemperatureSetpoint ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
@@ -1289,7 +1289,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-open-raw-ds a dcat:Da
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-position-raw-ds a dcat:Dataset , sosa:Result ;
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Press actual position" ;
     dcterms:description "Press actual position (GVL_Press.rActualPosition) in FoFa run 2026-11-27 09:36:59 UTC. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
-    qudt:unit unit:MilliM ;
+    qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
@@ -1414,7 +1414,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-trace-recording-ds a 
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-reglo1-act-ds a dcat:Dataset , sosa:Result ;
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Tool temperature sensor 1 (Reglo 1, top)" ;
     dcterms:description "Tool temperature sensor 1 (Reglo 1, top) (GVL_Press.tool_temp1_is) in FoFa run 2026-11-27 09:36:59 UTC. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
-    qudt:unit unit:DEG_C ;
+    qudt:hasUnit unit:DEG_C ;
     qudt:hasQuantityKind quantitykind:Temperature ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
@@ -1439,7 +1439,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-reglo1-commanded-ds a dcat:
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-reglo1-set-ds a dcat:Dataset ;
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Tool temperature setpoint 1 (Reglo 1, top)" ;
     dcterms:description "Tool temperature setpoint 1 (Reglo 1, top) (GVL_Config.fPressTargetTemp1) in FoFa run 2026-11-27 09:36:59 UTC. Constant at 120.0 °C in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl. Reglo 1 probably heats the upper mold half." ;
-    qudt:unit unit:DEG_C ;
+    qudt:hasUnit unit:DEG_C ;
     qudt:hasQuantityKind quantitykind:Temperature ;
     dcterms:subject param:moldTemperatureTop ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
@@ -1453,7 +1453,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-reglo1-set-ds a dcat:Datase
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-reglo2-act-ds a dcat:Dataset , sosa:Result ;
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Tool temperature sensor 2 (Reglo 2, bottom)" ;
     dcterms:description "Tool temperature sensor 2 (Reglo 2, bottom) (GVL_Press.tool_temp2_is) in FoFa run 2026-11-27 09:36:59 UTC. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
-    qudt:unit unit:DEG_C ;
+    qudt:hasUnit unit:DEG_C ;
     qudt:hasQuantityKind quantitykind:Temperature ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
@@ -1478,7 +1478,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-reglo2-commanded-ds a dcat:
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-reglo2-set-ds a dcat:Dataset ;
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Tool temperature setpoint 2 (Reglo 2, bottom)" ;
     dcterms:description "Tool temperature setpoint 2 (Reglo 2, bottom) (GVL_Config.fPressTargetTemp2) in FoFa run 2026-11-27 09:36:59 UTC. Constant at 120.0 °C in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl. Reglo 2 probably heats the lower mold half." ;
-    qudt:unit unit:DEG_C ;
+    qudt:hasUnit unit:DEG_C ;
     qudt:hasQuantityKind quantitykind:Temperature ;
     dcterms:subject param:moldTemperatureBottom ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
@@ -1514,7 +1514,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-skip-prep-ds a dcat:Dataset
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-station-inspection-ds a dcat:Dataset ;
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Inspection station position" ;
     dcterms:description "Inspection station position (GVL_LA.aLocations[4].Position) in FoFa run 2026-11-27 09:36:59 UTC. Constant at 6100.0 mm in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
-    qudt:unit unit:MilliM ;
+    qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:subject param:targetStationPosition ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
@@ -1528,7 +1528,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-station-inspection-ds a dca
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-station-load-ds a dcat:Dataset ;
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Load station position" ;
     dcterms:description "Load station position (GVL_LA.aLocations[1].Position) in FoFa run 2026-11-27 09:36:59 UTC. Constant at 70.0 mm in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl. Target of the move to unload (the load station)." ;
-    qudt:unit unit:MilliM ;
+    qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:subject param:targetStationPosition ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
@@ -1553,7 +1553,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-station-load-scalar-ds a dc
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-station-oven-ds a dcat:Dataset ;
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Oven station position" ;
     dcterms:description "Oven station position (GVL_LA.aLocations[3].Position) in FoFa run 2026-11-27 09:36:59 UTC. Constant at 4500.0 mm in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
-    qudt:unit unit:MilliM ;
+    qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:subject param:targetStationPosition ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
@@ -1567,7 +1567,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-station-oven-ds a dcat:Data
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-station-press-ds a dcat:Dataset ;
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Press station position" ;
     dcterms:description "Press station position (GVL_LA.aLocations[2].Position) in FoFa run 2026-11-27 09:36:59 UTC. Constant at 2300.0 mm in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
-    qudt:unit unit:MilliM ;
+    qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:subject param:targetStationPosition ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
@@ -1637,7 +1637,7 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-temperature-stable-time-ms-
 vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-temperature-tolerance-ds a dcat:Dataset ;
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Temperature tolerance" ;
     dcterms:description "Temperature tolerance (GVL_Config.fTemperatureTolerance) in FoFa run 2026-11-27 09:36:59 UTC. Constant at 20.0 K in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
-    qudt:unit unit:K ;
+    qudt:hasUnit unit:K ;
     qudt:hasQuantityKind quantitykind:Temperature ;
     dcterms:subject param:temperatureTolerance ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;

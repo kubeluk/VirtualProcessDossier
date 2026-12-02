@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { NS, objects, object, list, human, compact, quantity } from '../domain/rdf'
+import { NS, objects, object, list, human, compact, quantity, isType } from '../domain/rdf'
 import type { Store, Term } from '../domain/rdf'
 import EntityLink from './EntityLink.vue'
 import { formatNumber } from '../utils/formatNumber'
@@ -22,8 +22,10 @@ const listResult = computed(() => {
 const properties = computed(() => [
   ...new Set(props.graph.getQuads(props.term, null, null, null).map((q) => q.predicate.value)),
 ])
+// A setting carries its value itself; it stays a link so that its name is shown.
 const q = computed(() =>
-  object(props.graph, props.term, NS.qudt + 'value')
+  object(props.graph, props.term, NS.qudt + 'value') &&
+  !isType(props.graph, props.term, NS.for + 'Setting')
     ? quantity(props.graph, props.term)
     : undefined,
 )

@@ -23,7 +23,7 @@ SELECT DISTINCT ?ds ?property ?trial ?panel ?layup WHERE {
   ?ds qudt:hasQuantityKind quantitykind:Temperature .
   ?s for:hasRelevanceDuringActivity ?a .
   ?i wild:inWorkflowInstance ?run ; wild:activityInstanceOf ?a ; prov:used ?set .
-  ?set for:parameter param:targetLaminateTemperatureTop ; qudt:numericValue 280 .
+  ?set for:parameter param:targetLaminateTemperatureTop ; qudt:value 280 .
   ?load wild:inWorkflowInstance ?run ; prov:used ?lam .
   ?lam a for:Laminate ; dcterms:identifier ?panel ; prov:wasDerivedFrom ?l .
   ?l a for:Layup ; rdfs:label ?layup ; parameter:tapeStack/rdf:rest*/rdf:first ?tape .

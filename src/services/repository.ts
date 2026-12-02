@@ -270,7 +270,7 @@ export class KnowledgeRepository {
         ?sensor for:hasRelevanceDuringActivity ?relevant .
         ?relevantStep wild:inWorkflowInstance ?run ; wild:activityInstanceOf ?relevant ; prov:used ?setting .
         ?setting for:parameter ${safeIri(filters.parameter)} .
-        { ?setting qudt:numericValue ?settingValue } UNION { ?setting rdf:value ?settingValue }
+        { ?setting qudt:value ?settingValue } UNION { ?setting rdf:value ?settingValue }
         ${comparison ? `FILTER(${comparison})` : ''}
       })`)
     }
@@ -298,7 +298,7 @@ export class KnowledgeRepository {
         OPTIONAL { ?observation sosa:madeBySensor ?sensor . OPTIONAL { ?sensor rdfs:label ?sensorLabel }
           OPTIONAL { ?sensor sosa:isHostedBy ?host . OPTIONAL { ?host rdfs:label ?hostLabel } }
           OPTIONAL { ?sensor for:hasRelevanceDuringActivity ?step } } }
-      OPTIONAL { ?uri qudt:hasQuantityKind ?quantityKind } OPTIONAL { ?uri qudt:unit ?unit }
+      OPTIONAL { ?uri qudt:hasQuantityKind ?quantityKind } OPTIONAL { ?uri qudt:hasUnit ?unit }
       OPTIONAL { ?uri dcat:mediaType ?media }
       BIND(COALESCE(?observationRun, ?seriesRun, ?ownRun) AS ?run)
       BIND(COALESCE(?observationTrial, ?seriesTrial, ?ownTrial) AS ?trial)

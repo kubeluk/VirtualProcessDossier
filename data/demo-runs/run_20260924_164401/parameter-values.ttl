@@ -73,19 +73,19 @@
 
 <workflow/instance/demo-7.3#setting-gripperTensionHeating> a for:Setting , prov:Entity ;
     for:parameter param:gripperTensionHeating ;
-    qudt:numericValue 150 ;
+    qudt:value 150 ;
     dcterms:source "aktuell!N7" ;
     prov:wasDerivedFrom vpd:journal-demo .
 
 <workflow/instance/demo-7.3#setting-gripperTensionForming> a for:Setting , prov:Entity ;
     for:parameter param:gripperTensionForming ;
-    qudt:numericValue 300 ;
+    qudt:value 300 ;
     dcterms:source "aktuell!O7" ;
     prov:wasDerivedFrom vpd:journal-demo .
 
 <workflow/instance/demo-7.3#setting-gripperReworkForce> a for:Setting , prov:Entity ;
     for:parameter param:gripperReworkForce ;
-    qudt:numericValue 0 ;
+    qudt:value 0 ;
     dcterms:source "aktuell!P7" ;
     prov:wasDerivedFrom vpd:journal-demo .
 
@@ -93,8 +93,8 @@
     for:parameter param:gripperPosition ;
     for:gripper <system/frame/1#gripper-1> ;
     for:referencePoint gripperframe:side-right ;
-    qudt:numericValue 110 ;
-    qudt:unit unit:MilliM ;
+    qudt:value 110 ;
+    qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "aktuell!Q7" ;
     prov:wasDerivedFrom vpd:journal-demo .
@@ -103,8 +103,8 @@
     for:parameter param:gripperPosition ;
     for:gripper <system/frame/1#gripper-2> ;
     for:referencePoint gripperframe:side-right ;
-    qudt:numericValue -110 ;
-    qudt:unit unit:MilliM ;
+    qudt:value -110 ;
+    qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "aktuell!Q7" ;
     prov:wasDerivedFrom vpd:journal-demo .
@@ -113,8 +113,8 @@
     for:parameter param:gripperPosition ;
     for:gripper <system/frame/1#gripper-3> ;
     for:referencePoint gripperframe:side-left ;
-    qudt:numericValue 110 ;
-    qudt:unit unit:MilliM ;
+    qudt:value 110 ;
+    qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "aktuell!Q7" ;
     prov:wasDerivedFrom vpd:journal-demo .
@@ -123,8 +123,8 @@
     for:parameter param:gripperPosition ;
     for:gripper <system/frame/1#gripper-4> ;
     for:referencePoint gripperframe:side-left ;
-    qudt:numericValue -110 ;
-    qudt:unit unit:MilliM ;
+    qudt:value -110 ;
+    qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "aktuell!Q7" ;
     prov:wasDerivedFrom vpd:journal-demo .
@@ -133,8 +133,8 @@
     for:parameter param:gripperPosition ;
     for:gripper <system/frame/1#gripper-5> ;
     for:referencePoint gripperframe:side-top ;
-    qudt:numericValue 110 ;
-    qudt:unit unit:MilliM ;
+    qudt:value 110 ;
+    qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "aktuell!Q7" ;
     prov:wasDerivedFrom vpd:journal-demo .
@@ -143,8 +143,8 @@
     for:parameter param:gripperPosition ;
     for:gripper <system/frame/1#gripper-6> ;
     for:referencePoint gripperframe:side-top ;
-    qudt:numericValue -110 ;
-    qudt:unit unit:MilliM ;
+    qudt:value -110 ;
+    qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "aktuell!Q7" ;
     prov:wasDerivedFrom vpd:journal-demo .
@@ -153,8 +153,8 @@
     for:parameter param:gripperPosition ;
     for:gripper <system/frame/1#gripper-7> ;
     for:referencePoint gripperframe:side-bottom ;
-    qudt:numericValue 110 ;
-    qudt:unit unit:MilliM ;
+    qudt:value 110 ;
+    qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "aktuell!Q7" ;
     prov:wasDerivedFrom vpd:journal-demo .
@@ -163,128 +163,128 @@
     for:parameter param:gripperPosition ;
     for:gripper <system/frame/1#gripper-8> ;
     for:referencePoint gripperframe:side-bottom ;
-    qudt:numericValue -110 ;
-    qudt:unit unit:MilliM ;
+    qudt:value -110 ;
+    qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "aktuell!Q7" ;
     prov:wasDerivedFrom vpd:journal-demo .
 
 <workflow/instance/demo-7.3#setting-remainingPressPath> a for:Setting , prov:Entity ;
     for:parameter param:remainingPressPath ;
-    qudt:numericValue 5 ;
-    qudt:unit unit:MilliM ;
+    qudt:value 5 ;
+    qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "aktuell!R7" ;
     prov:wasDerivedFrom vpd:journal-demo .
 
 <workflow/instance/demo-7.3#setting-moldTemperatureTop> a for:Setting , prov:Entity ;
     for:parameter param:moldTemperatureTop ;
-    qudt:numericValue 110 ;
-    qudt:unit unit:DEG_C ;
+    qudt:value 110 ;
+    qudt:hasUnit unit:DEG_C ;
     qudt:hasQuantityKind quantitykind:Temperature ;
     dcterms:source "aktuell!S7" ;
     prov:wasDerivedFrom vpd:journal-demo .
 
 <workflow/instance/demo-7.3#setting-moldTemperatureBottom> a for:Setting , prov:Entity ;
     for:parameter param:moldTemperatureBottom ;
-    qudt:numericValue 110 ;
-    qudt:unit unit:DEG_C ;
+    qudt:value 110 ;
+    qudt:hasUnit unit:DEG_C ;
     qudt:hasQuantityKind quantitykind:Temperature ;
     dcterms:source "aktuell!T7" ;
     prov:wasDerivedFrom vpd:journal-demo .
 
 <workflow/instance/demo-7.3#setting-moldInletTemperatureTop> a for:Setting , prov:Entity ;
     for:parameter param:moldInletTemperatureTop ;
-    qudt:numericValue 120 ;
-    qudt:unit unit:DEG_C ;
+    qudt:value 120 ;
+    qudt:hasUnit unit:DEG_C ;
     qudt:hasQuantityKind quantitykind:Temperature ;
     dcterms:source "aktuell!U7" ;
     prov:wasDerivedFrom vpd:journal-demo .
 
 <workflow/instance/demo-7.3#setting-moldInletTemperatureBottom> a for:Setting , prov:Entity ;
     for:parameter param:moldInletTemperatureBottom ;
-    qudt:numericValue 120 ;
-    qudt:unit unit:DEG_C ;
+    qudt:value 120 ;
+    qudt:hasUnit unit:DEG_C ;
     qudt:hasQuantityKind quantitykind:Temperature ;
     dcterms:source "aktuell!V7" ;
     prov:wasDerivedFrom vpd:journal-demo .
 
 <workflow/instance/demo-7.3#setting-targetLaminateTemperatureTop> a for:Setting , prov:Entity ;
     for:parameter param:targetLaminateTemperatureTop ;
-    qudt:numericValue 280 ;
-    qudt:unit unit:DEG_C ;
+    qudt:value 280 ;
+    qudt:hasUnit unit:DEG_C ;
     qudt:hasQuantityKind quantitykind:Temperature ;
     dcterms:source "aktuell!Y7" ;
     prov:wasDerivedFrom vpd:journal-demo .
 
 <workflow/instance/demo-7.3#setting-targetLaminateTemperatureBottom> a for:Setting , prov:Entity ;
     for:parameter param:targetLaminateTemperatureBottom ;
-    qudt:numericValue 280 ;
-    qudt:unit unit:DEG_C ;
+    qudt:value 280 ;
+    qudt:hasUnit unit:DEG_C ;
     qudt:hasQuantityKind quantitykind:Temperature ;
     dcterms:source "aktuell!Z7" ;
     prov:wasDerivedFrom vpd:journal-demo .
 
 <workflow/instance/demo-7.3#setting-heatingZonePowerTopMiddle> a for:Setting , prov:Entity ;
     for:parameter param:heatingZonePowerTopMiddle ;
-    qudt:numericValue 100 ;
-    qudt:unit unit:PERCENT ;
+    qudt:value 100 ;
+    qudt:hasUnit unit:PERCENT ;
     qudt:hasQuantityKind quantitykind:DimensionlessRatio ;
     dcterms:source "aktuell!AA7" ;
     prov:wasDerivedFrom vpd:journal-demo .
 
 <workflow/instance/demo-7.3#setting-heatingZonePowerTopEdge> a for:Setting , prov:Entity ;
     for:parameter param:heatingZonePowerTopEdge ;
-    qudt:numericValue 20 ;
-    qudt:unit unit:PERCENT ;
+    qudt:value 20 ;
+    qudt:hasUnit unit:PERCENT ;
     qudt:hasQuantityKind quantitykind:DimensionlessRatio ;
     dcterms:source "aktuell!AA7" ;
     prov:wasDerivedFrom vpd:journal-demo .
 
 <workflow/instance/demo-7.3#setting-heatingZonePowerTopCorner> a for:Setting , prov:Entity ;
     for:parameter param:heatingZonePowerTopCorner ;
-    qudt:numericValue 20 ;
-    qudt:unit unit:PERCENT ;
+    qudt:value 20 ;
+    qudt:hasUnit unit:PERCENT ;
     qudt:hasQuantityKind quantitykind:DimensionlessRatio ;
     dcterms:source "aktuell!AA7" ;
     prov:wasDerivedFrom vpd:journal-demo .
 
 <workflow/instance/demo-7.3#setting-heatingZonePowerBottomMiddle> a for:Setting , prov:Entity ;
     for:parameter param:heatingZonePowerBottomMiddle ;
-    qudt:numericValue 100 ;
-    qudt:unit unit:PERCENT ;
+    qudt:value 100 ;
+    qudt:hasUnit unit:PERCENT ;
     qudt:hasQuantityKind quantitykind:DimensionlessRatio ;
     dcterms:source "aktuell!AB7" ;
     prov:wasDerivedFrom vpd:journal-demo .
 
 <workflow/instance/demo-7.3#setting-heatingZonePowerBottomEdge> a for:Setting , prov:Entity ;
     for:parameter param:heatingZonePowerBottomEdge ;
-    qudt:numericValue 20 ;
-    qudt:unit unit:PERCENT ;
+    qudt:value 20 ;
+    qudt:hasUnit unit:PERCENT ;
     qudt:hasQuantityKind quantitykind:DimensionlessRatio ;
     dcterms:source "aktuell!AB7" ;
     prov:wasDerivedFrom vpd:journal-demo .
 
 <workflow/instance/demo-7.3#setting-heatingZonePowerBottomCorner> a for:Setting , prov:Entity ;
     for:parameter param:heatingZonePowerBottomCorner ;
-    qudt:numericValue 20 ;
-    qudt:unit unit:PERCENT ;
+    qudt:value 20 ;
+    qudt:hasUnit unit:PERCENT ;
     qudt:hasQuantityKind quantitykind:DimensionlessRatio ;
     dcterms:source "aktuell!AB7" ;
     prov:wasDerivedFrom vpd:journal-demo .
 
 <workflow/instance/demo-7.3#setting-holdingTime> a for:Setting , prov:Entity ;
     for:parameter param:holdingTime ;
-    qudt:numericValue 10 ;
-    qudt:unit unit:SEC ;
+    qudt:value 10 ;
+    qudt:hasUnit unit:SEC ;
     qudt:hasQuantityKind quantitykind:Time ;
     dcterms:source "aktuell!AC7" ;
     prov:wasDerivedFrom vpd:journal-demo .
 
 <workflow/instance/demo-7.3#setting-pressForce> a for:Setting , prov:Entity ;
     for:parameter param:pressForce ;
-    qudt:numericValue 1000 ;
-    qudt:unit unit:KiloN ;
+    qudt:value 1000 ;
+    qudt:hasUnit unit:KiloN ;
     qudt:hasQuantityKind quantitykind:Force ;
     dcterms:source "aktuell!AD7" ;
     prov:wasDerivedFrom vpd:journal-demo .
@@ -293,20 +293,20 @@
     for:parameter param:closingSpeedProfile ;
     rdf:value "60-80, 25-60, 10-35, 8-5, 7.5-0, 7-0" ;
     for:profile (
-        [ a for:ProfilePoint ; for:position [ a qudt:QuantityValue ; qudt:numericValue 60 ; qudt:unit unit:MilliM ] ; for:speed [ a qudt:QuantityValue ; qudt:numericValue 80 ; qudt:unit unit:MilliM-PER-SEC ] ]
-        [ a for:ProfilePoint ; for:position [ a qudt:QuantityValue ; qudt:numericValue 25 ; qudt:unit unit:MilliM ] ; for:speed [ a qudt:QuantityValue ; qudt:numericValue 60 ; qudt:unit unit:MilliM-PER-SEC ] ]
-        [ a for:ProfilePoint ; for:position [ a qudt:QuantityValue ; qudt:numericValue 10 ; qudt:unit unit:MilliM ] ; for:speed [ a qudt:QuantityValue ; qudt:numericValue 35 ; qudt:unit unit:MilliM-PER-SEC ] ]
-        [ a for:ProfilePoint ; for:position [ a qudt:QuantityValue ; qudt:numericValue 8 ; qudt:unit unit:MilliM ] ; for:speed [ a qudt:QuantityValue ; qudt:numericValue 5 ; qudt:unit unit:MilliM-PER-SEC ] ]
-        [ a for:ProfilePoint ; for:position [ a qudt:QuantityValue ; qudt:numericValue 7.5 ; qudt:unit unit:MilliM ] ; for:speed [ a qudt:QuantityValue ; qudt:numericValue 0 ; qudt:unit unit:MilliM-PER-SEC ] ]
-        [ a for:ProfilePoint ; for:position [ a qudt:QuantityValue ; qudt:numericValue 7 ; qudt:unit unit:MilliM ] ; for:speed [ a qudt:QuantityValue ; qudt:numericValue 0 ; qudt:unit unit:MilliM-PER-SEC ] ]
+        [ a for:ProfilePoint ; for:position [ a qudt:QuantityValue ; qudt:value 60 ; qudt:hasUnit unit:MilliM ] ; for:speed [ a qudt:QuantityValue ; qudt:value 80 ; qudt:hasUnit unit:MilliM-PER-SEC ] ]
+        [ a for:ProfilePoint ; for:position [ a qudt:QuantityValue ; qudt:value 25 ; qudt:hasUnit unit:MilliM ] ; for:speed [ a qudt:QuantityValue ; qudt:value 60 ; qudt:hasUnit unit:MilliM-PER-SEC ] ]
+        [ a for:ProfilePoint ; for:position [ a qudt:QuantityValue ; qudt:value 10 ; qudt:hasUnit unit:MilliM ] ; for:speed [ a qudt:QuantityValue ; qudt:value 35 ; qudt:hasUnit unit:MilliM-PER-SEC ] ]
+        [ a for:ProfilePoint ; for:position [ a qudt:QuantityValue ; qudt:value 8 ; qudt:hasUnit unit:MilliM ] ; for:speed [ a qudt:QuantityValue ; qudt:value 5 ; qudt:hasUnit unit:MilliM-PER-SEC ] ]
+        [ a for:ProfilePoint ; for:position [ a qudt:QuantityValue ; qudt:value 7.5 ; qudt:hasUnit unit:MilliM ] ; for:speed [ a qudt:QuantityValue ; qudt:value 0 ; qudt:hasUnit unit:MilliM-PER-SEC ] ]
+        [ a for:ProfilePoint ; for:position [ a qudt:QuantityValue ; qudt:value 7 ; qudt:hasUnit unit:MilliM ] ; for:speed [ a qudt:QuantityValue ; qudt:value 0 ; qudt:hasUnit unit:MilliM-PER-SEC ] ]
     ) ;
     dcterms:source "aktuell!AE7" ;
     prov:wasDerivedFrom vpd:journal-demo .
 
 <workflow/instance/demo-7.3#setting-coolingTime> a for:Setting , prov:Entity ;
     for:parameter param:coolingTime ;
-    qudt:numericValue 60 ;
-    qudt:unit unit:SEC ;
+    qudt:value 60 ;
+    qudt:hasUnit unit:SEC ;
     qudt:hasQuantityKind quantitykind:Time ;
     dcterms:source "aktuell!AF7" ;
     prov:wasDerivedFrom vpd:journal-demo .

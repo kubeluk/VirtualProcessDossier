@@ -82,6 +82,18 @@ describe('quantity metadata', () => {
     }
   })
 
+  it('keeps a setting a link, although it carries its value itself', async () => {
+    const term = n('urn:test:setting')
+    const graph = new Store([
+      df.quad(term, n(NS.rdf + 'type'), n(NS.for + 'Setting')),
+      df.quad(term, n(NS.qudt + 'value'), df.literal('280', n(NS.xsd + 'integer'))),
+      df.quad(term, n(NS.qudt + 'hasUnit'), n(NS.unit + 'DEG_C')),
+    ])
+    const wrapper = await render(graph, term)
+    expect(wrapper.getComponent(EntityLink).props('uri')).toBe(term.value)
+    expect(wrapper.find('details').exists()).toBe(false)
+  })
+
   it('retains links for resources without recorded quantity values', async () => {
     const term = n('urn:test:unrecorded')
     const wrapper = await render(new Store(), term)

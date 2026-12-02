@@ -21,7 +21,7 @@ SELECT ?step ?machine ?parameter ?value ?unit ?gripper ?side WHERE {
   ?i wild:inWorkflowInstance <http://purl.org/for/workflow/instance/aplus-37#it> ; wild:activityInstanceOf ?step ; prov:used ?s .
   ?s a for:Setting ; for:parameter ?parameter .
   OPTIONAL { ?step ssn:implementedBy ?m . ?m rdfs:label ?machine }
-  OPTIONAL { ?s qudt:numericValue ?n } OPTIONAL { ?s rdf:value ?t } OPTIONAL { ?s qudt:unit ?unit }
+  OPTIONAL { ?s qudt:value ?n } OPTIONAL { ?s rdf:value ?t } OPTIONAL { ?s qudt:hasUnit ?unit }
   OPTIONAL { ?s for:gripper/rdfs:label ?gripper } OPTIONAL { ?s for:referencePoint ?side }
   BIND(COALESCE(STR(?n), ?t) AS ?value)
 } ORDER BY ?step ?parameter ?gripper

@@ -56,21 +56,21 @@
 <workflow/instance/demo-5.7#journal-heatingTime> a sosa:Observation ;
     sosa:observedProperty property:heatingTime ;
     sosa:hasFeatureOfInterest <workflow/instance/demo-5.7#heating> ;
-    sosa:hasResult [ a qudt:QuantityValue ; qudt:numericValue 67.848 ; qudt:unit unit:SEC ; qudt:hasQuantityKind quantitykind:Time ] ;
+    sosa:hasResult [ a qudt:QuantityValue ; qudt:value 67.848 ; qudt:hasUnit unit:SEC ; qudt:hasQuantityKind quantitykind:Time ] ;
     dcterms:source "aktuell!AG10" ;
     prov:wasDerivedFrom vpd:journal-demo .
 
 <workflow/instance/demo-5.7#journal-transferTime> a sosa:Observation ;
     sosa:observedProperty property:transferTime ;
     sosa:hasFeatureOfInterest <workflow/instance/demo-5.7#moveToPress> ;
-    sosa:hasResult [ a qudt:QuantityValue ; qudt:numericValue 7.432 ; qudt:unit unit:SEC ; qudt:hasQuantityKind quantitykind:Time ] ;
+    sosa:hasResult [ a qudt:QuantityValue ; qudt:value 7.432 ; qudt:hasUnit unit:SEC ; qudt:hasQuantityKind quantitykind:Time ] ;
     dcterms:source "aktuell!AH10" ;
     prov:wasDerivedFrom vpd:journal-demo .
 
 <workflow/instance/demo-5.7#journal-transferAndPressingTime> a sosa:Observation ;
     sosa:observedProperty property:transferAndPressingTime ;
     sosa:hasFeatureOfInterest <workflow/instance/demo-5.7#it> ;
-    sosa:hasResult [ a qudt:QuantityValue ; qudt:numericValue 11.344 ; qudt:unit unit:SEC ; qudt:hasQuantityKind quantitykind:Time ] ;
+    sosa:hasResult [ a qudt:QuantityValue ; qudt:value 11.344 ; qudt:hasUnit unit:SEC ; qudt:hasQuantityKind quantitykind:Time ] ;
     dcterms:source "aktuell!AI10" ;
     prov:wasDerivedFrom vpd:journal-demo .
 

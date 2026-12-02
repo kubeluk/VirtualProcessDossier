@@ -22,10 +22,20 @@ describe('seed data', () => {
     await expect(validateSeedGraph(await dataGraph())).resolves.toBeUndefined()
   })
 
+  it('uses qudt:value and qudt:hasUnit only, also as shape paths', async () => {
+    const graph = await dataGraph()
+    for (const name of ['numericValue', 'unit']) {
+      const term = n(NS.qudt + name)
+      expect(graph.countQuads(null, term, null, null)).toBe(0)
+      expect(graph.countQuads(term, null, null, null)).toBe(0)
+      expect(graph.countQuads(null, null, term, null)).toBe(0)
+    }
+  })
+
   it('rejects a setting that violates its value shape', async () => {
     const graph = merge(await dataGraph())
     const setting = n(BASE + 'workflow/instance/aplus-37#setting-pressForce')
-    graph.removeQuads(graph.getQuads(setting, n(NS.qudt + 'unit'), null, null))
+    graph.removeQuads(graph.getQuads(setting, n(NS.qudt + 'hasUnit'), null, null))
     await expect(validateSeedGraph(graph)).rejects.toThrow(/shapes\.ttl/)
   })
 

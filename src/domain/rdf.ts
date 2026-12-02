@@ -131,7 +131,7 @@ export function quantity(
   s: Term | string | undefined,
 ): { value: string; unit: string; kind: string } {
   if (!s) return { value: '', unit: '', kind: '' }
-  const magnitude = object(g, s, NS.qudt + 'value') ?? object(g, s, NS.qudt + 'numericValue')
+  const magnitude = object(g, s, NS.qudt + 'value')
   let number = magnitude?.value ?? ''
   if (magnitude && magnitude.termType !== 'Literal') {
     try {
@@ -144,7 +144,7 @@ export function quantity(
   }
   return {
     value: number,
-    unit: unit(value(g, s, NS.qudt + 'hasUnit') || value(g, s, NS.qudt + 'unit')),
+    unit: unit(value(g, s, NS.qudt + 'hasUnit')),
     kind: value(g, s, NS.qudt + 'hasQuantityKind'),
   }
 }

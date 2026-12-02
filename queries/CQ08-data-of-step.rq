@@ -27,6 +27,6 @@ SELECT ?kind ?item ?from ?to ?value ?unit WHERE {
     BIND("dataset" AS ?kind) }
   UNION
   { ?i prov:used ?set . ?set for:parameter ?item .
-    OPTIONAL { ?set qudt:numericValue ?n } OPTIONAL { ?set rdf:value ?t } OPTIONAL { ?set qudt:unit ?unit }
+    OPTIONAL { ?set qudt:value ?n } OPTIONAL { ?set rdf:value ?t } OPTIONAL { ?set qudt:hasUnit ?unit }
     BIND(COALESCE(STR(?n), ?t) AS ?value) BIND("setting" AS ?kind) }
 } ORDER BY ?kind ?item

@@ -28,6 +28,6 @@ SELECT ?trial ?study ?panel ?step ?from ?to ?parameter ?value ?unit WHERE {
      prov:startedAtTime ?from ; prov:endedAtTime ?to ; prov:used ?set .
   ?set for:parameter ?parameter .
   OPTIONAL { ?set for:gripper ?g } FILTER(!BOUND(?g) || ?g = ?host)
-  OPTIONAL { ?set qudt:numericValue ?n } OPTIONAL { ?set rdf:value ?t } OPTIONAL { ?set qudt:unit ?unit }
+  OPTIONAL { ?set qudt:value ?n } OPTIONAL { ?set rdf:value ?t } OPTIONAL { ?set qudt:hasUnit ?unit }
   BIND(COALESCE(STR(?n), ?t) AS ?value)
 } ORDER BY ?parameter

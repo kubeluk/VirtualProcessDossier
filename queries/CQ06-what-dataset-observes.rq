@@ -20,7 +20,7 @@ PREFIX geo: <http://www.opengis.net/ont/geosparql#>
 # Examples: T O (feature: the laminate) and Kraft 3 (feature: gripper 3).
 SELECT ?ds ?sensor ?host ?property ?foi ?unit ?quantityKind WHERE {
   VALUES ?ds { vpd:aplus-37-23-t-o-ds vpd:aplus-37-37-kraft-3-ds }
-  ?ds prov:wasGeneratedBy ?obs ; qudt:unit ?unit ; qudt:hasQuantityKind ?quantityKind .
+  ?ds prov:wasGeneratedBy ?obs ; qudt:hasUnit ?unit ; qudt:hasQuantityKind ?quantityKind .
   ?obs sosa:madeBySensor ?s ; sosa:observedProperty ?p ; sosa:hasFeatureOfInterest ?f .
   ?s rdfs:label ?sensor ; sosa:isHostedBy/rdfs:label ?host .
   ?p rdfs:label ?property .

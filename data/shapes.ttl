@@ -34,7 +34,7 @@ shape:toolConfigurationValue a sh:NodeShape ;
     sh:class for:Setting ;
     sh:property [ sh:path for:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:toolConfiguration ] ;
     sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
-    sh:property [ sh:path qudt:numericValue ; sh:maxCount 0 ] .
+    sh:property [ sh:path qudt:value ; sh:maxCount 0 ] .
 
 shape:gripperTensionHeating a sh:NodeShape ;
     sh:targetNode param:gripperTensionHeating ;
@@ -45,8 +45,8 @@ shape:gripperTensionHeatingValue a sh:NodeShape ;
     rdfs:comment "One setting of param:gripperTensionHeating: a number."@en ;
     sh:class for:Setting ;
     sh:property [ sh:path for:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:gripperTensionHeating ] ;
-    sh:property [ sh:path qudt:numericValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
-    sh:property [ sh:path qudt:unit ; sh:maxCount 0 ] .
+    sh:property [ sh:path qudt:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
+    sh:property [ sh:path qudt:hasUnit ; sh:maxCount 0 ] .
 
 shape:gripperTensionForming a sh:NodeShape ;
     sh:targetNode param:gripperTensionForming ;
@@ -57,8 +57,8 @@ shape:gripperTensionFormingValue a sh:NodeShape ;
     rdfs:comment "One setting of param:gripperTensionForming: a number."@en ;
     sh:class for:Setting ;
     sh:property [ sh:path for:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:gripperTensionForming ] ;
-    sh:property [ sh:path qudt:numericValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
-    sh:property [ sh:path qudt:unit ; sh:maxCount 0 ] .
+    sh:property [ sh:path qudt:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
+    sh:property [ sh:path qudt:hasUnit ; sh:maxCount 0 ] .
 
 shape:gripperReworkForce a sh:NodeShape ;
     sh:targetNode param:gripperReworkForce ;
@@ -69,8 +69,8 @@ shape:gripperReworkForceValue a sh:NodeShape ;
     rdfs:comment "One setting of param:gripperReworkForce: a number."@en ;
     sh:class for:Setting ;
     sh:property [ sh:path for:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:gripperReworkForce ] ;
-    sh:property [ sh:path qudt:numericValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
-    sh:property [ sh:path qudt:unit ; sh:maxCount 0 ] .
+    sh:property [ sh:path qudt:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
+    sh:property [ sh:path qudt:hasUnit ; sh:maxCount 0 ] .
 
 shape:gripperPosition a sh:NodeShape ;
     sh:targetNode param:gripperPosition ;
@@ -82,15 +82,15 @@ shape:gripperPositionValue a sh:NodeShape ;
     sh:class for:Setting ;
     sh:property [ sh:path for:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:gripperPosition ] ;
     sh:xone ( [
-        sh:property [ sh:path qudt:numericValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
-        sh:property [ sh:path qudt:unit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:MilliM ] ;
+        sh:property [ sh:path qudt:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
+        sh:property [ sh:path qudt:hasUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:MilliM ] ;
         sh:property [ sh:path qudt:hasQuantityKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue quantitykind:Length ] ;
         sh:property [ sh:path for:gripper ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( <http://purl.org/for/system/frame/1#gripper-1> <http://purl.org/for/system/frame/1#gripper-2> <http://purl.org/for/system/frame/1#gripper-3> <http://purl.org/for/system/frame/1#gripper-4> <http://purl.org/for/system/frame/1#gripper-5> <http://purl.org/for/system/frame/1#gripper-6> <http://purl.org/for/system/frame/1#gripper-7> <http://purl.org/for/system/frame/1#gripper-8> ) ] ;
         sh:property [ sh:path for:referencePoint ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( gripperframe:side-right gripperframe:side-left gripperframe:side-top gripperframe:side-bottom ) ]
     ]
         [
         sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
-        sh:property [ sh:path qudt:numericValue ; sh:maxCount 0 ]
+        sh:property [ sh:path qudt:value ; sh:maxCount 0 ]
     ] ) .
 
 shape:remainingPressPath a sh:NodeShape ;
@@ -102,8 +102,8 @@ shape:remainingPressPathValue a sh:NodeShape ;
     rdfs:comment "One setting of param:remainingPressPath: a number in MilliM."@en ;
     sh:class for:Setting ;
     sh:property [ sh:path for:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:remainingPressPath ] ;
-    sh:property [ sh:path qudt:numericValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
-    sh:property [ sh:path qudt:unit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:MilliM ] ;
+    sh:property [ sh:path qudt:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
+    sh:property [ sh:path qudt:hasUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:MilliM ] ;
     sh:property [ sh:path qudt:hasQuantityKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue quantitykind:Length ] .
 
 shape:moldTemperatureTop a sh:NodeShape ;
@@ -115,8 +115,8 @@ shape:moldTemperatureTopValue a sh:NodeShape ;
     rdfs:comment "One setting of param:moldTemperatureTop: a number in DEG_C."@en ;
     sh:class for:Setting ;
     sh:property [ sh:path for:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:moldTemperatureTop ] ;
-    sh:property [ sh:path qudt:numericValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
-    sh:property [ sh:path qudt:unit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:DEG_C ] ;
+    sh:property [ sh:path qudt:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
+    sh:property [ sh:path qudt:hasUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:DEG_C ] ;
     sh:property [ sh:path qudt:hasQuantityKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue quantitykind:Temperature ] .
 
 shape:moldTemperatureBottom a sh:NodeShape ;
@@ -128,8 +128,8 @@ shape:moldTemperatureBottomValue a sh:NodeShape ;
     rdfs:comment "One setting of param:moldTemperatureBottom: a number in DEG_C."@en ;
     sh:class for:Setting ;
     sh:property [ sh:path for:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:moldTemperatureBottom ] ;
-    sh:property [ sh:path qudt:numericValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
-    sh:property [ sh:path qudt:unit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:DEG_C ] ;
+    sh:property [ sh:path qudt:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
+    sh:property [ sh:path qudt:hasUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:DEG_C ] ;
     sh:property [ sh:path qudt:hasQuantityKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue quantitykind:Temperature ] .
 
 shape:moldInletTemperatureTop a sh:NodeShape ;
@@ -141,8 +141,8 @@ shape:moldInletTemperatureTopValue a sh:NodeShape ;
     rdfs:comment "One setting of param:moldInletTemperatureTop: a number in DEG_C."@en ;
     sh:class for:Setting ;
     sh:property [ sh:path for:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:moldInletTemperatureTop ] ;
-    sh:property [ sh:path qudt:numericValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
-    sh:property [ sh:path qudt:unit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:DEG_C ] ;
+    sh:property [ sh:path qudt:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
+    sh:property [ sh:path qudt:hasUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:DEG_C ] ;
     sh:property [ sh:path qudt:hasQuantityKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue quantitykind:Temperature ] .
 
 shape:moldInletTemperatureBottom a sh:NodeShape ;
@@ -154,8 +154,8 @@ shape:moldInletTemperatureBottomValue a sh:NodeShape ;
     rdfs:comment "One setting of param:moldInletTemperatureBottom: a number in DEG_C."@en ;
     sh:class for:Setting ;
     sh:property [ sh:path for:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:moldInletTemperatureBottom ] ;
-    sh:property [ sh:path qudt:numericValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
-    sh:property [ sh:path qudt:unit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:DEG_C ] ;
+    sh:property [ sh:path qudt:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
+    sh:property [ sh:path qudt:hasUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:DEG_C ] ;
     sh:property [ sh:path qudt:hasQuantityKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue quantitykind:Temperature ] .
 
 shape:targetLaminateTemperatureTop a sh:NodeShape ;
@@ -167,8 +167,8 @@ shape:targetLaminateTemperatureTopValue a sh:NodeShape ;
     rdfs:comment "One setting of param:targetLaminateTemperatureTop: a number in DEG_C."@en ;
     sh:class for:Setting ;
     sh:property [ sh:path for:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:targetLaminateTemperatureTop ] ;
-    sh:property [ sh:path qudt:numericValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
-    sh:property [ sh:path qudt:unit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:DEG_C ] ;
+    sh:property [ sh:path qudt:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
+    sh:property [ sh:path qudt:hasUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:DEG_C ] ;
     sh:property [ sh:path qudt:hasQuantityKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue quantitykind:Temperature ] .
 
 shape:targetLaminateTemperatureBottom a sh:NodeShape ;
@@ -180,8 +180,8 @@ shape:targetLaminateTemperatureBottomValue a sh:NodeShape ;
     rdfs:comment "One setting of param:targetLaminateTemperatureBottom: a number in DEG_C."@en ;
     sh:class for:Setting ;
     sh:property [ sh:path for:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:targetLaminateTemperatureBottom ] ;
-    sh:property [ sh:path qudt:numericValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
-    sh:property [ sh:path qudt:unit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:DEG_C ] ;
+    sh:property [ sh:path qudt:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
+    sh:property [ sh:path qudt:hasUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:DEG_C ] ;
     sh:property [ sh:path qudt:hasQuantityKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue quantitykind:Temperature ] .
 
 shape:heatingZonePowerTopMiddle a sh:NodeShape ;
@@ -193,8 +193,8 @@ shape:heatingZonePowerTopMiddleValue a sh:NodeShape ;
     rdfs:comment "One setting of param:heatingZonePowerTopMiddle: a number in PERCENT."@en ;
     sh:class for:Setting ;
     sh:property [ sh:path for:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:heatingZonePowerTopMiddle ] ;
-    sh:property [ sh:path qudt:numericValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ; sh:minInclusive 0 ; sh:maxInclusive 100 ] ;
-    sh:property [ sh:path qudt:unit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:PERCENT ] ;
+    sh:property [ sh:path qudt:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ; sh:minInclusive 0 ; sh:maxInclusive 100 ] ;
+    sh:property [ sh:path qudt:hasUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:PERCENT ] ;
     sh:property [ sh:path qudt:hasQuantityKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue quantitykind:DimensionlessRatio ] .
 
 shape:heatingZonePowerTopEdge a sh:NodeShape ;
@@ -206,8 +206,8 @@ shape:heatingZonePowerTopEdgeValue a sh:NodeShape ;
     rdfs:comment "One setting of param:heatingZonePowerTopEdge: a number in PERCENT."@en ;
     sh:class for:Setting ;
     sh:property [ sh:path for:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:heatingZonePowerTopEdge ] ;
-    sh:property [ sh:path qudt:numericValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ; sh:minInclusive 0 ; sh:maxInclusive 100 ] ;
-    sh:property [ sh:path qudt:unit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:PERCENT ] ;
+    sh:property [ sh:path qudt:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ; sh:minInclusive 0 ; sh:maxInclusive 100 ] ;
+    sh:property [ sh:path qudt:hasUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:PERCENT ] ;
     sh:property [ sh:path qudt:hasQuantityKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue quantitykind:DimensionlessRatio ] .
 
 shape:heatingZonePowerTopCorner a sh:NodeShape ;
@@ -219,8 +219,8 @@ shape:heatingZonePowerTopCornerValue a sh:NodeShape ;
     rdfs:comment "One setting of param:heatingZonePowerTopCorner: a number in PERCENT."@en ;
     sh:class for:Setting ;
     sh:property [ sh:path for:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:heatingZonePowerTopCorner ] ;
-    sh:property [ sh:path qudt:numericValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ; sh:minInclusive 0 ; sh:maxInclusive 100 ] ;
-    sh:property [ sh:path qudt:unit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:PERCENT ] ;
+    sh:property [ sh:path qudt:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ; sh:minInclusive 0 ; sh:maxInclusive 100 ] ;
+    sh:property [ sh:path qudt:hasUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:PERCENT ] ;
     sh:property [ sh:path qudt:hasQuantityKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue quantitykind:DimensionlessRatio ] .
 
 shape:heatingZonePowerBottomMiddle a sh:NodeShape ;
@@ -232,8 +232,8 @@ shape:heatingZonePowerBottomMiddleValue a sh:NodeShape ;
     rdfs:comment "One setting of param:heatingZonePowerBottomMiddle: a number in PERCENT."@en ;
     sh:class for:Setting ;
     sh:property [ sh:path for:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:heatingZonePowerBottomMiddle ] ;
-    sh:property [ sh:path qudt:numericValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ; sh:minInclusive 0 ; sh:maxInclusive 100 ] ;
-    sh:property [ sh:path qudt:unit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:PERCENT ] ;
+    sh:property [ sh:path qudt:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ; sh:minInclusive 0 ; sh:maxInclusive 100 ] ;
+    sh:property [ sh:path qudt:hasUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:PERCENT ] ;
     sh:property [ sh:path qudt:hasQuantityKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue quantitykind:DimensionlessRatio ] .
 
 shape:heatingZonePowerBottomEdge a sh:NodeShape ;
@@ -245,8 +245,8 @@ shape:heatingZonePowerBottomEdgeValue a sh:NodeShape ;
     rdfs:comment "One setting of param:heatingZonePowerBottomEdge: a number in PERCENT."@en ;
     sh:class for:Setting ;
     sh:property [ sh:path for:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:heatingZonePowerBottomEdge ] ;
-    sh:property [ sh:path qudt:numericValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ; sh:minInclusive 0 ; sh:maxInclusive 100 ] ;
-    sh:property [ sh:path qudt:unit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:PERCENT ] ;
+    sh:property [ sh:path qudt:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ; sh:minInclusive 0 ; sh:maxInclusive 100 ] ;
+    sh:property [ sh:path qudt:hasUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:PERCENT ] ;
     sh:property [ sh:path qudt:hasQuantityKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue quantitykind:DimensionlessRatio ] .
 
 shape:heatingZonePowerBottomCorner a sh:NodeShape ;
@@ -258,8 +258,8 @@ shape:heatingZonePowerBottomCornerValue a sh:NodeShape ;
     rdfs:comment "One setting of param:heatingZonePowerBottomCorner: a number in PERCENT."@en ;
     sh:class for:Setting ;
     sh:property [ sh:path for:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:heatingZonePowerBottomCorner ] ;
-    sh:property [ sh:path qudt:numericValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ; sh:minInclusive 0 ; sh:maxInclusive 100 ] ;
-    sh:property [ sh:path qudt:unit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:PERCENT ] ;
+    sh:property [ sh:path qudt:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ; sh:minInclusive 0 ; sh:maxInclusive 100 ] ;
+    sh:property [ sh:path qudt:hasUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:PERCENT ] ;
     sh:property [ sh:path qudt:hasQuantityKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue quantitykind:DimensionlessRatio ] .
 
 shape:holdingTime a sh:NodeShape ;
@@ -271,8 +271,8 @@ shape:holdingTimeValue a sh:NodeShape ;
     rdfs:comment "One setting of param:holdingTime: a number in SEC."@en ;
     sh:class for:Setting ;
     sh:property [ sh:path for:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:holdingTime ] ;
-    sh:property [ sh:path qudt:numericValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
-    sh:property [ sh:path qudt:unit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:SEC ] ;
+    sh:property [ sh:path qudt:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
+    sh:property [ sh:path qudt:hasUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:SEC ] ;
     sh:property [ sh:path qudt:hasQuantityKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue quantitykind:Time ] .
 
 shape:pressForce a sh:NodeShape ;
@@ -284,8 +284,8 @@ shape:pressForceValue a sh:NodeShape ;
     rdfs:comment "One setting of param:pressForce: a number in KiloN."@en ;
     sh:class for:Setting ;
     sh:property [ sh:path for:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:pressForce ] ;
-    sh:property [ sh:path qudt:numericValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
-    sh:property [ sh:path qudt:unit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:KiloN ] ;
+    sh:property [ sh:path qudt:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
+    sh:property [ sh:path qudt:hasUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:KiloN ] ;
     sh:property [ sh:path qudt:hasQuantityKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue quantitykind:Force ] .
 
 shape:closingSpeedProfile a sh:NodeShape ;
@@ -310,8 +310,8 @@ shape:coolingTimeValue a sh:NodeShape ;
     rdfs:comment "One setting of param:coolingTime: a number in SEC."@en ;
     sh:class for:Setting ;
     sh:property [ sh:path for:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:coolingTime ] ;
-    sh:property [ sh:path qudt:numericValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
-    sh:property [ sh:path qudt:unit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:SEC ] ;
+    sh:property [ sh:path qudt:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
+    sh:property [ sh:path qudt:hasUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:SEC ] ;
     sh:property [ sh:path qudt:hasQuantityKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue quantitykind:Time ] .
 
 shape:ProfilePoint a sh:NodeShape ;
@@ -322,13 +322,13 @@ shape:ProfilePoint a sh:NodeShape ;
 
 shape:LengthMilliM a sh:NodeShape ;
     sh:class qudt:QuantityValue ;
-    sh:property [ sh:path qudt:numericValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
-    sh:property [ sh:path qudt:unit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:MilliM ] .
+    sh:property [ sh:path qudt:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
+    sh:property [ sh:path qudt:hasUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:MilliM ] .
 
 shape:SpeedMilliMPerSec a sh:NodeShape ;
     sh:class qudt:QuantityValue ;
-    sh:property [ sh:path qudt:numericValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
-    sh:property [ sh:path qudt:unit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:MilliM-PER-SEC ] .
+    sh:property [ sh:path qudt:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
+    sh:property [ sh:path qudt:hasUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:MilliM-PER-SEC ] .
 
 # <<< journal value shapes <<<
 

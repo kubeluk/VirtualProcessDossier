@@ -65,96 +65,96 @@
 
 <workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-ovenTemperatureSetpoint> a for:Setting , prov:Entity ;
     for:parameter param:ovenTemperatureSetpoint ;
-    qudt:numericValue 280 ;
-    qudt:unit unit:DEG_C ;
+    qudt:value 280 ;
+    qudt:hasUnit unit:DEG_C ;
     qudt:hasQuantityKind quantitykind:Temperature ;
     dcterms:source "parameters.json#/plc_at_start/oven_set" ;
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds .
 
 <workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-temperatureTolerance> a for:Setting , prov:Entity ;
     for:parameter param:temperatureTolerance ;
-    qudt:numericValue 20 ;
-    qudt:unit unit:K ;
+    qudt:value 20 ;
+    qudt:hasUnit unit:K ;
     qudt:hasQuantityKind quantitykind:Temperature ;
     dcterms:source "parameters.json#/plc_at_start/temperature_tolerance" ;
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds .
 
 <workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-temperatureStableTime> a for:Setting , prov:Entity ;
     for:parameter param:temperatureStableTime ;
-    qudt:numericValue 1 ;
-    qudt:unit unit:SEC ;
+    qudt:value 1 ;
+    qudt:hasUnit unit:SEC ;
     qudt:hasQuantityKind quantitykind:Time ;
     dcterms:source "parameters.json#/plc_at_start/temperature_stable_time_ms" ;
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds .
 
 <workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-moldTemperatureTop> a for:Setting , prov:Entity ;
     for:parameter param:moldTemperatureTop ;
-    qudt:numericValue 120 ;
-    qudt:unit unit:DEG_C ;
+    qudt:value 120 ;
+    qudt:hasUnit unit:DEG_C ;
     qudt:hasQuantityKind quantitykind:Temperature ;
     dcterms:source "parameters.json#/plc_at_start/reglo1_set" ;
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds .
 
 <workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-moldTemperatureBottom> a for:Setting , prov:Entity ;
     for:parameter param:moldTemperatureBottom ;
-    qudt:numericValue 120 ;
-    qudt:unit unit:DEG_C ;
+    qudt:value 120 ;
+    qudt:hasUnit unit:DEG_C ;
     qudt:hasQuantityKind quantitykind:Temperature ;
     dcterms:source "parameters.json#/plc_at_start/reglo2_set" ;
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds .
 
 <workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-pressProgram> a for:Setting , prov:Entity ;
     for:parameter param:pressProgram ;
-    qudt:numericValue 6 ;
+    qudt:value 6 ;
     dcterms:source "parameters.json#/plc_at_start/press_program" ;
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds .
 
 <workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-gripperTensionHold> a for:Setting , prov:Entity ;
     for:parameter param:gripperTensionHold ;
-    qudt:numericValue 6000 ;
+    qudt:value 6000 ;
     dcterms:source "parameters.json#/plc_at_start/tension_hold" ;
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds .
 
 <workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-gripperTensionHeating> a for:Setting , prov:Entity ;
     for:parameter param:gripperTensionHeating ;
-    qudt:numericValue 6000 ;
+    qudt:value 6000 ;
     dcterms:source "parameters.json#/plc_at_start/tension_heating" ;
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds .
 
 <workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-gripperTensionForming> a for:Setting , prov:Entity ;
     for:parameter param:gripperTensionForming ;
-    qudt:numericValue 10000 ;
+    qudt:value 10000 ;
     dcterms:source "parameters.json#/plc_at_start/tension_forming" ;
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds .
 
 <workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-targetStationPosition-oven> a for:Setting , prov:Entity ;
     for:parameter param:targetStationPosition ;
-    qudt:numericValue 4500 ;
-    qudt:unit unit:MilliM ;
+    qudt:value 4500 ;
+    qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "parameters.json#/plc_at_start/station_oven" ;
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds .
 
 <workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-targetStationPosition-press> a for:Setting , prov:Entity ;
     for:parameter param:targetStationPosition ;
-    qudt:numericValue 2300 ;
-    qudt:unit unit:MilliM ;
+    qudt:value 2300 ;
+    qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "parameters.json#/plc_at_start/station_press" ;
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds .
 
 <workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-targetStationPosition-inspection> a for:Setting , prov:Entity ;
     for:parameter param:targetStationPosition ;
-    qudt:numericValue 6100 ;
-    qudt:unit unit:MilliM ;
+    qudt:value 6100 ;
+    qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "parameters.json#/plc_at_start/station_inspection" ;
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds .
 
 <workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-targetStationPosition-load> a for:Setting , prov:Entity ;
     for:parameter param:targetStationPosition ;
-    qudt:numericValue 70 ;
-    qudt:unit unit:MilliM ;
+    qudt:value 70 ;
+    qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "parameters.json#/plc_at_start/station_load" ;
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds .
@@ -163,8 +163,8 @@
     for:parameter param:gripperInwardPosition ;
     for:gripper <system/frame/2#gripper-1> ;
     rdfs:comment "Configured in the FoFa UI only; not transferred to or verified on the machine (parameters.json: ui_only_status configured_in_ui_not_transferred_or_verified_on_machine)." ;
-    qudt:numericValue 110 ;
-    qudt:unit unit:MilliM ;
+    qudt:value 110 ;
+    qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "parameters.json#/ui_only_parameters/gripper_positions/positions/0" ;
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds .
@@ -173,8 +173,8 @@
     for:parameter param:gripperInwardPosition ;
     for:gripper <system/frame/2#gripper-2> ;
     rdfs:comment "Configured in the FoFa UI only; not transferred to or verified on the machine (parameters.json: ui_only_status configured_in_ui_not_transferred_or_verified_on_machine)." ;
-    qudt:numericValue 110 ;
-    qudt:unit unit:MilliM ;
+    qudt:value 110 ;
+    qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "parameters.json#/ui_only_parameters/gripper_positions/positions/1" ;
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds .
@@ -183,8 +183,8 @@
     for:parameter param:gripperInwardPosition ;
     for:gripper <system/frame/2#gripper-3> ;
     rdfs:comment "Configured in the FoFa UI only; not transferred to or verified on the machine (parameters.json: ui_only_status configured_in_ui_not_transferred_or_verified_on_machine)." ;
-    qudt:numericValue 110 ;
-    qudt:unit unit:MilliM ;
+    qudt:value 110 ;
+    qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "parameters.json#/ui_only_parameters/gripper_positions/positions/2" ;
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds .
@@ -193,8 +193,8 @@
     for:parameter param:gripperInwardPosition ;
     for:gripper <system/frame/2#gripper-4> ;
     rdfs:comment "Configured in the FoFa UI only; not transferred to or verified on the machine (parameters.json: ui_only_status configured_in_ui_not_transferred_or_verified_on_machine)." ;
-    qudt:numericValue 110 ;
-    qudt:unit unit:MilliM ;
+    qudt:value 110 ;
+    qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "parameters.json#/ui_only_parameters/gripper_positions/positions/3" ;
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds .
@@ -203,8 +203,8 @@
     for:parameter param:gripperInwardPosition ;
     for:gripper <system/frame/2#gripper-5> ;
     rdfs:comment "Configured in the FoFa UI only; not transferred to or verified on the machine (parameters.json: ui_only_status configured_in_ui_not_transferred_or_verified_on_machine)." ;
-    qudt:numericValue 110 ;
-    qudt:unit unit:MilliM ;
+    qudt:value 110 ;
+    qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "parameters.json#/ui_only_parameters/gripper_positions/positions/4" ;
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds .
@@ -213,8 +213,8 @@
     for:parameter param:gripperInwardPosition ;
     for:gripper <system/frame/2#gripper-6> ;
     rdfs:comment "Configured in the FoFa UI only; not transferred to or verified on the machine (parameters.json: ui_only_status configured_in_ui_not_transferred_or_verified_on_machine)." ;
-    qudt:numericValue 110 ;
-    qudt:unit unit:MilliM ;
+    qudt:value 110 ;
+    qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "parameters.json#/ui_only_parameters/gripper_positions/positions/5" ;
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds .
@@ -223,8 +223,8 @@
     for:parameter param:gripperInwardPosition ;
     for:gripper <system/frame/2#gripper-7> ;
     rdfs:comment "Configured in the FoFa UI only; not transferred to or verified on the machine (parameters.json: ui_only_status configured_in_ui_not_transferred_or_verified_on_machine)." ;
-    qudt:numericValue 110 ;
-    qudt:unit unit:MilliM ;
+    qudt:value 110 ;
+    qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "parameters.json#/ui_only_parameters/gripper_positions/positions/6" ;
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds .
@@ -233,8 +233,8 @@
     for:parameter param:gripperInwardPosition ;
     for:gripper <system/frame/2#gripper-8> ;
     rdfs:comment "Configured in the FoFa UI only; not transferred to or verified on the machine (parameters.json: ui_only_status configured_in_ui_not_transferred_or_verified_on_machine)." ;
-    qudt:numericValue 110 ;
-    qudt:unit unit:MilliM ;
+    qudt:value 110 ;
+    qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "parameters.json#/ui_only_parameters/gripper_positions/positions/7" ;
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds .
@@ -243,12 +243,12 @@
     for:parameter param:pressProfile ;
     rdf:value "Teil_5mm: Approach1 (position) position 252 mm, force 1000 N, velocity 80 mm/s; Approach2 (position) position 287 mm, force 10000 N, velocity 60 mm/s; Approach3 (position) position 302 mm, force 10000 N, velocity 35 mm/s; Aproach4 (position) position 304 mm, force 10000 N, velocity 15 mm/s; Retract1 (position) position 290 mm, force 10000 N, velocity 5 mm/s; Retract2 (position) position 0 mm, force 10000 N, velocity 80 mm/s" ;
     for:profile (
-        [ a for:ProfilePoint ; for:position [ a qudt:QuantityValue ; qudt:numericValue 252 ; qudt:unit unit:MilliM ] ; for:speed [ a qudt:QuantityValue ; qudt:numericValue 80 ; qudt:unit unit:MilliM-PER-SEC ] ]
-        [ a for:ProfilePoint ; for:position [ a qudt:QuantityValue ; qudt:numericValue 287 ; qudt:unit unit:MilliM ] ; for:speed [ a qudt:QuantityValue ; qudt:numericValue 60 ; qudt:unit unit:MilliM-PER-SEC ] ]
-        [ a for:ProfilePoint ; for:position [ a qudt:QuantityValue ; qudt:numericValue 302 ; qudt:unit unit:MilliM ] ; for:speed [ a qudt:QuantityValue ; qudt:numericValue 35 ; qudt:unit unit:MilliM-PER-SEC ] ]
-        [ a for:ProfilePoint ; for:position [ a qudt:QuantityValue ; qudt:numericValue 304 ; qudt:unit unit:MilliM ] ; for:speed [ a qudt:QuantityValue ; qudt:numericValue 15 ; qudt:unit unit:MilliM-PER-SEC ] ]
-        [ a for:ProfilePoint ; for:position [ a qudt:QuantityValue ; qudt:numericValue 290 ; qudt:unit unit:MilliM ] ; for:speed [ a qudt:QuantityValue ; qudt:numericValue 5 ; qudt:unit unit:MilliM-PER-SEC ] ]
-        [ a for:ProfilePoint ; for:position [ a qudt:QuantityValue ; qudt:numericValue 0 ; qudt:unit unit:MilliM ] ; for:speed [ a qudt:QuantityValue ; qudt:numericValue 80 ; qudt:unit unit:MilliM-PER-SEC ] ]
+        [ a for:ProfilePoint ; for:position [ a qudt:QuantityValue ; qudt:value 252 ; qudt:hasUnit unit:MilliM ] ; for:speed [ a qudt:QuantityValue ; qudt:value 80 ; qudt:hasUnit unit:MilliM-PER-SEC ] ]
+        [ a for:ProfilePoint ; for:position [ a qudt:QuantityValue ; qudt:value 287 ; qudt:hasUnit unit:MilliM ] ; for:speed [ a qudt:QuantityValue ; qudt:value 60 ; qudt:hasUnit unit:MilliM-PER-SEC ] ]
+        [ a for:ProfilePoint ; for:position [ a qudt:QuantityValue ; qudt:value 302 ; qudt:hasUnit unit:MilliM ] ; for:speed [ a qudt:QuantityValue ; qudt:value 35 ; qudt:hasUnit unit:MilliM-PER-SEC ] ]
+        [ a for:ProfilePoint ; for:position [ a qudt:QuantityValue ; qudt:value 304 ; qudt:hasUnit unit:MilliM ] ; for:speed [ a qudt:QuantityValue ; qudt:value 15 ; qudt:hasUnit unit:MilliM-PER-SEC ] ]
+        [ a for:ProfilePoint ; for:position [ a qudt:QuantityValue ; qudt:value 290 ; qudt:hasUnit unit:MilliM ] ; for:speed [ a qudt:QuantityValue ; qudt:value 5 ; qudt:hasUnit unit:MilliM-PER-SEC ] ]
+        [ a for:ProfilePoint ; for:position [ a qudt:QuantityValue ; qudt:value 0 ; qudt:hasUnit unit:MilliM ] ; for:speed [ a qudt:QuantityValue ; qudt:value 80 ; qudt:hasUnit unit:MilliM-PER-SEC ] ]
     ) ;
     rdfs:comment "Configured in the FoFa UI only; not transferred to or verified on the machine (parameters.json: ui_only_status configured_in_ui_not_transferred_or_verified_on_machine)." ;
     dcterms:source "parameters.json#/ui_only_parameters/press_profile" ;

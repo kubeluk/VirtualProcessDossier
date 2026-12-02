@@ -46,7 +46,7 @@ for:hasRelevanceDuringActivity a rdf:Property ;
 
 for:Setting a rdfs:Class ;
     rdfs:label "Setting"@en ;
-    rdfs:comment "The value one parameter (for:parameter) had in one run, used (prov:used) by the activity instance it applies to. Carries qudt:numericValue and qudt:unit, or rdf:value for text. Value templates per parameter are in shapes.ttl."@en ;
+    rdfs:comment "The value one parameter (for:parameter) had in one run, used (prov:used) by the activity instance it applies to. Carries qudt:value and qudt:hasUnit, or rdf:value for text. Value templates per parameter are in shapes.ttl."@en ;
     rdfs:subClassOf prov:Entity ;
     rdfs:isDefinedBy <http://purl.org/for/terms> .
 
@@ -565,24 +565,14 @@ qudt:hasQuantityKind a rdf:Property ;
     rdfs:comment "What kind of quantity it is, e.g. length or force."@en ;
     rdfs:isDefinedBy <http://qudt.org/schema/qudt/> .
 
-qudt:numericValue a rdf:Property ;
-    rdfs:label "numeric value"@en ;
-    rdfs:comment "The number of a setting or quantity value."@en ;
-    rdfs:isDefinedBy <http://qudt.org/schema/qudt/> .
-
-qudt:unit a rdf:Property ;
-    rdfs:label "unit"@en ;
-    rdfs:comment "The unit of a setting, quantity value or dataset."@en ;
-    rdfs:isDefinedBy <http://qudt.org/schema/qudt/> .
-
 qudt:value a rdf:Property ;
     rdfs:label "value"@en ;
-    rdfs:comment "The number of a laminate quantity (laminate pattern)."@en ;
+    rdfs:comment "The number of a setting, measured value, profile point or laminate quantity."@en ;
     rdfs:isDefinedBy <http://qudt.org/schema/qudt/> .
 
 qudt:hasUnit a rdf:Property ;
     rdfs:label "has unit"@en ;
-    rdfs:comment "The unit of a laminate quantity or needle point (laminate pattern)."@en ;
+    rdfs:comment "The unit of a setting, measured value, profile point, channel dataset, laminate quantity or needle point."@en ;
     rdfs:isDefinedBy <http://qudt.org/schema/qudt/> .
 
 # QUDT quantity kinds
