@@ -1,8 +1,8 @@
 # Observation context: process workflow and measurement setup
 
-This note records a modelling decision. It replaces the earlier approach, where every
-logged channel had its own observation activity in the workflow. Examples refer to
-run aplus-37 (`#70F1.1_Aplus_Laminataufbau_37_20260401_142533`).
+This note records a modelling decision. It replaces the earlier approach, where every logged channel had its own
+observation activity in the workflow. Examples refer to run aplus-37
+(`#70F1.1_Aplus_Laminataufbau_37_20260401_142533`).
 
 ## 1. The problem with observation activities in the workflow
 
@@ -82,7 +82,8 @@ observation:aplus-37-23-T_O-obs a sosa:Observation ;
 
 The meaningful slice of T O in aplus-37 is then a query: the instance of the activity the sensor is
 `for:hasRelevanceDuringActivity` in this run, cut to its times. If needed, slices can be materialised as datasets with
-`prov:wasDerivedFrom` the channel and a link to the activity instance (a "step slice"), but they are derived, not modelled by hand.
+`prov:wasDerivedFrom` the channel and a link to the activity instance (a "step slice"), but they are
+derived, not modelled by hand.
 
 ## 4. Meaning of `for:hasRelevanceDuringActivity`
 
@@ -128,7 +129,8 @@ process is not.
 - Both workflow models are process-only; the 45 channel observation activities and the observe wrappers are gone.
   Two models remain because there are two setups whose *processes* differ: in `data/workflow-ict.ttl` (the KI-FOR
   campaign runs) the laminate is removed from the grippers and then photographed once; in `data/workflow.ttl` (the FoFa
-  in-frame demonstrator) it stays in the frame and a camera scans it from four angles. That difference, not the sensors, is what the `Ict` suffix marks now.
+  in-frame demonstrator) it stays in the frame and a camera scans it from four angles. That difference,
+  not the sensors, is what the `Ict` suffix marks now.
 - The channel observations in `vpd.ttl` drop `wild:activityInstanceOf` / `wild:inWorkflowInstance` and get
   `sosa:madeBySensor` (and `sosa:hasFeatureOfInterest` where known) instead.
 - One measurement-setup file per setup describes its sensors (host machine, observed property,

@@ -27,8 +27,6 @@ coverage/
 *.sln
 *.sw?
 
-# Local campaign source workbook
-/data/campaign-2026-01/KI-FOR_Kampagne 2026 01_Protokoll Umformung.xlsx
 # Local export of data/ for a manual dataset load (npm run bundle)
 vpd-bundle.nt
 .DS_Store
