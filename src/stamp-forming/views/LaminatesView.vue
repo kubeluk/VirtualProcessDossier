@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { repository } from '../services/repository'
-import { useKnowledgeStore } from '../stores/knowledge'
-import { useLoad } from '../composables/useLoad'
-import { useQueryFilters } from '../composables/useQueryFilters'
-import type { LaminateSummary } from '../domain/types'
-import AsyncState from '../components/AsyncState.vue'
-import Pagination from '../components/Pagination.vue'
+import { laminates } from '../queries'
+import { useKnowledgeStore } from '../../stores/knowledge'
+import { useLoad } from '../../composables/useLoad'
+import { useQueryFilters } from '../../composables/useQueryFilters'
+import type { LaminateSummary } from '../laminate'
+import AsyncState from '../../components/AsyncState.vue'
+import Pagination from '../../components/Pagination.vue'
 
 const SIZE = 50
 const knowledge = useKnowledgeStore(),
@@ -15,7 +15,7 @@ const knowledge = useKnowledgeStore(),
 const { filters, page, set, active, onInput } = useQueryFilters(['search', 'film'] as const)
 const { loading, error, reload } = useLoad(async () => {
   await knowledge.loadReferences()
-  const result = await repository.listLaminates({ ...filters.value, page: page.value }, SIZE)
+  const result = await laminates.listLaminates({ ...filters.value, page: page.value }, SIZE)
   items.value = result.items
   total.value = result.total
 }, [() => filters.value, () => page.value, () => knowledge.revision])

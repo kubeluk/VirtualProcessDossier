@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { Store } from '../domain/rdf'
-import { label } from '../domain/rdf'
-import { LENGTH, WIDTH, sizeValue } from '../domain/laminate'
-import type { LaminateView } from '../domain/laminate'
-import { formatNumber } from '../utils/formatNumber'
+import type { Store } from '../../domain/rdf'
+import { label } from '../../domain/rdf'
+import { LENGTH, WIDTH, sizeValue } from '../laminate'
+import type { LaminateView } from '../laminate'
+import { formatNumber } from '../../utils/formatNumber'
 import PlyStack from './PlyStack.vue'
 import GripperFramePlot from './GripperFramePlot.vue'
 

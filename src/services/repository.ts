@@ -1,25 +1,20 @@
-import { NS, Store, prefixes, parse, serialize, safeIri, textLiteral, compact } from '../domain/rdf'
-import type {
-  DatasetKind,
-  DatasetSummary,
-  Filters,
-  LaminateSummary,
-  Page,
-  RunSummary,
-} from '../domain/types'
+import { Store, prefixes, parse, serialize, safeIri, textLiteral, compact } from '../domain/rdf'
+import type { DatasetKind, DatasetSummary, Filters, Page, RunSummary } from '../domain/types'
+import { extension } from '../extension'
 
-interface Binding {
+export interface Binding {
   [key: string]: { value: string; type: string }
 }
 
 /**
- * Predicates that lead from a record to the blank nodes it owns (profiles, quantities,
- * distributions, derivations, ordered lists, shape constraints). Traversal is limited to these
- * predicates so a closure never walks the whole graph.
+ * Predicates that lead from a record to the blank nodes it owns (quantities, distributions,
+ * derivations, ordered lists, shape constraints). Traversal is limited to these predicates so a
+ * closure never walks the whole graph.
  */
-const NESTED = `(rdf:first|rdf:rest|for:profile|for:position|for:speed|sosa:hasResult|geo:hasSize|dcat:distribution|prov:qualifiedDerivation|for:fiberOrientation|for:hasFiberMassFraction|for:tapeStack|wild:hasChildActivities|sh:property|sh:path|sh:node|sh:or|sh:xone|sh:and|sh:not|sh:in|sh:qualifiedValueShape|sh:inversePath|sh:zeroOrMorePath)`
-const closure = (root = '?root') =>
-  `${root} ${NESTED}* ?s . FILTER(?s = ${root} || isBlank(?s)) ?s ?p ?o .`
+const NESTED = `rdf:first|rdf:rest|sosa:hasResult|geo:hasSize|dcat:distribution|prov:qualifiedDerivation|wild:hasChildActivities|sh:property|sh:path|sh:node|sh:or|sh:xone|sh:and|sh:not|sh:in|sh:qualifiedValueShape|sh:inversePath|sh:zeroOrMorePath`
+const added = () => extension().queries ?? {}
+export const closure = (root = '?root') =>
+  `${root} (${[NESTED, ...(added().nested ?? [])].join('|')})* ?s . FILTER(?s = ${root} || isBlank(?s)) ?s ?p ?o .`
 
 /** Binds `variable` to a label of `subject`, preferring English or untagged over other languages. */
 const preferredLabel = (subject: string, variable: string) =>
@@ -27,7 +22,7 @@ const preferredLabel = (subject: string, variable: string) =>
     OPTIONAL { ${subject} rdfs:label ${variable}Any }
     BIND(COALESCE(${variable}En, ${variable}Any) AS ${variable})`
 
-/** Roots of a run's context: steps, settings, laminate, journal, measurements and (optionally) data. */
+/** Roots of a run's context: steps, what they used, sources, measurements and (optionally) data. */
 function runRoots(run: string, withData = true) {
   return `
     { BIND(${run} AS ?root) }
@@ -36,8 +31,7 @@ function runRoots(run: string, withData = true) {
     UNION { ${run} prov:wasDerivedFrom ?root }
     UNION { ?root wild:inWorkflowInstance ${run} }
     UNION { ?instance wild:inWorkflowInstance ${run} ; prov:used ?root }
-    UNION { ?instance wild:inWorkflowInstance ${run} ; prov:used ?laminate . ?laminate a for:Laminate .
-            ?laminate (prov:wasDerivedFrom|for:hasNeedlePoint)+ ?root . FILTER(isIRI(?root)) }
+    ${added().runRoots?.(run) ?? ''}
     UNION { ?root sosa:hasFeatureOfInterest ${run} }
     UNION { ?instance wild:inWorkflowInstance ${run} . ?root sosa:hasFeatureOfInterest ?instance }
     ${
@@ -49,7 +43,7 @@ function runRoots(run: string, withData = true) {
     }`
 }
 const NOT_RECORDED = ''
-const str = (b: Binding, key: string) => b[key]?.value ?? NOT_RECORDED
+export const str = (b: Binding, key: string) => b[key]?.value ?? NOT_RECORDED
 const numberLiteral = (text: string) => {
   if (!/^[+-]?(\d+\.?\d*|\.\d+)$/.test(text.trim())) throw new Error('Enter a plain number.')
   return text.trim()
@@ -81,32 +75,32 @@ export class KnowledgeRepository {
 
   async select(query: string): Promise<Binding[]> {
     const response = await this.request(
-      new URLSearchParams({ query: prefixes + '\n' + query }),
+      new URLSearchParams({ query: prefixes() + '\n' + query }),
       'application/sparql-results+json',
     )
     return ((await response.json()) as { results: { bindings: Binding[] } }).results.bindings
   }
   async construct(query: string): Promise<Store> {
     const response = await this.request(
-      new URLSearchParams({ query: prefixes + '\n' + query }),
+      new URLSearchParams({ query: prefixes() + '\n' + query }),
       'text/turtle',
     )
     return parse(await response.text())
   }
   async ask(query: string): Promise<boolean> {
     const response = await this.request(
-      new URLSearchParams({ query: prefixes + '\n' + query }),
+      new URLSearchParams({ query: prefixes() + '\n' + query }),
       'application/sparql-results+json',
     )
     return ((await response.json()) as { boolean: boolean }).boolean
   }
 
-  // Writes. No view writes yet; new laminates, run planning and datasets will build on these.
+  // Writes. No view writes yet; new records, run planning and datasets will build on these.
 
   /** Sends a SPARQL update to /update (proxied by nginx; credentials stay server-side). */
   async update(update: string): Promise<void> {
     await this.request(
-      new URLSearchParams({ update: prefixes + '\n' + update }),
+      new URLSearchParams({ update: prefixes() + '\n' + update }),
       'application/json',
       true,
     )
@@ -129,7 +123,7 @@ export class KnowledgeRepository {
       {
         ?root a ?type .
         VALUES ?type { wild:WorkflowModel wild:AtomicActivity wild:SequentialActivity wild:ParallelActivity
-          ssn:Input ssn:System sosa:Sensor sosa:Platform sosa:ObservableProperty for:ReferencePoint prov:Plan
+          ssn:Input ssn:System sosa:Sensor sosa:Platform sosa:ObservableProperty prov:Plan ${(added().referenceTypes ?? []).join(' ')}
           rdf:Property rdfs:Class owl:Ontology }
       }
       UNION { ?study a prov:Plan ; dct:isPartOf ?root }
@@ -141,7 +135,7 @@ export class KnowledgeRepository {
     const rows = await this.select(`SELECT ?kind (COUNT(DISTINCT ?entity) AS ?count) WHERE {
       { ?entity a wild:WorkflowInstance . BIND("runs" AS ?kind) }
       UNION { ?run a wild:WorkflowInstance ; dct:isPartOf ?entity . ?entity a prov:Plan . BIND("studies" AS ?kind) }
-      UNION { ?entity a for:Laminate . BIND("laminates" AS ?kind) }
+      ${added().stats ?? ''}
       UNION { ?entity a dcat:Dataset . FILTER EXISTS { ?entity dcat:inSeries ?series }
         BIND("datasets" AS ?kind) }
       UNION { ?observation sosa:hasResult ?entity . ?entity a dcat:Dataset . BIND("datasets" AS ?kind) }
@@ -154,19 +148,15 @@ export class KnowledgeRepository {
 
   async listRuns(filters: Filters = {}, pageSize = 20): Promise<Page<RunSummary>> {
     const size = Math.max(1, Math.min(200, pageSize))
-    const constraints: string[] = []
-    for (const [key, variable] of [
-      ['study', 'study'],
-      ['campaign', 'campaign'],
-      ['model', 'model'],
-      ['laminate', 'laminate'],
-    ] as const)
-      if (filters[key]) constraints.push(`FILTER(?${variable} = ${safeIri(filters[key])})`)
+    const { patterns = '', variables = [], searchVariables = [] } = added().runs ?? {}
+    const constraints = [...(added().runConstraints?.(filters) ?? [])]
+    for (const key of ['study', 'campaign', 'model'] as const)
+      if (filters[key]) constraints.push(`FILTER(?${key} = ${safeIri(filters[key])})`)
     if (filters.source)
       constraints.push(`FILTER EXISTS { ?uri prov:wasDerivedFrom ${safeIri(filters.source)} }`)
     if (filters.search)
       constraints.push(
-        `FILTER(CONTAINS(LCASE(CONCAT(STR(COALESCE(?label, "")), " ", STR(COALESCE(?trial, "")), " ", STR(COALESCE(?panel, "")), " ", STR(COALESCE(?material, "")))), LCASE(${textLiteral(filters.search)})))`,
+        `FILTER(CONTAINS(LCASE(CONCAT(${['label', 'trial', ...searchVariables].map((v) => `STR(COALESCE(?${v}, ""))`).join(', " ", ')})), LCASE(${textLiteral(filters.search)})))`,
       )
     if (filters.from) constraints.push(`FILTER(STR(?date) >= ${textLiteral(filters.from)})`)
     if (filters.to)
@@ -177,14 +167,13 @@ export class KnowledgeRepository {
       OPTIONAL { ?uri wild:workflowInstanceOf ?model . OPTIONAL { ?model rdfs:label ?modelLabel } }
       OPTIONAL { ?uri dct:isPartOf ?study . ?study a prov:Plan . ${preferredLabel('?study', '?studyLabel')}
         OPTIONAL { ?study dct:isPartOf ?campaign . ${preferredLabel('?campaign', '?campaignLabel')} } }
-      OPTIONAL { ?load wild:inWorkflowInstance ?uri ; prov:used ?laminate . ?laminate a for:Laminate .
-        OPTIONAL { ?laminate dct:identifier ?panel } OPTIONAL { ?laminate rdfs:label ?material } }
+      ${patterns}
       ${constraints.join('\n')}`
     const [rows, count] = await Promise.all([
       this.select(`SELECT ?uri (SAMPLE(?label) AS ?l) (SAMPLE(?trial) AS ?t) (SAMPLE(?date) AS ?d)
         (SAMPLE(?state) AS ?st) (SAMPLE(?model) AS ?m) (SAMPLE(?modelLabel) AS ?ml)
         (SAMPLE(?study) AS ?s) (SAMPLE(?studyLabel) AS ?sl) (SAMPLE(?campaign) AS ?c) (SAMPLE(?campaignLabel) AS ?cl)
-        (SAMPLE(?laminate) AS ?lam) (SAMPLE(?panel) AS ?pan) (SAMPLE(?material) AS ?mat)
+        ${variables.map((v) => `(SAMPLE(?${v}) AS ?extra_${v})`).join(' ')}
         (SAMPLE(?datasets) AS ?ds)
         WHERE { ${where}
           OPTIONAL { SELECT ?uri (COUNT(DISTINCT ?dataset) AS ?datasets) WHERE {
@@ -210,10 +199,8 @@ export class KnowledgeRepository {
         studyLabel: str(b, 'sl'),
         campaign: str(b, 'c'),
         campaignLabel: str(b, 'cl'),
-        laminate: str(b, 'lam'),
-        panel: str(b, 'pan'),
-        material: str(b, 'mat'),
         datasetCount: Number(b.ds?.value ?? 0),
+        extra: Object.fromEntries(variables.map((v) => [v, str(b, 'extra_' + v)])),
       })),
     }
   }
@@ -228,7 +215,7 @@ export class KnowledgeRepository {
 
   async listDatasets(filters: Filters = {}, pageSize = 25): Promise<Page<DatasetSummary>> {
     const size = Math.max(1, Math.min(200, pageSize))
-    const constraints: string[] = []
+    const constraints = [...(added().datasetConstraints?.(filters) ?? [])]
     for (const key of ['sensor', 'property', 'quantityKind'] as const)
       if (filters[key]) constraints.push(`FILTER(?${key} = ${safeIri(filters[key])})`)
     if (filters.run) {
@@ -238,10 +225,6 @@ export class KnowledgeRepository {
     if (filters.study)
       constraints.push(
         `FILTER(BOUND(?run) && EXISTS { ?run dct:isPartOf ${safeIri(filters.study)} })`,
-      )
-    if (filters.laminate)
-      constraints.push(
-        `FILTER(BOUND(?run) && EXISTS { ?anyStep wild:inWorkflowInstance ?run ; prov:used ${safeIri(filters.laminate)} })`,
       )
     if (filters.host)
       constraints.push(
@@ -255,10 +238,13 @@ export class KnowledgeRepository {
       constraints.push(
         `FILTER EXISTS { ?uri dcat:distribution/dcat:mediaType ?wanted . FILTER(STR(?wanted) = ${textLiteral(filters.media)}) }`,
       )
-    if (filters.kind === 'channel') constraints.push('FILTER(BOUND(?series))')
+    // A channel is a dataset from a sensor or from a series. VPD-AP does not ask for a series.
+    if (filters.kind === 'channel') constraints.push('FILTER(BOUND(?series) || BOUND(?sensor))')
     if (filters.kind === 'series') constraints.push('FILTER EXISTS { ?uri a dcat:DatasetSeries }')
     if (filters.kind === 'dataset')
-      constraints.push('FILTER(!BOUND(?series) && NOT EXISTS { ?uri a dcat:DatasetSeries })')
+      constraints.push(
+        'FILTER(!BOUND(?series) && !BOUND(?sensor) && NOT EXISTS { ?uri a dcat:DatasetSeries })',
+      )
     if (filters.parameter) {
       const operator =
         ({ '>=': '>=', '<=': '<=' } as Record<string, string>)[filters.operator ?? ''] ?? '='
@@ -277,12 +263,6 @@ export class KnowledgeRepository {
         ${comparison ? `FILTER(${comparison})` : ''}
       })`)
     }
-    if (filters.film === '1')
-      constraints.push(`FILTER(BOUND(?run) && EXISTS {
-        ?loadStep wild:inWorkflowInstance ?run ; prov:used ?filmLaminate . ?filmLaminate a for:Laminate ;
-          prov:wasDerivedFrom/for:tapeStack/rdf:rest*/rdf:first/for:hasFiberMassFraction/qudt:value ?fraction .
-        FILTER(?fraction = 0)
-      })`)
     if (filters.search)
       constraints.push(
         `FILTER(CONTAINS(LCASE(CONCAT(STR(COALESCE(?title, "")), " ", STR(COALESCE(?description, "")), " ", STR(COALESCE(?sensorLabel, "")))), LCASE(${textLiteral(filters.search)})))`,
@@ -321,7 +301,7 @@ export class KnowledgeRepository {
       total: Number(count[0]?.total?.value ?? 0),
       items: rows.map((b) => {
         const kind: DatasetKind =
-          b.isSer?.value === 'true' ? 'series' : b.ser ? 'channel' : 'dataset'
+          b.isSer?.value === 'true' ? 'series' : b.ser || b.se ? 'channel' : 'dataset'
         return {
           uri: b.uri!.value,
           label: b.t?.value ?? compact(b.uri!.value),
@@ -346,6 +326,8 @@ export class KnowledgeRepository {
   async datasetFacets(): Promise<{ quantityKinds: string[]; media: string[] }> {
     const rows = await this.select(`SELECT DISTINCT ?kind ?value WHERE {
       { ?d a dcat:Dataset ; qudt:hasQuantityKind ?value . BIND("quantityKind" AS ?kind) }
+      UNION { ?d prov:wasGeneratedBy/sosa:madeBySensor ?sensor ; dcat:distribution/dcat:mediaType ?value .
+        BIND("media" AS ?kind) }
       UNION { ?d a dcat:Dataset ; dcat:inSeries ?series ; dcat:distribution/dcat:mediaType ?value . BIND("media" AS ?kind) }
     } ORDER BY ?kind STR(?value)`)
     const of = (kind: string) =>
@@ -364,8 +346,8 @@ export class KnowledgeRepository {
     return rows[0]?.run?.value ?? ''
   }
   /**
-   * A dataset with its series, observation, sensor and the context of its run (steps, settings,
-   * laminate). One CONSTRUCT keeps a single identity for every blank node.
+   * A dataset with its series, observation, sensor and the context of its run (steps and what
+   * they used). One CONSTRUCT keeps a single identity for every blank node.
    */
   async getDatasetContext(uri: string): Promise<Store> {
     const dataset = safeIri(uri)
@@ -377,64 +359,6 @@ export class KnowledgeRepository {
       UNION { ${dataset} prov:wasGeneratedBy/sosa:hasFeatureOfInterest ?root }
       UNION { ${dataset} (prov:wasDerivedFrom|prov:hadPrimarySource|dcat:inSeries)+ ?root }
       ${run ? 'UNION ' + runRoots(safeIri(run), false) : ''}
-      ${closure()}
-    }`)
-  }
-
-  // Laminates (CQ4)
-
-  async listLaminates(filters: Filters = {}, pageSize = 50): Promise<Page<LaminateSummary>> {
-    const size = Math.max(1, Math.min(200, pageSize))
-    const constraints: string[] = []
-    if (filters.search)
-      constraints.push(
-        `FILTER(CONTAINS(LCASE(CONCAT(STR(COALESCE(?identifier, "")), " ", STR(COALESCE(?material, "")), " ", STR(COALESCE(?layupLabel, "")))), LCASE(${textLiteral(filters.search)})))`,
-      )
-    if (filters.film === '1')
-      constraints.push(
-        `FILTER EXISTS { ?uri prov:wasDerivedFrom/for:tapeStack/rdf:rest*/rdf:first/for:hasFiberMassFraction/qudt:value ?f . FILTER(?f = 0) }`,
-      )
-    const where = `?uri a for:Laminate .
-      OPTIONAL { ?uri dct:identifier ?identifier } OPTIONAL { ?uri rdfs:label ?material }
-      OPTIONAL { ?uri prov:wasDerivedFrom ?layup . ?layup a for:Layup . OPTIONAL { ?layup rdfs:label ?layupLabel } }
-      ${constraints.join('\n')}`
-    const [rows, count] = await Promise.all([
-      this
-        .select(`SELECT ?uri (SAMPLE(?identifier) AS ?id) (SAMPLE(?material) AS ?mat) (SAMPLE(?layupLabel) AS ?lay)
-        (SAMPLE(?plyCount) AS ?plies) (SAMPLE(?hasFilm) AS ?film)
-        (GROUP_CONCAT(DISTINCT STR(?run); separator=" ") AS ?runs)
-        (GROUP_CONCAT(DISTINCT STR(?trial); separator=", ") AS ?trials)
-        WHERE { ${where}
-          OPTIONAL { SELECT ?uri (COUNT(?cell) AS ?plyCount) WHERE {
-            ?uri a for:Laminate ; prov:wasDerivedFrom/for:tapeStack/rdf:rest* ?cell . ?cell rdf:first ?tape } GROUP BY ?uri }
-          BIND(EXISTS { ?uri prov:wasDerivedFrom/for:tapeStack/rdf:rest*/rdf:first/for:hasFiberMassFraction/qudt:value ?zero . FILTER(?zero = 0) } AS ?hasFilm)
-          OPTIONAL { ?step wild:inWorkflowInstance ?run ; prov:used ?uri . OPTIONAL { ?run dct:identifier ?trial } }
-        }
-        GROUP BY ?uri ORDER BY LCASE(STR(?id)) STR(?uri)
-        LIMIT ${size} OFFSET ${Math.max(0, filters.page ?? 0) * size}`),
-      this.select(`SELECT (COUNT(DISTINCT ?uri) AS ?total) WHERE { ${where} }`),
-    ])
-    return {
-      total: Number(count[0]?.total?.value ?? 0),
-      items: rows.map((b) => ({
-        uri: b.uri!.value,
-        identifier: str(b, 'id'),
-        material: str(b, 'mat'),
-        layup: str(b, 'lay'),
-        plies: Number(b.plies?.value ?? 0),
-        film: b.film?.value === 'true',
-        runs: str(b, 'runs').split(' ').filter(Boolean),
-        trials: str(b, 'trials').split(', ').filter(Boolean),
-      })),
-    }
-  }
-  async getLaminate(uri: string): Promise<Store> {
-    const laminate = safeIri(uri)
-    return this.construct(`CONSTRUCT { ?s ?p ?o } WHERE {
-      { BIND(${laminate} AS ?root) }
-      UNION { ${laminate} (prov:wasDerivedFrom|for:hasNeedlePoint)+ ?root . FILTER(isIRI(?root)) }
-      UNION { ${laminate} for:hasNeedlePoint/for:referencePoint ?root }
-      UNION { ${laminate} prov:hadPrimarySource ?root }
       ${closure()}
     }`)
   }
@@ -461,4 +385,3 @@ export class KnowledgeRepository {
   }
 }
 export const repository = new KnowledgeRepository()
-export const CATALOG = NS.dossier + 'it'

@@ -19,7 +19,7 @@ The server only needs a Vite app that builds to `dist/` and talks to `/sparql` a
 
 ## Code to reuse unchanged
 
-- `src/domain/`: RDF terms, workflow and run context, laminate logic, validation.
+- `src/domain/`: RDF terms, workflow and run context, validation.
 - `src/services/repository.ts`: SPARQL queries and guarded writes.
 - `src/stores/`: reuse where possible; adapt only the shape the views need.
 - `data/`, `scripts/seed.ts`, and the unit/integration tests for the domain contract

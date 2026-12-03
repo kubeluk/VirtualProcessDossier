@@ -7,6 +7,7 @@ export default defineConfig((env) =>
       test: {
         include: ['tests/unit/**/*.spec.ts', 'tests/components/**/*.spec.ts'],
         environment: 'node',
+        setupFiles: ['tests/setup.ts'],
         maxWorkers: 2,
         testTimeout: 15000,
       },

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onScopeDispose, ref, watch } from 'vue'
-import { generateLaminateQr, laminateQrFilename } from '../utils/laminateQr'
+import { generateLaminateQr, laminateQrFilename } from '../laminateQr'
 
 const props = defineProps<{ uri: string; name: string; identifier: string }>()
 const open = ref(false)

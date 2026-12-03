@@ -1,17 +1,12 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { BASE, NS, Store, merge, value } from '../../src/domain/rdf'
+import { Store, merge, value } from '../../src/domain/rdf'
+import { BASE, NS } from '../../src/stamp-forming/namespaces'
 import { KnowledgeRepository } from '../../src/services/repository'
 import { buildSeedGraph, seed } from '../../scripts/seed'
-import {
-  datasetRun,
-  readDataset,
-  runData,
-  runLaminate,
-  settingsForChannel,
-  timeline,
-  workflowTree,
-} from '../../src/domain/model'
-import { readLaminate } from '../../src/domain/laminate'
+import { datasetRun, readDataset, runData, timeline, workflowTree } from '../../src/domain/model'
+import { settingsForChannel } from '../../src/stamp-forming/settings'
+import { readLaminate, runLaminate } from '../../src/stamp-forming/laminate'
+import { LaminateRepository } from '../../src/stamp-forming/queries'
 import {
   DATA,
   bottomTemperature,
@@ -66,8 +61,7 @@ describe('competency questions against Fuseki', () => {
       trial: '115',
       study: BASE + 'study/umformstudie-laminataufbau#it',
       campaign: BASE + 'campaign/ki-for-2026-01#it',
-      panel: '70F_1.1',
-      material: 'A+ PA6-GF70 & Folie',
+      extra: { laminate: exampleLaminate, panel: '70F_1.1', material: 'A+ PA6-GF70 & Folie' },
       datasetCount: 58,
     })
     const study = await repo.listRuns({ study: example.study })
@@ -132,7 +126,7 @@ describe('competency questions against Fuseki', () => {
   })
 
   it('lists laminates with their runs', async () => {
-    const laminates = await repo.listLaminates()
+    const laminates = await new LaminateRepository(repo).listLaminates()
     expect(laminates.total).toBe(11)
     expect(laminates.items.find((l) => l.uri === exampleLaminate)).toMatchObject({
       identifier: '70F_1.1',

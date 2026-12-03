@@ -4,6 +4,9 @@ import { resolve, join, relative } from 'node:path'
 import { NS, Store, parse, serialize, subjects, objects, isType } from '../src/domain/rdf'
 import { validateGraph } from '../src/domain/validation'
 
+/** The stamp forming class, spelled out: the seed image contains only src/domain/. */
+const LAMINATE = 'http://purl.org/for/terms#Laminate'
+
 /** data/ next to this script (also inside the Docker seed stage, which copies data/ and scripts/). */
 export const dataDirectory = () => fileURLToPath(new URL('../data/', import.meta.url))
 
@@ -35,7 +38,7 @@ export async function validateSeedGraph(graph: Store): Promise<void> {
       errors.push('A seed run has no single state: ' + run.value)
     for (const instance of subjects(graph, NS.wild + 'inWorkflowInstance', run))
       for (const used of objects(graph, instance, NS.prov + 'used'))
-        if (isType(graph, used, NS.for + 'Laminate')) {
+        if (isType(graph, used, LAMINATE)) {
           const other = usedLaminates.get(used.value)
           if (other && other !== run.value)
             errors.push('A seed laminate is used by more than one run: ' + used.value)

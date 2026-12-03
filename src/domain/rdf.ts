@@ -8,18 +8,6 @@ export const NS = {
   wild: 'http://purl.org/wild/vocab#',
   // The few terms of our own that a process-aware data catalog needs.
   vpd: 'http://purl.org/vpd/terms#',
-  // Our terms for stamp forming.
-  for: 'http://purl.org/for/terms#',
-  // Settings of the forming journal (ssn:Input of workflow activities).
-  param: 'http://purl.org/for/param#',
-  activity: 'http://purl.org/for/activity#',
-  workflow: 'http://purl.org/for/workflow#',
-  property: 'http://purl.org/for/property#',
-  observation: 'http://purl.org/for/observation#',
-  gripperframe: 'http://purl.org/for/gripperframe#',
-  laminate: 'http://purl.org/for/laminate#',
-  // The catalog, its datasets and their sources.
-  dossier: 'http://purl.org/for/vpd#',
   prov: 'http://www.w3.org/ns/prov#',
   sosa: 'http://www.w3.org/ns/sosa/',
   ssn: 'http://www.w3.org/ns/ssn/',
@@ -33,13 +21,22 @@ export const NS = {
   prof: 'http://www.w3.org/ns/dx/prof/',
   owl: 'http://www.w3.org/2002/07/owl#',
 } as const
-export const BASE = 'http://purl.org/for/'
+// Namespaces of the use case (extension.ts). They are registered here, not imported: the seed image
+// contains only src/domain/.
+let added: Record<string, string> = {}
+let base = ''
+export function registerNamespaces(namespaces: Record<string, string>, start: string) {
+  added = namespaces
+  base = start
+}
+const namespaces = () => Object.entries<string>({ ...NS, ...added })
 export const n = df.namedNode
 export { df, Store }
 export type { Term, Quad, NamedNode }
-export const prefixes = Object.entries(NS)
-  .map(([k, v]) => `PREFIX ${k}: <${v}>`)
-  .join('\n')
+export const prefixes = () =>
+  namespaces()
+    .map(([k, v]) => `PREFIX ${k}: <${v}>`)
+    .join('\n')
 export const parse = (text: string) => new Store(new Parser().parse(text))
 export const serialize = (store: Store) =>
   new Writer({ format: 'N-Triples' }).quadsToString(store.getQuads(null, null, null, null))
@@ -82,9 +79,9 @@ export function addList(g: Store, items: Term[]): Term {
   return tail
 }
 export function compact(iri: string): string {
-  for (const [key, ns] of Object.entries(NS))
+  for (const [key, ns] of namespaces())
     if (iri.startsWith(ns)) return key + ':' + iri.slice(ns.length)
-  return iri.startsWith(BASE) ? iri.slice(BASE.length) : iri
+  return base && iri.startsWith(base) ? iri.slice(base.length) : iri
 }
 export function label(g: Store, s: Term | string | undefined): string {
   if (!s) return 'Not recorded'

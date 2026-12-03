@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
+import { extension, type NavigationItem } from './extension'
 import { useKnowledgeStore } from './stores/knowledge'
 import SiteFooter from './components/SiteFooter.vue'
 const route = useRoute(),
@@ -22,15 +23,18 @@ async function refresh() {
   refreshing.value = false
 }
 onMounted(() => connect())
-const navigation = [
-  { to: '/', label: 'Overview', icon: '◫', match: [] as string[] },
+const core: NavigationItem[] = [
+  { to: '/', label: 'Overview', icon: '◫', match: [] },
   { to: '/runs', label: 'Runs', icon: '▶', match: ['/run'] },
   { to: '/datasets', label: 'Datasets', icon: '▤', match: ['/dataset'] },
-  { to: '/laminates', label: 'Laminates', icon: '▱', match: ['/laminate'] },
   { to: '/equipment', label: 'Measurement setup', icon: '⊞', match: [] },
   { to: '/process', label: 'Workflows', icon: '⇉', match: [] },
 ]
-const active = (item: (typeof navigation)[number]) =>
+const navigation = core.flatMap((item) => [
+  item,
+  ...(extension().navigation ?? []).filter((added) => added.after === item.to),
+])
+const active = (item: NavigationItem) =>
   item.to === '/'
     ? route.path === '/'
     : route.path === item.to ||

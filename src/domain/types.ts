@@ -10,10 +10,9 @@ export interface RunSummary {
   campaignLabel: string
   model: string
   modelLabel: string
-  laminate: string
-  panel: string
-  material: string
   datasetCount: number
+  /** What the use case adds to the run list (extension.ts). */
+  extra: Record<string, string>
 }
 export type DatasetKind = 'channel' | 'series' | 'dataset'
 export interface DatasetSummary {
@@ -33,22 +32,11 @@ export interface DatasetSummary {
   steps: string[]
   media: string
 }
-export interface LaminateSummary {
-  uri: string
-  identifier: string
-  material: string
-  layup: string
-  plies: number
-  film: boolean
-  runs: string[]
-  trials: string[]
-}
 export interface Filters {
   search?: string
   study?: string
   campaign?: string
   model?: string
-  laminate?: string
   run?: string
   from?: string
   to?: string
@@ -65,9 +53,9 @@ export interface Filters {
   value?: string
   /** Runs derived from this source dataset (the journal). */
   source?: string
-  /** CQ9: only data on laminates with a film ply. */
-  film?: string
   page?: number
+  /** Filters of the use case (extension.ts). */
+  [key: string]: string | number | undefined
 }
 export interface Page<T> {
   items: T[]

@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
-import { NS, BASE, Store, df, n, merge } from '../../src/domain/rdf'
+import { Store, df, n, merge } from '../../src/domain/rdf'
+import { NS, BASE } from '../../src/stamp-forming/namespaces'
 import { buildSeedGraph, seed, seedFiles, validateSeedGraph } from '../../scripts/seed'
 import { DATA, dataGraph, exampleLaminate, exampleRun } from '../helpers'
 

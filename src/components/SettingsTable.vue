@@ -1,16 +1,15 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { Store } from '../domain/rdf'
-import { label } from '../domain/rdf'
 import type { Setting } from '../domain/model'
+import { extension } from '../extension'
 import { formatNumber } from '../utils/formatNumber'
 import EntityLink from './EntityLink.vue'
 
-const props = defineProps<{ graph: Store; settings: Setting[]; hideGrippers?: boolean }>()
-const common = computed(() => props.settings.filter((s) => !s.gripper))
-const perGripper = computed(() =>
-  props.hideGrippers ? [] : props.settings.filter((s) => s.gripper),
-)
+const props = defineProps<{ graph: Store; settings: Setting[] }>()
+const { isApart = () => false, apartSettings, settingDetail } = extension()
+const common = computed(() => props.settings.filter((s) => !isApart(props.graph, s)))
+const apart = computed(() => props.settings.filter((s) => isApart(props.graph, s)))
 const shown = (s: Setting) => (s.numeric ? formatNumber(s.value) : s.value)
 </script>
 <template>
@@ -28,48 +27,16 @@ const shown = (s: Setting) => (s.numeric ? formatNumber(s.value) : s.value)
           <td><EntityLink :uri="s.parameter || s.uri" :text="s.label" :graph="graph" /></td>
           <td class="num">
             <strong>{{ shown(s) || '–' }}</strong> {{ s.unit }}
-            <details v-if="s.profile.length" class="small">
-              <summary>{{ s.profile.length }} profile points</summary>
-              <table>
-                <thead>
-                  <tr>
-                    <th class="num">From position</th>
-                    <th class="num">Speed</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr v-for="(p, index) in s.profile" :key="index">
-                    <td class="num">{{ formatNumber(p.position) }} {{ p.positionUnit }}</td>
-                    <td class="num">{{ formatNumber(p.speed) }} {{ p.speedUnit }}</td>
-                  </tr>
-                </tbody>
-              </table>
-            </details>
+            <component :is="settingDetail" v-if="settingDetail" :graph="graph" :setting="s" />
           </td>
         </tr>
       </tbody>
     </table>
   </div>
-  <div v-if="perGripper.length" class="table-scroll">
-    <table>
-      <thead>
-        <tr>
-          <th>Gripper</th>
-          <th>Parameter</th>
-          <th class="num">Value</th>
-          <th>Measured from</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr v-for="s in perGripper" :key="s.uri">
-          <td><EntityLink :uri="s.gripper" :graph="graph" /></td>
-          <td>{{ s.label }}</td>
-          <td class="num">
-            <strong>{{ shown(s) || '–' }}</strong> {{ s.unit }}
-          </td>
-          <td>{{ s.referencePoint ? label(graph, s.referencePoint) : '–' }}</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+  <component
+    :is="apartSettings"
+    v-if="apartSettings && apart.length"
+    :graph="graph"
+    :settings="apart"
+  />
 </template>

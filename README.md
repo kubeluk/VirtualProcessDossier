@@ -175,10 +175,12 @@ Source layout:
 
 | Directory                     | Responsibility                                                              |
 | ----------------------------- | --------------------------------------------------------------------------- |
-| `src/domain`                  | RDF terms, workflow and run context, laminate pattern, SHACL validation     |
+| `src/domain`                  | RDF terms, workflow and run context, SHACL validation                       |
 | `src/services/repository.ts`  | SPARQL reads, filters and pagination; guarded write path for later features |
 | `src/stores`                  | Cached reference graph and explicit refresh                                 |
-| `src/components`              | Timeline, settings, gripper-frame plot, channel tables, metadata explorer   |
+| `src/components`              | Timeline, settings, channel tables, metadata explorer                       |
+| `src/stamp-forming`           | All that is only for stamp forming: laminates, gripper plot, examples       |
+| `src/extension.ts`            | What a use case can add to the general UI                                   |
 | `src/views`                   | Overview, runs, run, datasets, dataset, laminates, setup, workflows         |
 | `scripts/seed.ts`             | Validated, non-destructive startup seeding of `data/`                       |
 | `scripts/export-bundle.ts`    | Validated N-Triples export of `data/` for a manual dataset load             |

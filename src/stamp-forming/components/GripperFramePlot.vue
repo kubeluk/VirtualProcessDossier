@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { GripperPosition } from '../domain/model'
-import type { Needle } from '../domain/laminate'
-import { formatNumber } from '../utils/formatNumber'
+import type { GripperPosition } from '../settings'
+import type { Needle } from '../laminate'
+import { formatNumber } from '../../utils/formatNumber'
 
 const props = withDefaults(
   defineProps<{

@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import LaminateView from '../../src/views/LaminateView.vue'
+import LaminateView from '../../src/stamp-forming/views/LaminateView.vue'
 import { repository } from '../../src/services/repository'
 import { exampleLaminate } from '../helpers'
 import { mountView } from './mountView'
 
-vi.mock('../../src/utils/laminateQr', async (original) => ({
-  ...(await original<typeof import('../../src/utils/laminateQr')>()),
+vi.mock('../../src/stamp-forming/laminateQr', async (original) => ({
+  ...(await original<typeof import('../../src/stamp-forming/laminateQr')>()),
   generateLaminateQr: vi.fn(),
 }))
 beforeEach(() => {

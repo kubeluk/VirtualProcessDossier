@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
-import LaminateQrCode from '../../src/components/LaminateQrCode.vue'
-import { generateLaminateQr } from '../../src/utils/laminateQr'
+import LaminateQrCode from '../../src/stamp-forming/components/LaminateQrCode.vue'
+import { generateLaminateQr } from '../../src/stamp-forming/laminateQr'
 
-vi.mock('../../src/utils/laminateQr', async (original) => ({
-  ...(await original<typeof import('../../src/utils/laminateQr')>()),
+vi.mock('../../src/stamp-forming/laminateQr', async (original) => ({
+  ...(await original<typeof import('../../src/stamp-forming/laminateQr')>()),
   generateLaminateQr: vi.fn(),
 }))
 afterEach(() => vi.resetAllMocks())

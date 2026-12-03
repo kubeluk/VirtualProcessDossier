@@ -1,17 +1,19 @@
 <script setup lang="ts">
 import { computed, ref, shallowRef } from 'vue'
 import { useRoute } from 'vue-router'
-import { NS, Store, merge, isType, label, dateTime } from '../domain/rdf'
-import { readLaminate } from '../domain/laminate'
-import { repository } from '../services/repository'
-import { useKnowledgeStore } from '../stores/knowledge'
-import { useLoad } from '../composables/useLoad'
-import type { RunSummary } from '../domain/types'
-import AsyncState from '../components/AsyncState.vue'
+import { Store, merge, isType, label, dateTime } from '../../domain/rdf'
+import { readLaminate } from '../laminate'
+import { NS } from '../namespaces'
+import { laminates } from '../queries'
+import { repository } from '../../services/repository'
+import { useKnowledgeStore } from '../../stores/knowledge'
+import { useLoad } from '../../composables/useLoad'
+import type { RunSummary } from '../../domain/types'
+import AsyncState from '../../components/AsyncState.vue'
 import LaminateDetails from '../components/LaminateDetails.vue'
 import LaminateQrCode from '../components/LaminateQrCode.vue'
-import StateBadge from '../components/StateBadge.vue'
-import AllMetadata from '../components/AllMetadata.vue'
+import StateBadge from '../../components/StateBadge.vue'
+import AllMetadata from '../../components/AllMetadata.vue'
 
 const route = useRoute(),
   knowledge = useKnowledgeStore(),
@@ -29,7 +31,7 @@ const { loading, error, reload } = useLoad(async () => {
     return
   }
   const [graph, list] = await Promise.all([
-    repository.getLaminate(uri.value),
+    laminates.getLaminate(uri.value),
     repository.listRuns({ laminate: uri.value }, 50),
   ])
   if (current !== serial) return

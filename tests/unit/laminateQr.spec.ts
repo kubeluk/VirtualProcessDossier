@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { generateLaminateQr, laminateQrFilename } from '../../src/utils/laminateQr'
+import { generateLaminateQr, laminateQrFilename } from '../../src/stamp-forming/laminateQr'
 
 it('creates real scalable SVG and large PNG images', async () => {
   const images = await generateLaminateQr('http://purl.org/for/laminate/1#it')

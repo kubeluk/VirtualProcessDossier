@@ -6,17 +6,18 @@ import { setupOf } from '../domain/model'
 import { useKnowledgeStore } from '../stores/knowledge'
 import { useLoad } from '../composables/useLoad'
 import { useQueryFilters } from '../composables/useQueryFilters'
+import { extension } from '../extension'
 import type { DatasetSummary } from '../domain/types'
 import AsyncState from '../components/AsyncState.vue'
 import Pagination from '../components/Pagination.vue'
 import WindowChip from '../components/WindowChip.vue'
 
 const SIZE = 25
-const KEYS = [
+const { datasetFilters = [], datasetChecks = [], datasetExample, texts } = extension()
+const KEYS: string[] = [
   'search',
   'run',
   'study',
-  'laminate',
   'host',
   'sensor',
   'property',
@@ -26,8 +27,8 @@ const KEYS = [
   'parameter',
   'operator',
   'value',
-  'film',
-] as const
+  ...[...datasetFilters, ...datasetChecks].map((f) => f.key),
+]
 const knowledge = useKnowledgeStore(),
   items = ref<DatasetSummary[]>([]),
   total = ref(0),
@@ -93,15 +94,9 @@ const steps = computed(() => [
   ).values(),
 ])
 const parameters = computed(() => options(NS.ssn + 'Input'))
-const contextActive = computed(() => !!(filters.value.parameter || filters.value.film))
-const example = () =>
-  set({
-    parameter: NS.param + 'targetLaminateTemperatureTop',
-    operator: '',
-    value: '280',
-    film: '1',
-    quantityKind: 'http://qudt.org/vocab/quantitykind/Temperature',
-  })
+const contextActive = computed(
+  () => !!filters.value.parameter || datasetChecks.some((c) => filters.value[c.key]),
+)
 </script>
 <template>
   <div class="page-head">
@@ -109,15 +104,23 @@ const example = () =>
       <p class="eyebrow">CQ5 · CQ9 · Data in context</p>
       <h1>Datasets</h1>
       <p class="lede">
-        Find data by what it observes and by the context it was recorded in: the step, its settings
-        and the laminate.
+        {{
+          texts?.datasets ??
+          'Find data by what it observes and by the context it was recorded in: the step and its settings.'
+        }}
       </p>
     </div>
   </div>
   <section class="card">
     <div class="card-head">
       <h2>Find by context</h2>
-      <button class="button" @click="example">Example: 280 °C heating, laminates with film</button>
+      <button
+        v-if="datasetExample"
+        class="button"
+        @click="set({ operator: '', ...datasetExample.query })"
+      >
+        {{ datasetExample.label }}
+      </button>
     </div>
     <p class="muted small">
       Keeps datasets whose sensor is relevant during a step that used this setting, in the same run.
@@ -151,13 +154,13 @@ const example = () =>
           @change="onInput('value', $event)"
       /></label>
     </div>
-    <div class="filters" style="margin-top: 12px">
-      <label class="field check"
+    <div v-if="datasetChecks.length" class="filters" style="margin-top: 12px">
+      <label v-for="c in datasetChecks" :key="c.key" class="field check"
         ><input
           type="checkbox"
-          :checked="filters.film === '1'"
-          @change="set({ film: ($event.target as HTMLInputElement).checked ? '1' : '' })"
-        />Laminate has a film ply</label
+          :checked="filters[c.key] === '1'"
+          @change="set({ [c.key]: ($event.target as HTMLInputElement).checked ? '1' : '' })"
+        />{{ c.label }}</label
       >
     </div>
   </section>
@@ -217,7 +220,11 @@ const example = () =>
         </select></label
       >
     </div>
-    <p v-if="filters.run || filters.laminate" class="small" style="margin-top: 12px">
+    <p
+      v-if="filters.run || datasetFilters.some((f) => filters[f.key])"
+      class="small"
+      style="margin-top: 12px"
+    >
       <template v-if="filters.run"
         >Run:
         <RouterLink :to="{ path: '/run', query: { uri: filters.run } }">{{
@@ -225,9 +232,11 @@ const example = () =>
         }}</RouterLink>
         <button class="button ghost" @click="set({ run: '' })">Clear</button></template
       >
-      <template v-if="filters.laminate"
-        >Laminate: {{ label(g, filters.laminate) }}
-        <button class="button ghost" @click="set({ laminate: '' })">Clear</button></template
+      <template v-for="f in datasetFilters" :key="f.key"
+        ><template v-if="filters[f.key]"
+          >{{ f.label }}: {{ label(g, filters[f.key]) }}
+          <button class="button ghost" @click="set({ [f.key]: '' })">Clear</button></template
+        ></template
       >
     </p>
   </section>

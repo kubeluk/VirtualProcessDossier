@@ -16,12 +16,10 @@ import {
 } from '../domain/rdf'
 import {
   runStudy,
-  runLaminate,
   runData,
   instanceFor,
   readStep,
   settingsOf,
-  gripperPositions,
   datasetsOfStep,
   journalMeasurements,
   loggingStart,
@@ -30,7 +28,7 @@ import {
   workflowTree,
   type Channel,
 } from '../domain/model'
-import { LENGTH, WIDTH, readLaminate, sizeValue } from '../domain/laminate'
+import { extension } from '../extension'
 import { repository } from '../services/repository'
 import { useKnowledgeStore } from '../stores/knowledge'
 import { useLoad } from '../composables/useLoad'
@@ -41,9 +39,7 @@ import EntityLink from '../components/EntityLink.vue'
 import StateBadge from '../components/StateBadge.vue'
 import RunTimeline from '../components/RunTimeline.vue'
 import SettingsTable from '../components/SettingsTable.vue'
-import GripperFramePlot from '../components/GripperFramePlot.vue'
 import ChannelTable from '../components/ChannelTable.vue'
-import LaminateDetails from '../components/LaminateDetails.vue'
 import AllMetadata from '../components/AllMetadata.vue'
 
 const route = useRoute(),
@@ -64,10 +60,6 @@ const exists = computed(
 )
 const model = computed(() => value(g.value, uri.value, NS.wild + 'workflowInstanceOf'))
 const study = computed(() => runStudy(g.value, uri.value))
-const laminate = computed(() => runLaminate(g.value, uri.value))
-const laminateView = computed(() =>
-  laminate.value ? readLaminate(g.value, laminate.value) : undefined,
-)
 const data = computed(() => runData(g.value, uri.value))
 const rows = computed(() => {
   try {
@@ -79,12 +71,14 @@ const rows = computed(() => {
 })
 const atomic = computed(() => rows.value.filter((r) => r.node.type === 'atomic'))
 
+const { runFact, runTabs = [], stepPanel, hasStepPanel = () => false } = extension()
 const TABS = [
   { id: 'process', label: 'Process & steps' },
   { id: 'settings', label: 'Settings' },
-  { id: 'laminate', label: 'Laminate' },
+  ...runTabs,
   { id: 'data', label: 'Data' },
-] as const
+]
+const addedTab = computed(() => runTabs.find((t) => t.id === tab.value))
 const tab = computed(() => {
   const requested = String(route.query.tab ?? '')
   return TABS.some((t) => t.id === requested) ? requested : 'process'
@@ -116,14 +110,13 @@ const stepInfo = computed(() =>
 )
 const stepRow = computed(() => rows.value.find((r) => r.node.uri === step.value))
 const stepSettings = computed(() => settingsOf(g.value, stepInstance.value))
-const stepPositions = computed(() => gripperPositions(stepSettings.value))
+const panelShown = computed(() => hasStepPanel(g.value, stepSettings.value))
 const stepChannels = computed(() => datasetsOfStep(g.value, uri.value, step.value))
 const measurements = computed(() => journalMeasurements(g.value, uri.value))
 const stepMeasurements = computed(() =>
   measurements.value.filter((m) => m.feature === stepInstance.value?.value),
 )
 const runMeasurements = computed(() => measurements.value.filter((m) => m.feature === uri.value))
-const size = (kind: string) => sizeValue(laminateView.value, kind)
 
 // All settings, by step in workflow order (CQ3).
 const settingsByStep = computed(() =>
@@ -134,14 +127,14 @@ const settingsByStep = computed(() =>
       return {
         row,
         settings,
-        positions: gripperPositions(settings),
+        panel: hasStepPanel(g.value, settings),
         machine: machineOf(g.value, row.node.uri),
       }
     })
     .filter((s) => s.settings.length),
 )
 
-// Channels grouped by the machine that hosts their sensor (CQ5); grippers group under their frame.
+// Channels grouped by the machine that hosts their sensor (CQ5); a part groups under its machine.
 const machineFor = (c: Channel) => {
   if (!c.host) return ''
   const parent = subjects(g.value, NS.ssn + 'hasSubSystem', c.host)[0]
@@ -190,16 +183,7 @@ const t0 = computed(() => loggingStart(g.value, uri.value))
         >
         <span v-if="study.campaign" class="muted small">{{ label(g, study.campaign) }}</span>
       </div>
-      <div class="fact">
-        <small>Laminate</small
-        ><strong
-          ><RouterLink v-if="laminate" :to="{ path: '/laminate', query: { uri: laminate } }">{{
-            laminateView?.identifier || label(g, laminate)
-          }}</RouterLink
-          ><span v-else class="not-recorded">Not recorded</span></strong
-        >
-        <span v-if="laminateView" class="muted small">{{ laminateView.material }}</span>
-      </div>
+      <component :is="runFact" v-if="runFact" :graph="g" :run="uri" />
       <div class="fact">
         <small>Workflow</small
         ><strong
@@ -288,18 +272,18 @@ const t0 = computed(() => loggingStart(g.value, uri.value))
             </dd>
           </template>
         </dl>
-        <div class="grid" :class="{ split: stepPositions.length }">
+        <div class="grid" :class="{ split: panelShown }">
           <div>
             <h3>Settings <span class="muted small">CQ3</span></h3>
             <SettingsTable :graph="g" :settings="stepSettings" />
           </div>
-          <GripperFramePlot
-            v-if="stepPositions.length"
-            :positions="stepPositions"
-            :needles="laminateView?.needles"
-            :length="size(LENGTH)"
-            :width="size(WIDTH)"
-            title="Gripper positions and needle points"
+          <component
+            :is="stepPanel"
+            v-if="panelShown"
+            :graph="g"
+            :run="uri"
+            :settings="stepSettings"
+            detailed
           />
         </div>
         <h3 class="section" style="margin-top: 18px">
@@ -333,34 +317,14 @@ const t0 = computed(() => loggingStart(g.value, uri.value))
             ></span
           >
         </div>
-        <div class="grid" :class="{ split: s.positions.length }">
+        <div class="grid" :class="{ split: s.panel }">
           <SettingsTable :graph="g" :settings="s.settings" />
-          <GripperFramePlot
-            v-if="s.positions.length"
-            :positions="s.positions"
-            :length="size(LENGTH)"
-            :width="size(WIDTH)"
-            title="Gripper positions"
-          />
+          <component :is="stepPanel" v-if="s.panel" :graph="g" :run="uri" :settings="s.settings" />
         </div>
       </section>
     </template>
 
-    <template v-else-if="tab === 'laminate'">
-      <p v-if="!laminateView" class="notice">No laminate is recorded for this run.</p>
-      <template v-else>
-        <div class="card-head">
-          <h2>
-            {{ laminateView.identifier || 'Laminate' }} · {{ laminateView.material }}
-            <span class="muted small">CQ4</span>
-          </h2>
-          <RouterLink :to="{ path: '/laminate', query: { uri: laminate } }" class="button"
-            >Open laminate</RouterLink
-          >
-        </div>
-        <LaminateDetails :graph="g" :laminate="laminateView" />
-      </template>
-    </template>
+    <component :is="addedTab.component" v-else-if="addedTab" :graph="g" :run="uri" />
 
     <template v-else-if="tab === 'data'">
       <p class="muted">

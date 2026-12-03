@@ -1,7 +1,8 @@
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import canonize from 'rdf-canonize'
-import { BASE, NS, Store, parse, serialize } from '../src/domain/rdf'
+import { Store, parse, serialize } from '../src/domain/rdf'
+import { BASE, NS } from '../src/stamp-forming/namespaces'
 import { buildSeedGraph } from '../scripts/seed'
 
 /** The documented example run (docs/competency-questions.md). */

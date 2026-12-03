@@ -1,5 +1,7 @@
-import { NS, objects, object, value, list, label, unit, human, isType } from './rdf'
-import type { Store, Term } from './rdf'
+import { objects, object, value, list, label, unit, human, isType } from '../domain/rdf'
+import type { Store, Term } from '../domain/rdf'
+import { runInstances } from '../domain/model'
+import { BASE, NS } from './namespaces'
 
 export interface Ply {
   tape: string
@@ -40,6 +42,31 @@ export const WIDTH = NS.kind + 'Width'
 const SIZE_ORDER = [LENGTH, WIDTH, NS.kind + 'Thickness']
 const trailing = (iri: string) => Number(iri.match(/(\d+)\D*$/)?.[1] ?? Number.MAX_SAFE_INTEGER)
 
+export interface LaminateSummary {
+  uri: string
+  identifier: string
+  material: string
+  layup: string
+  plies: number
+  film: boolean
+  runs: string[]
+  trials: string[]
+}
+
+/** The laminate is the entity the load step used (CQ1, CQ4). */
+export function runLaminate(g: Store, run: string): string {
+  const instances = runInstances(g, run).sort(
+    (a, b) =>
+      Number(value(g, b, NS.wild + 'activityInstanceOf') === NS.activity + 'load') -
+      Number(value(g, a, NS.wild + 'activityInstanceOf') === NS.activity + 'load'),
+  )
+  for (const instance of instances)
+    for (const used of objects(g, instance, NS.prov + 'used'))
+      if (isType(g, used, NS.for + 'Laminate') || used.value.startsWith(BASE + 'laminate/'))
+        return used.value
+  return ''
+}
+
 /** Reads a laminate of the VPD laminate pattern (CQ4). Missing parts stay empty, never defaulted. */
 export function readLaminate(g: Store, uri: string): LaminateView {
   const layupTerm =
@@ -51,11 +78,7 @@ export function readLaminate(g: Store, uri: string): LaminateView {
   try {
     plies = list(g, object(g, layupTerm, NS.for + 'tapeStack')).map((tape) => {
       const derivation = derivations.find((d) => value(g, d, NS.prov + 'entity') === tape.value)
-      const fraction = value(
-        g,
-        object(g, tape, NS.for + 'hasFiberMassFraction'),
-        NS.qudt + 'value',
-      )
+      const fraction = value(g, object(g, tape, NS.for + 'hasFiberMassFraction'), NS.qudt + 'value')
       return {
         tape: tape.value,
         polymer: value(g, tape, NS.for + 'polymer'),

@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest'
-import { LENGTH, WIDTH, readLaminate, sizeText, sizeValue } from '../../src/domain/laminate'
-import { NS, parse } from '../../src/domain/rdf'
+import { LENGTH, WIDTH, readLaminate, sizeText, sizeValue } from '../../src/stamp-forming/laminate'
+import { parse } from '../../src/domain/rdf'
+import { NS } from '../../src/stamp-forming/namespaces'
 import { dataGraph, exampleLaminate } from '../helpers'
 
 it('reads the CQ4 laminate: size, layup, ten plies with two film plies, needle points', async () => {

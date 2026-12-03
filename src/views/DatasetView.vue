@@ -16,14 +16,14 @@ import {
 } from '../domain/rdf'
 import {
   readDataset,
+  shortTitle,
   datasetRun,
   loggingStart,
   settingsForChannel,
   runStudy,
-  runLaminate,
   mediaType,
 } from '../domain/model'
-import { readLaminate } from '../domain/laminate'
+import { extension } from '../extension'
 import { repository } from '../services/repository'
 import { useKnowledgeStore } from '../stores/knowledge'
 import { useLoad } from '../composables/useLoad'
@@ -72,14 +72,11 @@ const channel = computed(() => readDataset(g.value, uri.value))
 const run = computed(() => datasetRun(g.value, uri.value))
 const model = computed(() => value(g.value, run.value, NS.wild + 'workflowInstanceOf'))
 const study = computed(() => runStudy(g.value, run.value))
-const laminate = computed(() => (run.value ? runLaminate(g.value, run.value) : ''))
-const laminateView = computed(() =>
-  laminate.value ? readLaminate(g.value, laminate.value) : undefined,
-)
+const { datasetFact, channelSettingsNote = () => '' } = extension()
 const kind = computed(() =>
   isType(g.value, uri.value, NS.dcat + 'DatasetSeries')
     ? 'Source export'
-    : channel.value.series
+    : channel.value.series || channel.value.sensor
       ? 'Channel'
       : 'Record',
 )
@@ -220,16 +217,7 @@ const resolution = computed(
             }}<span v-if="study.campaign" class="muted"> · {{ label(g, study.campaign) }}</span>
           </dd>
         </template>
-        <dt>Laminate</dt>
-        <dd>
-          <RouterLink v-if="laminate" :to="{ path: '/laminate', query: { uri: laminate } }">{{
-            laminateView?.identifier || label(g, laminate)
-          }}</RouterLink>
-          <span v-if="laminateView" class="muted">
-            · {{ laminateView.material }} · {{ laminateView.layupLabel }}</span
-          >
-          <span v-if="!laminate" class="not-recorded">Not recorded</span>
-        </dd>
+        <component :is="datasetFact" v-if="datasetFact" :graph="g" :run="run" />
         <dt>Of interest during</dt>
         <dd>
           <WindowChip
@@ -261,15 +249,10 @@ const resolution = computed(
           >
         </h3>
         <p
-          v-if="
-            channel.host &&
-            isType(g, channel.host, NS.ssn + 'System') &&
-            c.settings.some((s) => s.gripper)
-          "
+          v-if="channel.host && channelSettingsNote(g, c.settings, channel.host)"
           class="muted small"
         >
-          Gripper settings are shown for {{ label(g, channel.host) }} only, the gripper this sensor
-          sits on.
+          {{ channelSettingsNote(g, c.settings, channel.host) }}
         </p>
         <SettingsTable :graph="g" :settings="c.settings" />
       </div>
@@ -286,7 +269,7 @@ const resolution = computed(
             <tr v-for="m in members" :key="m.uri">
               <td>
                 <RouterLink :to="{ path: '/dataset', query: { uri: m.uri } }">{{
-                  m.label.slice(m.label.lastIndexOf(' – ') + 3)
+                  shortTitle(m.label)
                 }}</RouterLink>
               </td>
               <td>{{ m.sensorLabel || '–' }}</td>

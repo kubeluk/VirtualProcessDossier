@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { NS, BASE, dateTime, label } from '../domain/rdf'
+import { dateTime, label } from '../domain/rdf'
 import { repository } from '../services/repository'
 import { useKnowledgeStore } from '../stores/knowledge'
 import { useLoad } from '../composables/useLoad'
+import { extension } from '../extension'
 import type { RunSummary } from '../domain/types'
 import AsyncState from '../components/AsyncState.vue'
 
+const { overview = {}, runName, texts } = extension()
 const knowledge = useKnowledgeStore(),
   stats = ref<Record<string, number>>({}),
   runs = ref<RunSummary[]>([]),
@@ -19,17 +21,17 @@ const { loading, error, reload } = useLoad(async () => {
   exampleChannel.value = ''
   if (example.value) {
     const channels = await repository.listDatasets(
-      { run: example.value.uri, kind: 'channel', step: NS.activity + 'heating' },
+      { run: example.value.uri, kind: 'channel', step: overview.exampleStep },
       1,
     )
     exampleChannel.value = channels.items[0]?.uri ?? ''
   }
 }, [() => knowledge.revision])
 
-/** The documented example run (aplus-37) when present, otherwise the run with the most data. */
+/** The example run of the use case when present, otherwise the run with the most data. */
 const example = computed(
   () =>
-    runs.value.find((r) => r.uri === BASE + 'workflow/instance/aplus-37#it') ??
+    runs.value.find((r) => r.uri === overview.exampleRun) ??
     [...runs.value].sort((a, b) => b.datasetCount - a.datasetCount)[0],
 )
 const campaigns = computed(() => {
@@ -69,7 +71,7 @@ const runLink = (query: Record<string, string> = {}) =>
 const tiles = computed(() => [
   { to: '/runs', count: stats.value.runs ?? 0, text: 'Runs' },
   { to: '/runs', count: stats.value.studies ?? 0, text: 'Studies' },
-  { to: '/laminates', count: stats.value.laminates ?? 0, text: 'Laminates' },
+  ...(overview.tiles ?? []).map((t) => ({ ...t, count: stats.value[t.stat] ?? 0 })),
   { to: '/datasets', count: stats.value.datasets ?? 0, text: 'Datasets' },
   { to: '/equipment', count: stats.value.sensors ?? 0, text: 'Sensors' },
 ])
@@ -80,8 +82,10 @@ const tiles = computed(() => [
       <p class="eyebrow">Virtual Process Dossier</p>
       <h1>Manufacturing context, captured once</h1>
       <p class="lede">
-        Every run records its workflow, step times, settings and laminate, and each dataset the run
-        produces is linked to that context.
+        {{
+          texts?.overview ??
+          'Every run records its workflow, step times and settings, and each dataset the run produces is linked to that context.'
+        }}
       </p>
     </div>
   </div>
@@ -96,21 +100,27 @@ const tiles = computed(() => [
       <div class="card-head">
         <h2>Ask the dossier</h2>
         <span v-if="example" class="muted small"
-          >Examples use run {{ example.trial || example.panel || example.label }}</span
+          >Examples use run {{ example.trial || runName?.(example) || example.label }}</span
         >
       </div>
       <div class="grid three">
         <RouterLink :to="runLink()" class="question">
           <span class="cq">CQ1–CQ4 · Run context</span>
           <strong>What happened in a run?</strong>
-          <span>Workflow, step times, settings and the laminate, on one timeline.</span>
+          <span>{{
+            overview.runText ?? 'Workflow, step times and settings, on one timeline.'
+          }}</span>
         </RouterLink>
-        <RouterLink :to="runLink({ step: NS.activity + 'pressing' })" class="question">
+        <RouterLink
+          :to="runLink(overview.step ? { step: overview.step.uri } : {})"
+          class="question"
+        >
           <span class="cq">CQ8 · Data of a step</span>
-          <strong>Which data describe the pressing step?</strong>
-          <span
-            >The channels that matter during pressing, cut to its window, with its settings.</span
-          >
+          <strong>{{ overview.step?.title ?? 'Which data describe a step?' }}</strong>
+          <span>{{
+            overview.step?.text ??
+            'The channels that matter during a step, cut to its window, with its settings.'
+          }}</span>
         </RouterLink>
         <RouterLink
           :to="exampleChannel ? { path: '/dataset', query: { uri: exampleChannel } } : '/datasets'"
@@ -120,21 +130,12 @@ const tiles = computed(() => [
           <strong>What does a channel contain, and when does it matter?</strong>
           <span>Sensor, machine, property and the time slice in which it is of interest.</span>
         </RouterLink>
-        <RouterLink
-          :to="{
-            path: '/datasets',
-            query: {
-              parameter: NS.param + 'targetLaminateTemperatureTop',
-              value: '280',
-              film: '1',
-              quantityKind: 'http://qudt.org/vocab/quantitykind/Temperature',
-            },
-          }"
-          class="question"
-        >
+        <RouterLink :to="{ path: '/datasets', query: overview.find?.query }" class="question">
           <span class="cq">CQ9 · Find by context</span>
           <strong>Find data by the context it was recorded in</strong>
-          <span>Temperature data from heating at 280 °C, on laminates with a film ply.</span>
+          <span>{{
+            overview.find?.text ?? 'Datasets recorded during a step with a given setting.'
+          }}</span>
         </RouterLink>
         <RouterLink :to="runLink({ tab: 'data' })" class="question">
           <span class="cq">CQ5 · Datasets of a run</span>

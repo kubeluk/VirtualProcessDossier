@@ -1,8 +1,10 @@
 import { NS, isType, value } from './rdf'
 import type { Store } from './rdf'
+import { extension } from '../extension'
+import type { RouteLocationRaw } from 'vue-router'
 
 /** The page that explains a resource best; everything else opens the generic metadata view. */
-export function entityRoute(uri: string, graph: Store, kind = '') {
+export function entityRoute(uri: string, graph: Store, kind = ''): RouteLocationRaw {
   const is = (type: string) => isType(graph, uri, type)
   if (kind === 'run' || is(NS.wild + 'WorkflowInstance')) return { path: '/run', query: { uri } }
   if (is(NS.wild + 'ActivityInstance')) {
@@ -12,7 +14,8 @@ export function entityRoute(uri: string, graph: Store, kind = '') {
   }
   if (kind === 'dataset' || is(NS.dcat + 'Dataset') || is(NS.dcat + 'DatasetSeries'))
     return { path: '/dataset', query: { uri } }
-  if (kind === 'laminate' || is(NS.for + 'Laminate')) return { path: '/laminate', query: { uri } }
+  const added = extension().entityRoute?.(uri, graph, kind)
+  if (added) return added
   if (kind === 'process' || is(NS.wild + 'WorkflowModel'))
     return { path: '/process', query: { uri } }
   if (kind === 'study' || (is(NS.prov + 'Plan') && !is(NS.wild + 'WorkflowModel')))

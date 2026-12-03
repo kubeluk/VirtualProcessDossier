@@ -2,7 +2,7 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { flushPromises } from '@vue/test-utils'
 import RunView from '../../src/views/RunView.vue'
-import { NS } from '../../src/domain/rdf'
+import { NS } from '../../src/stamp-forming/namespaces'
 import { exampleRun } from '../helpers'
 import { mountView } from './mountView'
 

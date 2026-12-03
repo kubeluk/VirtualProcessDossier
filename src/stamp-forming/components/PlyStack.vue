@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { Ply } from '../domain/laminate'
-import { formatNumber } from '../utils/formatNumber'
+import type { Ply } from '../laminate'
+import { formatNumber } from '../../utils/formatNumber'
 defineProps<{ plies: Ply[] }>()
 const angle = (p: Ply) => (p.orientation !== '' ? 90 - Number(p.orientation) + 'deg' : '0deg')
 </script>

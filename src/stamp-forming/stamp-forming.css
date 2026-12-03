@@ -1,0 +1,73 @@
+/* Plots */
+.plot {
+  margin: 0;
+}
+.plot svg {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  display: block;
+}
+.plot figcaption {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.plot .frame {
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 3;
+}
+.plot .laminate-outline {
+  fill: #f3ead9;
+  stroke: var(--step-1);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+.plot .axis {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+.plot .gripper {
+  fill: var(--step-2);
+}
+.plot .needle {
+  fill: var(--step-1);
+}
+.plot text {
+  font-size: 13px;
+  fill: var(--ink-2);
+  font-family: var(--sans);
+}
+.plies {
+  display: grid;
+  gap: 3px;
+  margin-bottom: 12px;
+}
+.ply {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+}
+.ply-bar {
+  height: 16px;
+  border-radius: 3px;
+  background: var(--step-2);
+  background-image: repeating-linear-gradient(
+    var(--angle, 0deg),
+    rgb(255 255 255 / 30%) 0 2px,
+    transparent 2px 7px
+  );
+  color: #fff;
+  padding: 0 8px;
+  line-height: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.ply-bar.film {
+  background: #e9d7b0;
+  background-image: none;
+  color: var(--ink-2);
+}

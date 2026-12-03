@@ -97,7 +97,7 @@ These decisions are also independent of stamp forming:
 
 | Part | What ties it to stamp forming | Generic meaning |
 | --- | --- | --- |
-| Link from a step to the material: `prov:used` a `for:Laminate`, at the load step | Queries, shapes and UI look for the class `for:Laminate`; CQ7 also looks for `activity:load` | A step used a material, workpiece or sample |
+| Link from a step to the material: `prov:used` a `for:Laminate`, at the load step | Queries, shapes and the stamp forming part of the UI look for the class `for:Laminate`; CQ7 also looks for `activity:load` | A step used a material, workpiece or sample |
 | `for:profile` | Our only profiles are press profiles | A setting made of several points, in order |
 | `for:Point`, `for:x`, `for:y` | Only used for needle points | Points with coordinates |
 | `for:gripper` | Named after one machine part | The machine part a setting applies to |
@@ -150,12 +150,21 @@ The queries name our run, steps and parameters as examples; those values are alw
 
 ### User interface
 
-Most pages follow the generic model. Tied to stamp forming are:
+The UI is split like the profiles. There is one app with two parts:
 
-- Laminate pages, QR codes, and the laminate columns and filters in the run and dataset lists.
-- The gripper frame plot and the per-gripper settings table.
-- The film ply filter and the 280 °C example on the overview and dataset pages.
-- Finding the material of a run (`runLaminate` in `src/domain/model.ts`) and the step colours (`src/utils/steps.ts`).
+| Part | Where | What it shows |
+| --- | --- | --- |
+| **General** | `src/`, without the folder below | Runs, steps, settings, datasets, sensors, workflows |
+| **Stamp forming** | `src/stamp-forming/` | Laminate pages and QR codes, gripper plot and table, press profiles, film ply filter, examples, step colours |
+
+- `src/extension.ts` lists what a use case can add. `src/main.ts` is the only place that connects the two parts.
+- A test makes sure that the general part does not mention stamp forming (`tests/unit/boundary.spec.ts`).
+- Other tests show a made-up injection moulding run that only follows VPD-AP
+  (`tests/fixtures/injection-moulding.ttl`). This works without the stamp forming part.
+
+**Limit:** stamp forming is the only real use case so far. The tests show that the general part works without it, not that
+it fits every process. The general part also shows things that VPD-AP has no rules for, such as units, studies and
+dataset series. It works without them.
 
 ## 4. Using the model for another process
 
@@ -164,6 +173,7 @@ Most pages follow the generic model. Tied to stamp forming are:
 | The terms and rules of section 1 | Workflow: the steps |
 | Connection rules (`vpd-ap-shapes.ttl`) | Machines and sensors, each sensor with its relevant step |
 | Queries CQ2, CQ5, CQ6, CQ8, CQ10 (with new example values) | Parameters, observed properties and value rules |
+| The general part of the UI | What the UI should add, as in `src/stamp-forming/` |
 | | Material description, in place of the laminate |
 
 Example, injection moulding:

@@ -1,0 +1,91 @@
+@prefix ex: <http://example.org/injection-moulding#> .
+@prefix vpd: <http://purl.org/vpd/terms#> .
+@prefix wild: <http://purl.org/wild/vocab#> .
+@prefix ssn: <http://www.w3.org/ns/ssn/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# A made-up run of another process that only follows VPD-AP. For tests only: it is never seeded.
+# On purpose there is no study, run number, unit, number value or dataset series, and cooling has no times.
+
+ex:workflow a wild:WorkflowModel ;
+    rdfs:label "Injection moulding"@en ;
+    wild:hasBehaviour ex:mould .
+
+ex:mould a wild:SequentialActivity ;
+    rdfs:label "Mould part"@en ;
+    wild:hasChildActivity ex:injecting , ex:cooling ;
+    wild:hasChildActivities ( ex:injecting ex:cooling ) .
+
+ex:injecting a wild:AtomicActivity ;
+    rdfs:label "Injecting"@en ;
+    ssn:implementedBy ex:machine ;
+    ssn:hasInput ex:nozzle .
+
+ex:cooling a wild:AtomicActivity ;
+    rdfs:label "Cooling"@en .
+
+ex:nozzle a ssn:Input ;
+    rdfs:label "Nozzle"@en .
+
+ex:machine a ssn:System , sosa:Platform ;
+    rdfs:label "Injection moulding machine"@en .
+
+ex:sensor a sosa:Sensor ;
+    rdfs:label "Melt pressure sensor"@en ;
+    sosa:isHostedBy ex:machine ;
+    sosa:observes ex:meltPressure ;
+    vpd:hasRelevanceDuringActivity ex:injecting .
+
+ex:meltPressure a sosa:ObservableProperty ;
+    rdfs:label "Melt pressure"@en .
+
+ex:run a wild:WorkflowInstance ;
+    rdfs:label "Moulding run A"@en ;
+    wild:workflowInstanceOf ex:workflow ;
+    wild:hasState wild:done .
+
+ex:run-injecting a wild:ActivityInstance ;
+    wild:inWorkflowInstance ex:run ;
+    wild:activityInstanceOf ex:injecting ;
+    prov:startedAtTime "2026-01-01T10:00:02Z"^^xsd:dateTime ;
+    prov:endedAtTime "2026-01-01T10:00:05Z"^^xsd:dateTime ;
+    prov:used ex:run-nozzle .
+
+ex:run-cooling a wild:ActivityInstance ;
+    wild:inWorkflowInstance ex:run ;
+    wild:activityInstanceOf ex:cooling .
+
+ex:run-nozzle a vpd:Setting , prov:Entity ;
+    vpd:parameter ex:nozzle ;
+    rdf:value "open nozzle" ;
+    prov:wasDerivedFrom ex:notes .
+
+ex:notes a prov:Entity ;
+    rdfs:label "Operator notes"@en .
+
+ex:observation a sosa:Observation ;
+    sosa:madeBySensor ex:sensor ;
+    sosa:observedProperty ex:meltPressure ;
+    sosa:hasFeatureOfInterest ex:melt ;
+    dcterms:isPartOf ex:run ;
+    prov:startedAtTime "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    prov:endedAtTime "2026-01-01T10:00:10Z"^^xsd:dateTime ;
+    sosa:hasResult ex:dataset .
+
+ex:melt a sosa:FeatureOfInterest ;
+    rdfs:label "Melt"@en .
+
+ex:dataset a dcat:Dataset , sosa:Result ;
+    dcterms:title "Melt pressure recording" ;
+    prov:wasGeneratedBy ex:observation ;
+    dcat:distribution ex:file .
+
+ex:file a dcat:Distribution ;
+    dcat:downloadURL <http://example.org/melt-pressure.csv> ;
+    dcat:mediaType "text/csv" .

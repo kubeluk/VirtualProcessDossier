@@ -6,9 +6,11 @@ This file is the single source of truth for repository instructions.
 
 Virtual Process Dossier is a Vue 3/TypeScript UI backed by an RDF store (Apache Jena Fuseki).
 
-- `src/domain/`: RDF terms, workflow and run context, laminate logic, and validation.
+- `src/domain/`: RDF terms, workflow and run context, and validation. The seed image contains only this part of `src/`, so `rdf.ts` and `validation.ts` must not import from outside it.
 - `src/services/repository.ts`: SPARQL queries and guarded writes.
 - `src/components/`, `src/views/`: reusable UI and routed pages; `src/stores/` holds Pinia state.
+- `src/stamp-forming/`: everything in the UI that is only for stamp forming (laminates, grippers, press profiles, examples), with its queries and styles.
+- `src/extension.ts`: what a use case can add to the general UI. Only `src/main.ts` connects the two: code outside `src/stamp-forming/` must not import from it, and must not mention laminates, grippers or `for:` terms (`tests/unit/boundary.spec.ts`).
 - `src/assets/`: styles.
 - `data/`: authoritative Turtle models and SHACL shapes; `profiles.ttl` lists which files belong to which application profile, `catalog.ttl` names the profile of the catalog. `vpd-ap/` holds what fits any process, `stamp-forming/` what both plants share, with one folder per plant (`ict/`, `fofa/`); one folder per run in `demo-runs/`.
 - `docs/`: competency questions, modelling decisions, redesign plan, manual UI checks.
@@ -31,7 +33,7 @@ See README for seeding, proxy configuration, development data reset, and integra
 
 ## Coding Style & Naming Conventions
 
-Use Vue 3 Composition API with `<script setup lang="ts">` and strict TypeScript, Pinia, Vue Router, N3, and the existing SHACL engine. Follow `.prettierrc.json`: two-space indentation, single quotes, no semicolons, trailing commas, and 100-column lines. Use PascalCase Vue filenames (`MachineParameters.vue`), camelCase functions, and `use*` composables. Keep RDF logic in `src/domain/` and SPARQL in `src/services/repository.ts`, outside view components.
+Use Vue 3 Composition API with `<script setup lang="ts">` and strict TypeScript, Pinia, Vue Router, N3, and the existing SHACL engine. Follow `.prettierrc.json`: two-space indentation, single quotes, no semicolons, trailing commas, and 100-column lines. Use PascalCase Vue filenames (`MachineParameters.vue`), camelCase functions, and `use*` composables. Keep RDF logic in `src/domain/` and SPARQL in `src/services/repository.ts` (stamp forming: `src/stamp-forming/`, SPARQL in `queries.ts`), outside view components.
 
 ## Testing Guidelines
 

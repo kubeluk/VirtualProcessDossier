@@ -1,17 +1,18 @@
 import { describe, expect, it } from 'vitest'
-import { BASE, NS, label, unit, value } from '../../src/domain/rdf'
+import { label, unit, value } from '../../src/domain/rdf'
+import { BASE, NS } from '../../src/stamp-forming/namespaces'
 import {
   describeState,
   instanceFor,
   readStep,
   runData,
-  runLaminate,
   runStudy,
-  settingsOf,
   setupOf,
   timeline,
   workflowTree,
 } from '../../src/domain/model'
+import { settingsOf } from '../../src/stamp-forming/settings'
+import { runLaminate } from '../../src/stamp-forming/laminate'
 import { stepColor } from '../../src/utils/steps'
 import { dataGraph } from '../helpers'
 

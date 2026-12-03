@@ -1,6 +1,5 @@
 import {
   NS,
-  BASE,
   n,
   value,
   object,
@@ -13,6 +12,7 @@ import {
   parseDateTime,
 } from './rdf'
 import type { Store, Term } from './rdf'
+import { extension } from '../extension'
 import type { ActivityNode } from './types'
 
 // Process (workflow model and its instances)
@@ -92,20 +92,6 @@ export function runStudy(g: Store, run: string): { study: string; campaign: stri
   return { study: study?.value ?? '', campaign: value(g, study, NS.dct + 'isPartOf') }
 }
 
-/** The laminate is the entity the load step used (CQ1, CQ4). */
-export function runLaminate(g: Store, run: string): string {
-  const instances = runInstances(g, run).sort(
-    (a, b) =>
-      Number(value(g, b, NS.wild + 'activityInstanceOf') === NS.activity + 'load') -
-      Number(value(g, a, NS.wild + 'activityInstanceOf') === NS.activity + 'load'),
-  )
-  for (const instance of instances)
-    for (const used of objects(g, instance, NS.prov + 'used'))
-      if (isType(g, used, NS.for + 'Laminate') || used.value.startsWith(BASE + 'laminate/'))
-        return used.value
-  return ''
-}
-
 const runObservations = (g: Store, run: string) =>
   subjects(g, NS.dct + 'isPartOf', run).filter((t) => isType(g, t, NS.sosa + 'Observation'))
 
@@ -131,12 +117,6 @@ export function loggingEnd(g: Store, run: string): number {
 
 // Settings
 
-export interface ProfilePoint {
-  position: string
-  positionUnit: string
-  speed: string
-  speedUnit: string
-}
 export interface Setting {
   uri: string
   parameter: string
@@ -144,31 +124,13 @@ export interface Setting {
   value: string
   unit: string
   numeric: boolean
-  gripper: string
-  referencePoint: string
-  profile: ProfilePoint[]
 }
-const unitOf = (g: Store, s: Term | undefined) => {
+export const unitOf = (g: Store, s: Term | undefined) => {
   const iri = value(g, s, NS.qudt + 'hasUnit')
   return iri ? unit(iri) : ''
 }
 export function readSetting(g: Store, setting: Term | string): Setting {
   const numeric = value(g, setting, NS.qudt + 'value')
-  let profile: ProfilePoint[] = []
-  try {
-    profile = list(g, object(g, setting, NS.for + 'profile')).map((point) => {
-      const position = object(g, point, NS.for + 'position')
-      const speed = object(g, point, NS.for + 'speed')
-      return {
-        position: value(g, position, NS.qudt + 'value'),
-        positionUnit: unitOf(g, position),
-        speed: value(g, speed, NS.qudt + 'value'),
-        speedUnit: unitOf(g, speed),
-      }
-    })
-  } catch {
-    // A malformed list stays visible through the raw value and the metadata view.
-  }
   const parameter = value(g, setting, NS.vpd + 'parameter')
   return {
     uri: typeof setting === 'string' ? setting : setting.value,
@@ -177,49 +139,15 @@ export function readSetting(g: Store, setting: Term | string): Setting {
     value: numeric !== '' ? numeric : value(g, setting, NS.rdf + 'value'),
     unit: unitOf(g, typeof setting === 'string' ? n(setting) : setting),
     numeric: numeric !== '',
-    gripper: value(g, setting, NS.for + 'gripper'),
-    referencePoint: value(g, setting, NS.for + 'referencePoint'),
-    profile,
   }
 }
-export const trailingNumber = (iri: string) => Number(iri.match(/(\d+)\D*$/)?.[1] ?? NaN)
-function compareSettings(a: Setting, b: Setting) {
-  if (!a.gripper !== !b.gripper) return a.gripper ? 1 : -1
-  if (a.gripper && b.gripper) return trailingNumber(a.gripper) - trailingNumber(b.gripper)
-  return a.label.localeCompare(b.label)
-}
-/** Settings an activity instance used (CQ3), gripper settings last and in gripper order. */
+/** Settings an activity instance used (CQ3). */
 export function settingsOf(g: Store, instance: Term | string | undefined): Setting[] {
   if (!instance) return []
   return objects(g, instance, NS.prov + 'used')
     .filter((t) => isType(g, t, NS.vpd + 'Setting') || !!object(g, t, NS.vpd + 'parameter'))
     .map((t) => readSetting(g, t))
-    .sort(compareSettings)
-}
-
-export interface GripperPosition {
-  gripper: string
-  number: number
-  side: 'right' | 'left' | 'top' | 'bottom' | ''
-  offset: number
-  unit: string
-  setting: string
-}
-export function gripperPositions(settings: Setting[]): GripperPosition[] {
-  return settings
-    .filter((s) => s.parameter === NS.param + 'gripperPosition' && s.gripper && s.numeric)
-    .map((s) => {
-      const side = s.referencePoint.match(/side-(right|left|top|bottom)$/)?.[1] ?? ''
-      return {
-        gripper: s.gripper,
-        number: trailingNumber(s.gripper),
-        side: side as GripperPosition['side'],
-        offset: Number(s.value),
-        unit: s.unit,
-        setting: s.uri,
-      }
-    })
-    .sort((a, b) => a.number - b.number)
+    .sort((a, b) => a.label.localeCompare(b.label))
 }
 
 // Data in context
@@ -259,6 +187,9 @@ export function mediaType(g: Store, entity: Term | string | undefined): string {
   )
   return [...new Set(types)].sort().join(', ')
 }
+/** The part of a title behind the name of its run, e.g. "Cavity pressure". */
+export const shortTitle = (title: string) =>
+  title.includes(' – ') ? title.slice(title.lastIndexOf(' – ') + 3) : title
 export function readDataset(g: Store, dataset: Term | string): Channel {
   const observation =
     value(g, dataset, NS.prov + 'wasGeneratedBy') ||
@@ -270,7 +201,7 @@ export function readDataset(g: Store, dataset: Term | string): Channel {
   return {
     uri: typeof dataset === 'string' ? dataset : dataset.value,
     title,
-    name: title.includes(' – ') ? title.slice(title.lastIndexOf(' – ') + 3) : title,
+    name: shortTitle(title),
     observation,
     sensor,
     host: value(g, sensor || undefined, NS.sosa + 'isHostedBy'),
@@ -354,12 +285,12 @@ export function relevantSlices(g: Store, run: string, channel: Channel): Slice[]
 export const datasetsOfStep = (g: Store, run: string, activity: string) =>
   runData(g, run).channels.filter((c) => c.activities.includes(activity))
 
-/** Settings of the steps a channel is relevant in; gripper settings only for its own gripper (CQ7). */
+/** Settings of the steps a channel is relevant in, as far as they concern its sensor's host (CQ7). */
 export function settingsForChannel(g: Store, run: string, channel: Channel) {
   return relevantSlices(g, run, channel).map((slice) => ({
     slice,
     settings: settingsOf(g, slice.instance || undefined).filter(
-      (s) => !s.gripper || s.gripper === channel.host,
+      (s) => extension().settingAppliesTo?.(g, s, channel.host) ?? true,
     ),
   }))
 }

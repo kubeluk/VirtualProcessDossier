@@ -5,12 +5,14 @@ import { repository } from '../services/repository'
 import { useKnowledgeStore } from '../stores/knowledge'
 import { useLoad } from '../composables/useLoad'
 import { useQueryFilters } from '../composables/useQueryFilters'
+import { extension } from '../extension'
 import type { RunSummary } from '../domain/types'
 import AsyncState from '../components/AsyncState.vue'
 import StateBadge from '../components/StateBadge.vue'
 import Pagination from '../components/Pagination.vue'
 
 const SIZE = 25
+const { runFilters = [], runColumn, runName, texts } = extension()
 const knowledge = useKnowledgeStore(),
   runs = ref<RunSummary[]>([]),
   total = ref(0)
@@ -20,7 +22,15 @@ const {
   set,
   active,
   onInput: input,
-} = useQueryFilters(['search', 'study', 'campaign', 'model', 'laminate', 'from', 'to'] as const)
+} = useQueryFilters<string>([
+  'search',
+  'study',
+  'campaign',
+  'model',
+  'from',
+  'to',
+  ...runFilters.map((f) => f.key),
+])
 const { loading, error, reload } = useLoad(async () => {
   await knowledge.loadReferences()
   const result = await repository.listRuns({ ...filters.value, page: page.value }, SIZE)
@@ -60,7 +70,9 @@ const models = computed(() =>
       <p class="eyebrow">CQ1 · Run context</p>
       <h1>Runs</h1>
       <p class="lede">
-        Each run is one execution of a workflow on one laminate, part of a study and campaign.
+        {{
+          texts?.runs ?? 'Each run is one execution of a workflow, part of a study and campaign.'
+        }}
       </p>
     </div>
   </div>
@@ -70,7 +82,7 @@ const models = computed(() =>
         >Search<input
           type="search"
           :value="filters.search"
-          placeholder="Trial, panel, material…"
+          :placeholder="texts?.runSearch ?? 'Trial, name…'"
           @change="input('search', $event)"
       /></label>
       <label class="field"
@@ -98,10 +110,12 @@ const models = computed(() =>
         >To<input type="date" :value="filters.to" @change="input('to', $event)"
       /></label>
     </div>
-    <p v-if="filters.laminate" class="small">
-      Laminate: {{ label(g, filters.laminate) }}
-      <button class="button ghost" @click="set({ laminate: '' })">Clear</button>
-    </p>
+    <template v-for="f in runFilters" :key="f.key">
+      <p v-if="filters[f.key]" class="small">
+        {{ f.label }}: {{ label(g, filters[f.key]) }}
+        <button class="button ghost" @click="set({ [f.key]: '' })">Clear</button>
+      </p>
+    </template>
   </section>
   <AsyncState :loading="loading" :error="error" :empty="!runs.length" @retry="reload">
     <template #empty
@@ -121,7 +135,7 @@ const models = computed(() =>
               <th>Run</th>
               <th>Date</th>
               <th>Study · campaign</th>
-              <th>Laminate</th>
+              <th v-if="runColumn">{{ runColumn.label }}</th>
               <th>Workflow</th>
               <th class="num">Datasets</th>
               <th>State</th>
@@ -132,7 +146,7 @@ const models = computed(() =>
               <td>
                 <RouterLink :to="{ path: '/run', query: { uri: run.uri } }"
                   ><strong>{{
-                    run.trial ? 'Trial ' + run.trial : run.panel || 'Run'
+                    run.trial ? 'Trial ' + run.trial : runName?.(run) || 'Run'
                   }}</strong></RouterLink
                 >
                 <div class="muted small">{{ run.label }}</div>
@@ -142,14 +156,7 @@ const models = computed(() =>
                 {{ run.studyLabel || '–' }}
                 <div class="muted small">{{ run.campaignLabel }}</div>
               </td>
-              <td>
-                <RouterLink
-                  v-if="run.laminate"
-                  :to="{ path: '/laminate', query: { uri: run.laminate } }"
-                  >{{ run.panel || 'Laminate' }}</RouterLink
-                ><span v-else class="not-recorded">Not recorded</span>
-                <div class="muted small">{{ run.material }}</div>
-              </td>
+              <td v-if="runColumn"><component :is="runColumn.component" :run="run" /></td>
               <td>
                 <RouterLink
                   v-if="run.model"

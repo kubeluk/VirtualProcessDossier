@@ -17,6 +17,14 @@ Run `npm test` and, with the isolated test Fuseki, `npm run test:integration` (s
 | CQ9 find by context | Datasets → Find by context | Exactly T O and T U of trial 115 for 280 °C on laminates with a film ply (integration) |
 | CQ10 provenance | Not shown in the UI (KG and `queries/` only) | `tests/unit/context.spec.ts` keeps the journal cells and `prov:wasDerivedFrom` links in the data |
 
+The general part of the UI is also tested alone, with a made-up injection moulding run that only follows VPD-AP:
+
+| What is checked | Where |
+| --- | --- |
+| It does not mention stamp forming; the made-up run follows VPD-AP | `tests/unit/boundary.spec.ts` |
+| Its pages show the made-up run, and state what is missing | `tests/components/core.spec.ts` |
+| Its queries find the made-up run, also without a dataset series | `tests/integration/core.spec.ts` |
+
 The repository test checks that every read goes to `/sparql` and that the kept write path posts only to `/update`.
 
 ## Manual browser checks

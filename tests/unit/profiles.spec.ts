@@ -1,7 +1,8 @@
 import { beforeAll, describe, expect, it } from 'vitest'
 import { access } from 'node:fs/promises'
 import { basename, resolve } from 'node:path'
-import { BASE, NS, Store, n, objects } from '../../src/domain/rdf'
+import { Store, n, objects } from '../../src/domain/rdf'
+import { BASE, NS } from '../../src/stamp-forming/namespaces'
 import { seedFiles } from '../../scripts/seed'
 import { DATA, dataGraph, readStore } from '../helpers'
 

@@ -1,6 +1,8 @@
 import { describe, expect, it, vi } from 'vitest'
+import { LaminateRepository } from '../../src/stamp-forming/queries'
 import { KnowledgeRepository } from '../../src/services/repository'
-import { NS, Store, df, n } from '../../src/domain/rdf'
+import { Store, df, n } from '../../src/domain/rdf'
+import { NS } from '../../src/stamp-forming/namespaces'
 
 function recording() {
   const requests: { url: string; body: URLSearchParams }[] = []
@@ -35,8 +37,8 @@ describe('knowledge repository', () => {
       }),
       repo.datasetFacets(),
       repo.getDatasetContext('http://purl.org/for/vpd#aplus-37-37-kraft-3-ds'),
-      repo.listLaminates({ search: 'PA6' }),
-      repo.getLaminate('http://purl.org/for/laminate/aplus-37#it'),
+      new LaminateRepository(repo).listLaminates({ search: 'PA6' }),
+      new LaminateRepository(repo).getLaminate('http://purl.org/for/laminate/aplus-37#it'),
       repo.getEntityMetadata(run),
     ])
     expect(requests.length).toBeGreaterThan(10)

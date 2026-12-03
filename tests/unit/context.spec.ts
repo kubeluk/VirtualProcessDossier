@@ -1,22 +1,21 @@
 import { describe, expect, it } from 'vitest'
-import { BASE, NS, label, objects, typed, value } from '../../src/domain/rdf'
+import { label, objects, typed, value } from '../../src/domain/rdf'
+import { BASE, NS } from '../../src/stamp-forming/namespaces'
 import {
   datasetRun,
   datasetsOfStep,
-  gripperPositions,
   instanceFor,
   journalMeasurements,
   loggingStart,
   readDataset,
   relevantSlices,
   runData,
-  runLaminate,
   runStudy,
-  settingsForChannel,
-  settingsOf,
   timeline,
   workflowTree,
 } from '../../src/domain/model'
+import { gripperPositions, settingsForChannel, settingsOf } from '../../src/stamp-forming/settings'
+import { runLaminate } from '../../src/stamp-forming/laminate'
 import { dataGraph, exampleLaminate, exampleRun, kraft3, topTemperature } from '../helpers'
 
 // Expected answers: docs/competency-questions.md, run aplus-37.
