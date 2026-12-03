@@ -1,0 +1,64 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <http://purl.org/for/shape#> .
+@prefix for: <http://purl.org/for/terms#> .
+@prefix wild: <http://purl.org/wild/vocab#> .
+@prefix ssn: <http://www.w3.org/ns/ssn/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Rules for the terms we introduced (for:) that work for any process: for:hasRelevanceDuringActivity, for:Setting and
+# for:parameter. Use together with vpd-ap.ttl.
+
+## Sensors
+
+shape:RelevantStepOfSensor a sh:NodeShape ;
+    sh:targetClass sosa:Sensor ;
+    rdfs:label "Relevant step of a sensor"@en ;
+    rdfs:comment "CQ7, CQ8, CQ9: a sensor names at least one step in which its data matters. Several are allowed."@en ;
+    sh:property [
+        sh:path for:hasRelevanceDuringActivity ;
+        sh:minCount 1 ;
+        sh:node shape:Activity ;
+        sh:message "A sensor must name at least one activity in which its data matters, and that activity must pass shape:Activity."@en
+    ] .
+
+## Settings
+
+shape:Setting a sh:NodeShape ;
+    sh:targetClass for:Setting ;
+    rdfs:label "Setting"@en ;
+    sh:property [
+        sh:path for:parameter ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class ssn:Input ;
+        sh:message "A setting must be for exactly one parameter (ssn:Input)."@en
+    ] ;
+    sh:property [
+        sh:path [ sh:inversePath prov:used ] ;
+        sh:minCount 1 ;
+        sh:class wild:ActivityInstance ;
+        sh:message "A setting must be used by at least one step, and only by steps (wild:ActivityInstance)."@en
+    ] ;
+    # CQ10: where the value comes from.
+    sh:property [
+        sh:path prov:wasDerivedFrom ;
+        sh:minCount 1 ;
+        sh:message "A setting must name at least one source of its value."@en
+    ] .
+
+shape:ParameterIsInputOfStep a sh:NodeShape ;
+    sh:targetClass for:Setting ;
+    rdfs:label "Parameter is an input of the step"@en ;
+    rdfs:comment "CQ3, CQ7, CQ8: the parameter of a setting is an input of the activity whose instance used it. If several steps use the setting, one match is enough."@en ;
+    sh:message "The parameter is not an input of the step that used the setting."@en ;
+    sh:not [
+        a sh:PropertyShape ;
+        sh:path (
+            [ sh:inversePath prov:used ]
+            wild:activityInstanceOf
+            ssn:hasInput
+        ) ;
+        sh:disjoint for:parameter
+    ] .

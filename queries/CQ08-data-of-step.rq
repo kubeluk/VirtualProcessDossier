@@ -19,14 +19,15 @@ PREFIX geo: <http://www.opengis.net/ont/geosparql#>
 # CQ8: Which datasets describe step S of run R, cut to which window, and with which settings was S carried out?
 # Example: pressing of aplus-37.
 SELECT ?kind ?item ?from ?to ?value ?unit WHERE {
-  ?i wild:inWorkflowInstance <http://purl.org/for/workflow/instance/aplus-37#it> ; wild:activityInstanceOf ?step .
   VALUES ?step { activity:pressing }
-  { ?i prov:startedAtTime ?from ; prov:endedAtTime ?to .
+  { ?i wild:inWorkflowInstance <http://purl.org/for/workflow/instance/aplus-37#it> ; wild:activityInstanceOf ?step .
     ?s for:hasRelevanceDuringActivity ?step .
     ?obs sosa:madeBySensor ?s ; dcterms:isPartOf <http://purl.org/for/workflow/instance/aplus-37#it> ; sosa:hasResult ?item .
+    OPTIONAL { ?i prov:startedAtTime ?from ; prov:endedAtTime ?to }
     BIND("dataset" AS ?kind) }
   UNION
-  { ?i prov:used ?set . ?set for:parameter ?item .
+  { ?i wild:inWorkflowInstance <http://purl.org/for/workflow/instance/aplus-37#it> ; wild:activityInstanceOf ?step ;
+       prov:used ?set . ?set for:parameter ?item .
     OPTIONAL { ?set qudt:value ?n } OPTIONAL { ?set rdf:value ?t } OPTIONAL { ?set qudt:hasUnit ?unit }
     BIND(COALESCE(STR(?n), ?t) AS ?value) BIND("setting" AS ?kind) }
 } ORDER BY ?kind ?item

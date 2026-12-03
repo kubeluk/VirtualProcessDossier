@@ -1,4 +1,5 @@
-# Check: channel observations (result is a dataset) without a sensor, and sensors whose relevant activity has no timed instance in a run they observed.
+# Check: channel observations (result is a dataset) without a sensor, and sensors whose relevant activity has no instance in a run they observed.
+# Missing step times are allowed and not reported.
 # Journal measurements are made by the operator and have no sensor; they are not checked here.
 # Expected: no rows.
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -20,6 +21,6 @@ SELECT ?problem ?x WHERE {
     OPTIONAL { ?x sosa:madeBySensor ?s } FILTER(!BOUND(?s)) BIND("channel observation without sensor" AS ?problem) }
   UNION
   { ?o sosa:madeBySensor ?x ; dcterms:isPartOf ?run . ?x for:hasRelevanceDuringActivity ?a .
-    OPTIONAL { ?i wild:activityInstanceOf ?a ; wild:inWorkflowInstance ?run ; prov:startedAtTime ?t1 ; prov:endedAtTime ?t2 }
-    FILTER(!BOUND(?i)) BIND("no timed instance of the relevant activity" AS ?problem) }
+    OPTIONAL { ?i wild:activityInstanceOf ?a ; wild:inWorkflowInstance ?run }
+    FILTER(!BOUND(?i)) BIND("no instance of the relevant activity" AS ?problem) }
 }

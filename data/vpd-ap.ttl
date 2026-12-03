@@ -1,0 +1,244 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <http://purl.org/for/shape#> .
+@prefix wild: <http://purl.org/wild/vocab#> .
+@prefix ssn: <http://www.w3.org/ns/ssn/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# VPD application profile: the general idea of a process-oriented data catalog.
+# A dataset comes from an observation; the observation belongs to a run; a run follows a workflow, step by step.
+#
+# Only reused terms and only rules that hold for any process. Everything else is in:
+#   shapes-vocabulary.ttl      terms we introduced (for:), e.g. the step in which a sensor matters
+#   shapes-stamp-forming.ttl   rules for our stamp forming use case
+#   shapes.ttl, shapes-inframe.ttl   values of the stamp forming parameters, laminate and layup
+#
+# Missing context is allowed: without sh:minCount a connection may be absent (e.g. step times).
+# rdfs:comment names the competency questions (docs/competency-questions.md) that rely on a rule.
+
+## Process
+
+shape:WorkflowModel a sh:NodeShape ;
+    sh:targetClass wild:WorkflowModel ;
+    rdfs:label "Workflow Model"@en ;
+    sh:property [
+        sh:path wild:hasBehaviour ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:node shape:Activity ;
+        sh:message "A workflow must have exactly one top-level activity, and that activity must pass shape:Activity."@en
+    ] .
+
+shape:Activity a sh:NodeShape ;
+    rdfs:label "Activity"@en ;
+    sh:message "An activity must be exactly one of these: atomic, sequential or parallel."@en ;
+    sh:xone (
+        [ sh:class wild:AtomicActivity ]
+        [ sh:class wild:SequentialActivity ]
+        [ sh:class wild:ParallelActivity ]
+    ) ;
+    sh:property [
+        sh:path ssn:implementedBy ;
+        sh:maxCount 1 ;
+        sh:class ssn:System ;
+        sh:message "An activity can be implemented by at most one system (ssn:System)."@en
+    ] ;
+    # What can be set in an activity. Part of the idea, although no competency question depends on this check.
+    sh:property [
+        sh:path ssn:hasInput ;
+        sh:class ssn:Input ;
+        sh:message "Every input of an activity must be described as an input (ssn:Input)."@en
+    ] .
+
+## Run
+
+shape:WorkflowInstance a sh:NodeShape ;
+    sh:targetClass wild:WorkflowInstance ;
+    rdfs:label "Run"@en ;
+    sh:property [
+        sh:path wild:workflowInstanceOf ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class wild:WorkflowModel ;
+        sh:message "A run must follow exactly one workflow (wild:WorkflowModel)."@en
+    ] ;
+    sh:property [
+        sh:path wild:hasState ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( wild:uninitialized wild:initialized wild:active wild:done ) ;
+        sh:message "A run must have exactly one state: uninitialized, initialized, active or done."@en
+    ] .
+
+shape:ActivityInstance a sh:NodeShape ;
+    sh:targetClass wild:ActivityInstance ;
+    rdfs:label "Activity Instance"@en ;
+    sh:property [
+        sh:path wild:inWorkflowInstance ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class wild:WorkflowInstance ;
+        sh:message "A step must belong to exactly one run (wild:WorkflowInstance)."@en
+    ] ;
+    sh:property [
+        sh:path wild:activityInstanceOf ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:node shape:Activity ;
+        sh:message "A step must follow exactly one activity, and that activity must pass shape:Activity."@en
+    ] ;
+    sh:property [
+        sh:path prov:used ;
+        sh:class prov:Entity ;
+        sh:message "Everything a step used must be an entity (prov:Entity)."@en
+    ] ;
+    sh:property [
+        sh:path prov:startedAtTime ;
+        sh:maxCount 1 ;
+        sh:message "A step can have at most one start time."@en
+    ] ;
+    sh:property [
+        sh:path prov:endedAtTime ;
+        sh:maxCount 1 ;
+        sh:message "A step can have at most one end time."@en
+    ] .
+
+## Measurement setup
+
+shape:Sensor a sh:NodeShape ;
+    sh:targetClass sosa:Sensor ;
+    rdfs:label "Sensor"@en ;
+    sh:property [
+        sh:path sosa:isHostedBy ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class sosa:Platform ;
+        sh:message "A sensor must be hosted by exactly one platform (sosa:Platform)."@en
+    ] .
+    # What the sensor observes (sosa:observes) is checked in shape:ObservedPropertyOfSensor.
+
+## Data
+
+# Applies to observations made by a sensor. A use case may add other kinds of observations.
+shape:Observation a sh:NodeShape ;
+    sh:targetSubjectsOf sosa:madeBySensor ;
+    rdfs:label "Sensor observation"@en ;
+    sh:property [
+        sh:path sosa:madeBySensor ;
+        sh:maxCount 1 ;
+        sh:class sosa:Sensor ;
+        sh:message "A sensor observation must be made by only one sensor (sosa:Sensor)."@en
+    ] ;
+    sh:property [
+        sh:path sosa:observedProperty ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class sosa:ObservableProperty ;
+        sh:message "A sensor observation must observe exactly one property (sosa:ObservableProperty)."@en
+    ] ;
+    # A thing that is not described yet (no class) is allowed; a thing of another class is not.
+    sh:property [
+        sh:path sosa:hasFeatureOfInterest ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:or (
+            [ sh:class sosa:FeatureOfInterest ]
+            [ sh:property [ sh:path rdf:type ; sh:maxCount 0 ] ]
+        ) ;
+        sh:nodeKind sh:IRI ;
+        sh:message "A sensor observation must be about exactly one thing with an IRI. If the thing has a class, it must be a sosa:FeatureOfInterest."@en
+    ] ;
+    sh:property [
+        sh:path dcterms:isPartOf ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class wild:WorkflowInstance ;
+        sh:message "A sensor observation must belong to exactly one run (wild:WorkflowInstance)."@en
+    ] ;
+    sh:property [
+        sh:path sosa:hasResult ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class dcat:Dataset ;
+        sh:message "A sensor observation must have exactly one dataset as its result (dcat:Dataset)."@en
+    ] ;
+    sh:property [
+        sh:path [ sh:inversePath prov:wasGeneratedBy ] ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:equals sosa:hasResult ;
+        sh:message "Exactly one dataset must name the sensor observation as its origin, and it must be the result of that observation."@en
+    ] .
+
+shape:ResultDataset a sh:NodeShape ;
+    sh:targetClass dcat:Dataset , sosa:Result ;
+    sh:property [ 
+        sh:path prov:wasGeneratedBy ;
+        sh:maxCount 1 ;
+        sh:class sosa:Observation ;
+        sh:message "A dataset can be generated by at most one observation (sosa:Observation)."@en
+    ] ;
+    sh:property [ 
+        sh:path dcat:distribution ;
+        sh:maxCount 1 ;
+        sh:message "A dataset can have at most one distribution."@en
+    ] ;
+    sh:property [
+        sh:path dcat:mediaType ;
+        sh:maxCount 1 ;
+        sh:message "A dataset can have at most one media type."@en
+    ] .
+
+shape:Distribution a sh:NodeShape ;
+    sh:targetClass dcat:Distribution ;
+    sh:property [
+        sh:path dcat:downloadURL ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "A distribution can have at most one download URL, and it must be an IRI."@en
+    ] .
+
+## Relations
+#
+# The shapes above check each link on its own. These check that links fit together.
+# sh:not with sh:disjoint means: the two sets of values have at least one value in common.
+
+shape:ObservedPropertyOfSensor a sh:NodeShape ;
+    sh:targetSubjectsOf sosa:madeBySensor ;
+    rdfs:label "Observed property matches the sensor"@en ;
+    rdfs:comment "CQ6: an observation observes the property that its sensor observes."@en ;
+    sh:property [
+        sh:path ( sosa:madeBySensor sosa:observes ) ;
+        sh:equals sosa:observedProperty ;
+        sh:message "The observed property is not the one its sensor observes."@en
+    ] .
+
+shape:StartNotAfterEnd a sh:NodeShape ;
+    sh:targetSubjectsOf prov:startedAtTime ;
+    rdfs:label "Start is not after end"@en ;
+    rdfs:comment "CQ2, CQ7, CQ8: time windows do not end before they start. A missing end is allowed."@en ;
+    sh:property [
+        sh:path prov:startedAtTime ;
+        sh:lessThanOrEquals prov:endedAtTime ;
+        sh:message "The start is after the end."@en
+    ] .
+
+shape:StepInWorkflowOfRun a sh:NodeShape ;
+    sh:targetClass wild:ActivityInstance ;
+    rdfs:label "Step belongs to the workflow of its run"@en ;
+    rdfs:comment "CQ2: the activity of a step is part of the workflow that the run follows. Exact because a step has one activity."@en ;
+    sh:message "The activity is not part of the workflow of the run."@en ;
+    sh:not [
+        a sh:PropertyShape ;
+        sh:path (
+            wild:inWorkflowInstance
+            wild:workflowInstanceOf
+            wild:hasBehaviour
+            [ sh:zeroOrMorePath wild:hasChildActivity ]
+        ) ;
+        sh:disjoint wild:activityInstanceOf
+    ] .
