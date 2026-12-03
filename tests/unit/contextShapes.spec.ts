@@ -143,6 +143,21 @@ describe('context shapes', () => {
     }
   })
 
+  it('check the values of every parameter with exactly one rule', () => {
+    const parameters = graph.getSubjects(n(NS.rdf + 'type'), n(NS.ssn + 'Input'), null)
+    expect(parameters.length).toBeGreaterThan(0)
+    for (const parameter of parameters)
+      expect(
+        graph.countQuads(null, n(NS.sh + 'targetNode'), parameter, null),
+        parameter.value,
+      ).toBe(1)
+    for (const parameter of graph.getObjects(null, n(NS.sh + 'targetNode'), null))
+      expect(
+        graph.countQuads(parameter, n(NS.rdf + 'type'), n(NS.ssn + 'Input'), null),
+        parameter.value,
+      ).toBe(1)
+  })
+
   it('accept the demo data with VPD-AP alone', async () => {
     expect((await validateGraph(graph, vpdAp)).messages).toEqual([])
   })

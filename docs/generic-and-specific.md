@@ -131,7 +131,7 @@ These files use the generic terms, but what they describe belongs to our process
 | `stamp-forming/inputs.ttl`, `stamp-forming/ict/inputs-ict.ttl`, `stamp-forming/fofa/inputs-inframe.ttl` | Press force, holding time, gripper tension, camera pose, … | Stamp forming and plant |
 | `stamp-forming/properties.ttl` | Cavity pressure, gripper force, laminate surface temperature, … | Stamp forming |
 | `stamp-forming/reference-points.ttl` | The four sides of a gripper frame | Gripper frames |
-| `stamp-forming/stamp-forming-shapes.ttl`, `stamp-forming/ict/ict-shapes.ttl`, `stamp-forming/fofa/fofa-shapes.ttl` | Rules for the use case; value rules per parameter; laminate rules; gripper URIs of the ICT frame | Stamp forming and plant |
+| `stamp-forming/stamp-forming-shapes.ttl`, `stamp-forming/ict/ict-shapes.ttl`, `stamp-forming/fofa/fofa-shapes.ttl` | Rules for the use case; value rules per kind of value; laminate rules; gripper URIs of the ICT frame | Stamp forming and plant |
 | `demo-runs/` | Runs, setting values, laminates, datasets | Single runs |
 
 Also specific: values in `dcterms:source` (journal cells such as `aktuell!AD87`, PLC file paths) and channel names in
