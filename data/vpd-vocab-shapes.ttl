@@ -8,7 +8,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
 # Rules for the terms we introduced (for:) that work for any process: for:hasRelevanceDuringActivity, for:Setting and
-# for:parameter. Use together with vpd-ap.ttl.
+# for:parameter. Use together with vpd-ap-shapes.ttl.
 
 ## Sensors
 

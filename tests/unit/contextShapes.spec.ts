@@ -106,11 +106,11 @@ describe('context shapes', () => {
   let shapes: Store
   beforeAll(async () => {
     graph = await dataGraph()
-    profile = await readShapes('vpd-ap.ttl')
+    profile = await readShapes('vpd-ap-shapes.ttl')
     shapes = merge(
       profile,
-      await readShapes('shapes-vocabulary.ttl'),
-      await readShapes('shapes-stamp-forming.ttl'),
+      await readShapes('vpd-vocab-shapes.ttl'),
+      await readShapes('vpd-for-shapes.ttl'),
     )
   })
 

@@ -10,7 +10,7 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-# Rules for the stamp forming use case. Use together with vpd-ap.ttl and shapes-vocabulary.ttl.
+# Rules for the stamp forming use case. Use together with vpd-ap-shapes.ttl and vpd-vocab-shapes.ttl.
 # The values of the parameters and the structure of the laminate are checked in shapes.ttl and shapes-inframe.ttl.
 
 ## Settings and laminates
@@ -50,7 +50,7 @@ shape:DatasetInSeriesOfRun a sh:NodeShape ;
 
 ## Values noted by hand
 
-# An observation made by a sensor is checked in vpd-ap.ttl (shape:Observation). Any other observation either follows the
+# An observation made by a sensor is checked in vpd-ap-shapes.ttl (shape:Observation). Any other observation either follows the
 # same rules (its result is a dataset) or is one value that somebody noted by hand. Such a value can be about a thing, a
 # step or a run. A thing that is not described yet (no class) is allowed.
 # Keep the sensor case first: otherwise our SHACL engine hides the messages of shape:Observation.

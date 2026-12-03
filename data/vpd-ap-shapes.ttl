@@ -13,8 +13,8 @@
 # A dataset comes from an observation; the observation belongs to a run; a run follows a workflow, step by step.
 #
 # Only reused terms and only rules that hold for any process. Everything else is in:
-#   shapes-vocabulary.ttl      terms we introduced (for:), e.g. the step in which a sensor matters
-#   shapes-stamp-forming.ttl   rules for our stamp forming use case
+#   vpd-vocab-shapes.ttl        terms we introduced (for:), e.g. the step in which a sensor matters
+#   vpd-for-shapes.ttl          rules for our stamp forming use case
 #   shapes.ttl, shapes-inframe.ttl   values of the stamp forming parameters, laminate and layup
 #
 # Missing context is allowed: without sh:minCount a connection may be absent (e.g. step times).
