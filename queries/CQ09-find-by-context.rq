@@ -9,10 +9,10 @@ PREFIX ssn: <http://www.w3.org/ns/ssn/>
 PREFIX qudt: <http://qudt.org/schema/qudt/>
 PREFIX wild: <http://purl.org/wild/vocab#>
 PREFIX for: <http://purl.org/for/terms#>
-PREFIX vpd: <http://purl.org/for/vpd#>
+PREFIX vpd: <http://purl.org/vpd/terms#>
+PREFIX dossier: <http://purl.org/for/vpd#>
 PREFIX activity: <http://purl.org/for/activity#>
 PREFIX param: <http://purl.org/for/param#>
-PREFIX parameter: <http://purl.org/for/parameter#>
 PREFIX property: <http://purl.org/for/property#>
 PREFIX quantitykind: <http://qudt.org/vocab/quantitykind/>
 PREFIX geo: <http://www.opengis.net/ont/geosparql#>
@@ -21,12 +21,12 @@ PREFIX geo: <http://www.opengis.net/ont/geosparql#>
 SELECT DISTINCT ?ds ?property ?trial ?panel ?layup WHERE {
   ?obs sosa:hasResult ?ds ; sosa:madeBySensor ?s ; sosa:observedProperty ?property ; dcterms:isPartOf ?run .
   ?ds qudt:hasQuantityKind quantitykind:Temperature .
-  ?s for:hasRelevanceDuringActivity ?a .
+  ?s vpd:hasRelevanceDuringActivity ?a .
   ?i wild:inWorkflowInstance ?run ; wild:activityInstanceOf ?a ; prov:used ?set .
-  ?set for:parameter param:targetLaminateTemperatureTop ; qudt:value 280 .
+  ?set vpd:parameter param:targetLaminateTemperatureTop ; qudt:value 280 .
   ?load wild:inWorkflowInstance ?run ; prov:used ?lam .
   ?lam a for:Laminate ; dcterms:identifier ?panel ; prov:wasDerivedFrom ?l .
-  ?l a for:Layup ; rdfs:label ?layup ; parameter:tapeStack/rdf:rest*/rdf:first ?tape .
-  ?tape parameter:hasFiberMassFraction/qudt:value ?ff . FILTER(?ff = 0)
+  ?l a for:Layup ; rdfs:label ?layup ; for:tapeStack/rdf:rest*/rdf:first ?tape .
+  ?tape for:hasFiberMassFraction/qudt:value ?ff . FILTER(?ff = 0)
   ?run dcterms:identifier ?trial .
 } ORDER BY ?ds

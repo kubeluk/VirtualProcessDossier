@@ -1,6 +1,7 @@
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix shape: <http://purl.org/for/shape#> .
 @prefix for: <http://purl.org/for/terms#> .
+@prefix vpd: <http://purl.org/vpd/terms#> .
 @prefix param: <http://purl.org/for/param#> .
 @prefix qudt: <http://qudt.org/schema/qudt/> .
 @prefix unit: <http://qudt.org/vocab/unit/> .
@@ -15,94 +16,94 @@
 
 ## Value Shapes of the FoFa Parameters
 
-# As in shapes.ttl: shape:X targets param:X and requires every setting that points to it (^for:parameter)
+# As in shapes.ttl: shape:X targets param:X and requires every setting that points to it (^vpd:parameter)
 # to conform to shape:XValue. Reused journal parameters keep their shapes in shapes.ttl.
 
 shape:ovenTemperatureSetpoint a sh:NodeShape ;
     sh:targetNode param:ovenTemperatureSetpoint ;
-    sh:property [ sh:path [ sh:inversePath for:parameter ] ; sh:node shape:ovenTemperatureSetpointValue ] .
+    sh:property [ sh:path [ sh:inversePath vpd:parameter ] ; sh:node shape:ovenTemperatureSetpointValue ] .
 
 shape:ovenTemperatureSetpointValue a sh:NodeShape ;
     rdfs:label "Value of Oven temperature setpoint"@en ;
     rdfs:comment "One setting of param:ovenTemperatureSetpoint: a number in DEG_C."@en ;
-    sh:class for:Setting ;
-    sh:property [ sh:path for:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:ovenTemperatureSetpoint ] ;
+    sh:class vpd:Setting ;
+    sh:property [ sh:path vpd:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:ovenTemperatureSetpoint ] ;
     sh:property [ sh:path qudt:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
     sh:property [ sh:path qudt:hasUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:DEG_C ] ;
     sh:property [ sh:path qudt:hasQuantityKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue quantitykind:Temperature ] .
 
 shape:temperatureTolerance a sh:NodeShape ;
     sh:targetNode param:temperatureTolerance ;
-    sh:property [ sh:path [ sh:inversePath for:parameter ] ; sh:node shape:temperatureToleranceValue ] .
+    sh:property [ sh:path [ sh:inversePath vpd:parameter ] ; sh:node shape:temperatureToleranceValue ] .
 
 shape:temperatureToleranceValue a sh:NodeShape ;
     rdfs:label "Value of Temperature tolerance"@en ;
     rdfs:comment "One setting of param:temperatureTolerance: a number in K."@en ;
-    sh:class for:Setting ;
-    sh:property [ sh:path for:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:temperatureTolerance ] ;
+    sh:class vpd:Setting ;
+    sh:property [ sh:path vpd:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:temperatureTolerance ] ;
     sh:property [ sh:path qudt:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
     sh:property [ sh:path qudt:hasUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:K ] ;
     sh:property [ sh:path qudt:hasQuantityKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue quantitykind:Temperature ] .
 
 shape:temperatureStableTime a sh:NodeShape ;
     sh:targetNode param:temperatureStableTime ;
-    sh:property [ sh:path [ sh:inversePath for:parameter ] ; sh:node shape:temperatureStableTimeValue ] .
+    sh:property [ sh:path [ sh:inversePath vpd:parameter ] ; sh:node shape:temperatureStableTimeValue ] .
 
 shape:temperatureStableTimeValue a sh:NodeShape ;
     rdfs:label "Value of Temperature stable time"@en ;
     rdfs:comment "One setting of param:temperatureStableTime: a number in SEC."@en ;
-    sh:class for:Setting ;
-    sh:property [ sh:path for:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:temperatureStableTime ] ;
+    sh:class vpd:Setting ;
+    sh:property [ sh:path vpd:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:temperatureStableTime ] ;
     sh:property [ sh:path qudt:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
     sh:property [ sh:path qudt:hasUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:SEC ] ;
     sh:property [ sh:path qudt:hasQuantityKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue quantitykind:Time ] .
 
 shape:pressProgram a sh:NodeShape ;
     sh:targetNode param:pressProgram ;
-    sh:property [ sh:path [ sh:inversePath for:parameter ] ; sh:node shape:pressProgramValue ] .
+    sh:property [ sh:path [ sh:inversePath vpd:parameter ] ; sh:node shape:pressProgramValue ] .
 
 shape:pressProgramValue a sh:NodeShape ;
     rdfs:label "Value of Press program"@en ;
     rdfs:comment "One setting of param:pressProgram: a number."@en ;
-    sh:class for:Setting ;
-    sh:property [ sh:path for:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:pressProgram ] ;
+    sh:class vpd:Setting ;
+    sh:property [ sh:path vpd:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:pressProgram ] ;
     sh:property [ sh:path qudt:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
     sh:property [ sh:path qudt:hasUnit ; sh:maxCount 0 ] .
 
 shape:gripperTensionHold a sh:NodeShape ;
     sh:targetNode param:gripperTensionHold ;
-    sh:property [ sh:path [ sh:inversePath for:parameter ] ; sh:node shape:gripperTensionHoldValue ] .
+    sh:property [ sh:path [ sh:inversePath vpd:parameter ] ; sh:node shape:gripperTensionHoldValue ] .
 
 shape:gripperTensionHoldValue a sh:NodeShape ;
     rdfs:label "Value of Gripper tension while holding"@en ;
     rdfs:comment "One setting of param:gripperTensionHold: a number."@en ;
-    sh:class for:Setting ;
-    sh:property [ sh:path for:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:gripperTensionHold ] ;
+    sh:class vpd:Setting ;
+    sh:property [ sh:path vpd:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:gripperTensionHold ] ;
     sh:property [ sh:path qudt:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
     sh:property [ sh:path qudt:hasUnit ; sh:maxCount 0 ] .
 
 shape:targetStationPosition a sh:NodeShape ;
     sh:targetNode param:targetStationPosition ;
-    sh:property [ sh:path [ sh:inversePath for:parameter ] ; sh:node shape:targetStationPositionValue ] .
+    sh:property [ sh:path [ sh:inversePath vpd:parameter ] ; sh:node shape:targetStationPositionValue ] .
 
 shape:targetStationPositionValue a sh:NodeShape ;
     rdfs:label "Value of Target station position"@en ;
     rdfs:comment "One setting of param:targetStationPosition: a number in MilliM."@en ;
-    sh:class for:Setting ;
-    sh:property [ sh:path for:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:targetStationPosition ] ;
+    sh:class vpd:Setting ;
+    sh:property [ sh:path vpd:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:targetStationPosition ] ;
     sh:property [ sh:path qudt:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
     sh:property [ sh:path qudt:hasUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:MilliM ] ;
     sh:property [ sh:path qudt:hasQuantityKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue quantitykind:Length ] .
 
 shape:gripperInwardPosition a sh:NodeShape ;
     sh:targetNode param:gripperInwardPosition ;
-    sh:property [ sh:path [ sh:inversePath for:parameter ] ; sh:node shape:gripperInwardPositionValue ] .
+    sh:property [ sh:path [ sh:inversePath vpd:parameter ] ; sh:node shape:gripperInwardPositionValue ] .
 
 shape:gripperInwardPositionValue a sh:NodeShape ;
     rdfs:label "Value of Gripper inward position"@en ;
     rdfs:comment "One setting of param:gripperInwardPosition: a number in MilliM for one gripper (for:gripper)."@en ;
-    sh:class for:Setting ;
-    sh:property [ sh:path for:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:gripperInwardPosition ] ;
+    sh:class vpd:Setting ;
+    sh:property [ sh:path vpd:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:gripperInwardPosition ] ;
     sh:property [ sh:path for:gripper ; sh:minCount 1 ; sh:maxCount 1 ] ;
     sh:property [ sh:path qudt:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
     sh:property [ sh:path qudt:hasUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:MilliM ] ;
@@ -110,26 +111,26 @@ shape:gripperInwardPositionValue a sh:NodeShape ;
 
 shape:pressProfile a sh:NodeShape ;
     sh:targetNode param:pressProfile ;
-    sh:property [ sh:path [ sh:inversePath for:parameter ] ; sh:node shape:pressProfileValue ] .
+    sh:property [ sh:path [ sh:inversePath vpd:parameter ] ; sh:node shape:pressProfileValue ] .
 
 shape:pressProfileValue a sh:NodeShape ;
     rdfs:label "Value of Press profile"@en ;
     rdfs:comment "One setting of param:pressProfile: a raw string and a list of profile points (shape:ProfilePoint in shapes.ttl)."@en ;
-    sh:class for:Setting ;
-    sh:property [ sh:path for:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:pressProfile ] ;
+    sh:class vpd:Setting ;
+    sh:property [ sh:path vpd:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:pressProfile ] ;
     sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
     sh:property [ sh:path for:profile ; sh:minCount 1 ; sh:maxCount 1 ] ;
     sh:property [ sh:path ( for:profile [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ; sh:minCount 1 ; sh:node shape:ProfilePoint ] .
 
 shape:cameraPose a sh:NodeShape ;
     sh:targetNode param:cameraPose ;
-    sh:property [ sh:path [ sh:inversePath for:parameter ] ; sh:node shape:cameraPoseValue ] .
+    sh:property [ sh:path [ sh:inversePath vpd:parameter ] ; sh:node shape:cameraPoseValue ] .
 
 shape:cameraPoseValue a sh:NodeShape ;
     rdfs:label "Value of Camera pose"@en ;
     rdfs:comment "One setting of param:cameraPose: a text."@en ;
-    sh:class for:Setting ;
-    sh:property [ sh:path for:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:cameraPose ] ;
+    sh:class vpd:Setting ;
+    sh:property [ sh:path vpd:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:cameraPose ] ;
     sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
     sh:property [ sh:path qudt:value ; sh:maxCount 0 ] .
 

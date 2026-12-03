@@ -71,7 +71,7 @@ const roots = computed(() => {
     .map((s) => build(s))
 })
 const relevance = (sensor: string) =>
-  objects(g.value, sensor, NS.for + 'hasRelevanceDuringActivity').map((t) => t.value)
+  objects(g.value, sensor, NS.vpd + 'hasRelevanceDuringActivity').map((t) => t.value)
 const implemented = computed(() =>
   uri.value ? subjects(g.value, NS.ssn + 'implementedBy', uri.value).map((t) => t.value) : [],
 )

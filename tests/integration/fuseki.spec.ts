@@ -73,7 +73,7 @@ describe('competency questions against Fuseki', () => {
     const study = await repo.listRuns({ study: example.study })
     expect(study.items.map((r) => r.uri)).toEqual([exampleRun])
     expect((await repo.listRuns({ laminate: exampleLaminate })).total).toBe(1)
-    expect((await repo.listRuns({ source: NS.vpd + 'journal-2026-01' })).total).toBe(1)
+    expect((await repo.listRuns({ source: NS.dossier + 'journal-2026-01' })).total).toBe(1)
   })
 
   it('CQ2–CQ4: the run context holds steps, settings and the laminate', async () => {
@@ -127,7 +127,7 @@ describe('competency questions against Fuseki', () => {
     const [context] = settingsForChannel(g, run, channel)
     expect(Math.round(context!.slice.from * 100) / 100).toBe(7.52)
     expect(context!.settings.filter((s) => s.gripper).map((s) => s.value)).toEqual(['110'])
-    // A single distribution per dataset: blank nodes are not duplicated across responses.
+    // This dataset has one distribution: blank nodes are not duplicated across responses.
     expect(g.getQuads(kraft3, NS.dcat + 'distribution', null, null)).toHaveLength(1)
   })
 

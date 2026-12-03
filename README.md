@@ -17,7 +17,7 @@ docker compose up --build
 - UI: http://localhost:8080
 - Fuseki: http://localhost:3030 (development credentials: admin / admin)
 
-On an empty store, the seed service validates every Turtle file below `data/` against the SHACL shapes in `data/` (`shapes.ttl`, `shapes-inframe.ttl`) and loads them in one request, keeping their identities, values and URLs. That covers the shared models plus every run folder in `data/demo-runs/`. Seeding generates no extra records.
+On an empty store, the seed service validates every Turtle file below `data/` against the SHACL shapes in `data/` (`*shapes*.ttl`, in any folder) and loads them in one request, keeping their identities, values and URLs. That covers the shared models plus every run folder in `data/demo-runs/`. Seeding generates no extra records.
 
 A nonempty store is never changed: the seed does not migrate or replace existing records. To explicitly reset this project's development data:
 
@@ -150,13 +150,25 @@ Browser testing is left to the user. See [the manual checks](docs/ui-verificatio
 
 ## Model and implementation
 
-The authoritative model is in [data](data): `workflow*.ttl` (process models), `inputs.ttl` (parameters per activity), `properties.ttl`, `systems.ttl` (machines and sensors with `for:hasRelevanceDuringActivity`), `reference-points.ttl`, `vocabulary.ttl`, `shapes.ttl`, and one folder per run in `data/demo-runs/`. The FoFa in-frame demonstrator adds its own `inputs-inframe.ttl`, `systems-inframe.ttl` and `shapes-inframe.ttl`; its runs come from PLC uploads instead of the journal. The SPARQL queries for the competency questions are in [queries](queries) (`queries/run.sh`).
+The authoritative model is in [data](data):
 
+| Path in `data/` | Content |
+| --- | --- |
+| `profiles.ttl`, `catalog.ttl` | The application profiles and their files; the profile our catalog follows |
+| `vpd-ap/` | Minimal and for any process: `vpd-ap-shapes.ttl` and `vpd-vocab-shapes.ttl` (rules), `vocabulary.ttl` |
+| `stamp-forming/` | Shared by both plants: `inputs.ttl` and `shapes.ttl` (shared parameters and their rules), `shapes-laminate.ttl` and `vpd-for-shapes.ttl` (rules), `vocabulary-stamp-forming.ttl`, `properties.ttl`, `reference-points.ttl` |
+| `stamp-forming/ict/` | ICT line: `workflow-ict.ttl` (process model), `systems.ttl` (machines and sensors with `vpd:hasRelevanceDuringActivity`), `inputs-ict.ttl` and `shapes-ict.ttl` (its parameters and their rules) |
+| `stamp-forming/fofa/` | FoFa in-frame demonstrator: `workflow.ttl`, `systems-inframe.ttl`, `inputs-inframe.ttl`, `shapes-inframe.ttl`; its runs come from PLC uploads instead of the journal |
+| `demo-runs/` | One folder per run, plus the demo journal |
+
+The SPARQL queries for the competency questions are in [queries](queries) (`queries/run.sh`).
+
+- Our own terms have two prefixes: `vpd:` (`http://purl.org/vpd/terms#`) for the few terms a process-aware data catalog needs, and `for:` (`http://purl.org/for/terms#`) for stamp forming. `dossier:` (`http://purl.org/for/vpd#`) names the catalog, datasets and sources.
 - A run is a `wild:WorkflowInstance` with trial (`dcterms:identifier`), date, study (`dcterms:isPartOf` a `prov:Plan`, part of a campaign) and the journal or PLC upload it was derived from.
-- The laminate is what the `activity:load` instance `prov:used`. Laminates follow the laminate pattern (`parameter:` = `http://purl.org/for/parameter#`); needle points have `for:x`/`for:y` relative to `laminate:origin`.
-- Settings are `for:Setting` resources used by the activity instance they apply to (`prov:used`), with `for:parameter` (`param:` = `http://purl.org/for/param#`), a value and unit, or an ordered `for:profile`. Per-gripper settings name `for:gripper` and `for:referencePoint`.
+- The laminate is what the `activity:load` instance `prov:used`. Laminates use `for:` terms; needle points have `for:x`/`for:y` relative to `laminate:origin`.
+- Settings are `vpd:Setting` resources used by the activity instance they apply to (`prov:used`), with `vpd:parameter` (`param:` = `http://purl.org/for/param#`), a value and unit, or an ordered `for:profile`. Per-gripper settings name `for:gripper` and `for:referencePoint`.
 - Step times are `prov:startedAtTime`/`prov:endedAtTime` on activity instances. The UI shows them in seconds from the start of logging and never fills missing times.
-- A channel dataset is `sosa:hasResult` of an observation `dcterms:isPartOf` the run, `sosa:madeBySensor` a sensor. The sensor's `for:hasRelevanceDuringActivity` gives the step whose window is of interest; the slice is computed from that step's times in the same run, never stored.
+- A channel dataset is `sosa:hasResult` of an observation `dcterms:isPartOf` the run, `sosa:madeBySensor` a sensor. The sensor's `vpd:hasRelevanceDuringActivity` gives the step whose window is of interest; the slice is computed from that step's times in the same run, never stored.
 - Provenance follows `prov:wasDerivedFrom`/`prov:hadPrimarySource` to datasets with `dcat:distribution/dcat:downloadURL`, and `dcterms:source` names journal cells.
 
 Source layout:

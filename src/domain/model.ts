@@ -169,7 +169,7 @@ export function readSetting(g: Store, setting: Term | string): Setting {
   } catch {
     // A malformed list stays visible through the raw value and the metadata view.
   }
-  const parameter = value(g, setting, NS.for + 'parameter')
+  const parameter = value(g, setting, NS.vpd + 'parameter')
   return {
     uri: typeof setting === 'string' ? setting : setting.value,
     parameter,
@@ -192,7 +192,7 @@ function compareSettings(a: Setting, b: Setting) {
 export function settingsOf(g: Store, instance: Term | string | undefined): Setting[] {
   if (!instance) return []
   return objects(g, instance, NS.prov + 'used')
-    .filter((t) => isType(g, t, NS.for + 'Setting') || !!object(g, t, NS.for + 'parameter'))
+    .filter((t) => isType(g, t, NS.vpd + 'Setting') || !!object(g, t, NS.vpd + 'parameter'))
     .map((t) => readSetting(g, t))
     .sort(compareSettings)
 }
@@ -251,13 +251,13 @@ export function downloads(g: Store, entity: Term | string | undefined): string[]
     ),
   ]
 }
+/** The formats of all distributions, e.g. "text/csv, text/plain". */
 export function mediaType(g: Store, entity: Term | string | undefined): string {
   if (!entity) return ''
-  return (
-    objects(g, entity, NS.dcat + 'distribution')
-      .map((d) => value(g, d, NS.dcat + 'mediaType'))
-      .find(Boolean) || ''
+  const types = objects(g, entity, NS.dcat + 'distribution').flatMap((d) =>
+    objects(g, d, NS.dcat + 'mediaType').map((t) => t.value),
   )
+  return [...new Set(types)].sort().join(', ')
 }
 export function readDataset(g: Store, dataset: Term | string): Channel {
   const observation =
@@ -284,7 +284,7 @@ export function readDataset(g: Store, dataset: Term | string): Channel {
     downloads: downloads(g, dataset),
     series: value(g, dataset, NS.dcat + 'inSeries'),
     activities: sensor
-      ? objects(g, sensor, NS.for + 'hasRelevanceDuringActivity').map((t) => t.value)
+      ? objects(g, sensor, NS.vpd + 'hasRelevanceDuringActivity').map((t) => t.value)
       : [],
   }
 }

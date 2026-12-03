@@ -4,13 +4,13 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix ssn: <http://www.w3.org/ns/ssn/> .
 @prefix sosa: <http://www.w3.org/ns/sosa/> .
-@prefix for: <http://purl.org/for/terms#> .
+@prefix vpd: <http://purl.org/vpd/terms#> .
 @prefix activity: <http://purl.org/for/activity#> .
 @prefix property: <http://purl.org/for/property#> .
 
 # Measurement setup of the ICT stamp forming line: machines, grippers and the sensors behind the logged channels.
 # Sensors are not workflow activities. Each says where it sits (sosa:isHostedBy), what it observes (sosa:observes)
-# and during which workflow activity its readings are the ones of interest (for:hasRelevanceDuringActivity): the
+# and during which workflow activity its readings are the ones of interest (vpd:hasRelevanceDuringActivity): the
 # slice between prov:startedAtTime and prov:endedAtTime of that activity's instance in a run.
 # See docs/observation-context.md. Generated from campaigns/sensor-data/channel-mapping.csv; don't hand-edit inside the markers.
 
@@ -76,77 +76,77 @@
     dcterms:identifier "P Kav [bar]" ;
     sosa:isHostedBy <system/press/1#it> ;
     sosa:observes property:cavityPressure ;
-    for:hasRelevanceDuringActivity activity:pressing .
+    vpd:hasRelevanceDuringActivity activity:pressing .
 
 <system/press/1#wsez> a sosa:Sensor ;
     rdfs:label "Press position WSEZ" ;
     dcterms:identifier "WSEZ [mm]" ;
     sosa:isHostedBy <system/press/1#it> ;
     sosa:observes property:pressPosition ;
-    for:hasRelevanceDuringActivity activity:pressing .
+    vpd:hasRelevanceDuringActivity activity:pressing .
 
 <system/press/1#wsp> a sosa:Sensor ;
     rdfs:label "Press position WSP" ;
     dcterms:identifier "WSP [mm]" ;
     sosa:isHostedBy <system/press/1#it> ;
     sosa:observes property:pressPosition ;
-    for:hasRelevanceDuringActivity activity:pressing .
+    vpd:hasRelevanceDuringActivity activity:pressing .
 
 <system/press/1#sp-1> a sosa:Sensor ;
     rdfs:label "Press position SP 1" ;
     dcterms:identifier "SP 1 [mm]" ;
     sosa:isHostedBy <system/press/1#it> ;
     sosa:observes property:pressPosition ;
-    for:hasRelevanceDuringActivity activity:pressing .
+    vpd:hasRelevanceDuringActivity activity:pressing .
 
 <system/press/1#sp-2> a sosa:Sensor ;
     rdfs:label "Press position SP 2" ;
     dcterms:identifier "SP 2 [mm]" ;
     sosa:isHostedBy <system/press/1#it> ;
     sosa:observes property:pressPosition ;
-    for:hasRelevanceDuringActivity activity:pressing .
+    vpd:hasRelevanceDuringActivity activity:pressing .
 
 <system/press/1#sp-3> a sosa:Sensor ;
     rdfs:label "Press position SP 3" ;
     dcterms:identifier "SP 3 [mm]" ;
     sosa:isHostedBy <system/press/1#it> ;
     sosa:observes property:pressPosition ;
-    for:hasRelevanceDuringActivity activity:pressing .
+    vpd:hasRelevanceDuringActivity activity:pressing .
 
 <system/press/1#sp-4> a sosa:Sensor ;
     rdfs:label "Press position SP 4" ;
     dcterms:identifier "SP 4 [mm]" ;
     sosa:isHostedBy <system/press/1#it> ;
     sosa:observes property:pressPosition ;
-    for:hasRelevanceDuringActivity activity:pressing .
+    vpd:hasRelevanceDuringActivity activity:pressing .
 
 <system/press/1#f-netto> a sosa:Sensor ;
     rdfs:label "Press net force" ;
     dcterms:identifier "F Netto [kN]" ;
     sosa:isHostedBy <system/press/1#it> ;
     sosa:observes property:pressForce ;
-    for:hasRelevanceDuringActivity activity:pressing .
+    vpd:hasRelevanceDuringActivity activity:pressing .
 
 <system/press/1#f-pll> a sosa:Sensor ;
     rdfs:label "Press force PLL" ;
     dcterms:identifier "F PLL [kN]" ;
     sosa:isHostedBy <system/press/1#it> ;
     sosa:observes property:pressForce ;
-    for:hasRelevanceDuringActivity activity:pressing .
+    vpd:hasRelevanceDuringActivity activity:pressing .
 
 <system/press/1#f-az> a sosa:Sensor ;
     rdfs:label "Press force AZ" ;
     dcterms:identifier "F AZ [kN]" ;
     sosa:isHostedBy <system/press/1#it> ;
     sosa:observes property:pressForce ;
-    for:hasRelevanceDuringActivity activity:pressing .
+    vpd:hasRelevanceDuringActivity activity:pressing .
 
 <system/press/1#sez> a sosa:Sensor ;
     rdfs:label "Press position SEZ" ;
     dcterms:identifier "SEZ [mm]" ;
     sosa:isHostedBy <system/press/1#it> ;
     sosa:observes property:pressPosition ;
-    for:hasRelevanceDuringActivity activity:pressing .
+    vpd:hasRelevanceDuringActivity activity:pressing .
 
 <system/oven/1#t-o> a sosa:Sensor ;
     rdfs:label "Laminate top surface temperature sensor" ;
@@ -154,7 +154,7 @@
     dcterms:identifier "T O [°C]" ;
     sosa:isHostedBy <system/oven/1#it> ;
     sosa:observes property:laminateTopSurfaceTemperature ;
-    for:hasRelevanceDuringActivity activity:heating .
+    vpd:hasRelevanceDuringActivity activity:heating .
 
 <system/oven/1#t-u> a sosa:Sensor ;
     rdfs:label "Laminate bottom surface temperature sensor" ;
@@ -162,7 +162,7 @@
     dcterms:identifier "T U [°C]" ;
     sosa:isHostedBy <system/oven/1#it> ;
     sosa:observes property:laminateBottomSurfaceTemperature ;
-    for:hasRelevanceDuringActivity activity:heating .
+    vpd:hasRelevanceDuringActivity activity:heating .
 
 <system/oven/1#zone-1> a sosa:Sensor ;
     rdfs:label "Heating zone 1 power output" ;
@@ -170,7 +170,7 @@
     dcterms:identifier "Zone 1 [%]" ;
     sosa:isHostedBy <system/oven/1#it> ;
     sosa:observes property:heaterPowerOutput ;
-    for:hasRelevanceDuringActivity activity:heating .
+    vpd:hasRelevanceDuringActivity activity:heating .
 
 <system/oven/1#zone-2> a sosa:Sensor ;
     rdfs:label "Heating zone 2 power output" ;
@@ -178,7 +178,7 @@
     dcterms:identifier "Zone 2 [%]" ;
     sosa:isHostedBy <system/oven/1#it> ;
     sosa:observes property:heaterPowerOutput ;
-    for:hasRelevanceDuringActivity activity:heating .
+    vpd:hasRelevanceDuringActivity activity:heating .
 
 <system/oven/1#zone-3> a sosa:Sensor ;
     rdfs:label "Heating zone 3 power output" ;
@@ -186,7 +186,7 @@
     dcterms:identifier "Zone 3 [%]" ;
     sosa:isHostedBy <system/oven/1#it> ;
     sosa:observes property:heaterPowerOutput ;
-    for:hasRelevanceDuringActivity activity:heating .
+    vpd:hasRelevanceDuringActivity activity:heating .
 
 <system/oven/1#zone-4> a sosa:Sensor ;
     rdfs:label "Heating zone 4 power output" ;
@@ -194,7 +194,7 @@
     dcterms:identifier "Zone 4 [%]" ;
     sosa:isHostedBy <system/oven/1#it> ;
     sosa:observes property:heaterPowerOutput ;
-    for:hasRelevanceDuringActivity activity:heating .
+    vpd:hasRelevanceDuringActivity activity:heating .
 
 <system/oven/1#zone-5> a sosa:Sensor ;
     rdfs:label "Heating zone 5 power output" ;
@@ -202,7 +202,7 @@
     dcterms:identifier "Zone 5 [%]" ;
     sosa:isHostedBy <system/oven/1#it> ;
     sosa:observes property:heaterPowerOutput ;
-    for:hasRelevanceDuringActivity activity:heating .
+    vpd:hasRelevanceDuringActivity activity:heating .
 
 <system/oven/1#zone-6> a sosa:Sensor ;
     rdfs:label "Heating zone 6 power output" ;
@@ -210,7 +210,7 @@
     dcterms:identifier "Zone 6 [%]" ;
     sosa:isHostedBy <system/oven/1#it> ;
     sosa:observes property:heaterPowerOutput ;
-    for:hasRelevanceDuringActivity activity:heating .
+    vpd:hasRelevanceDuringActivity activity:heating .
 
 <system/oven/1#leistung-oben> a sosa:Sensor ;
     rdfs:label "Heater group power output top" ;
@@ -218,7 +218,7 @@
     dcterms:identifier "Leistung oben [%]" ;
     sosa:isHostedBy <system/oven/1#it> ;
     sosa:observes property:heaterPowerOutput ;
-    for:hasRelevanceDuringActivity activity:heating .
+    vpd:hasRelevanceDuringActivity activity:heating .
 
 <system/oven/1#leistung-unten> a sosa:Sensor ;
     rdfs:label "Heater group power output bottom" ;
@@ -226,175 +226,175 @@
     dcterms:identifier "Leistung unten [%]" ;
     sosa:isHostedBy <system/oven/1#it> ;
     sosa:observes property:heaterPowerOutput ;
-    for:hasRelevanceDuringActivity activity:heating .
+    vpd:hasRelevanceDuringActivity activity:heating .
 
 <system/frame/1#kraft-1> a sosa:Sensor ;
     rdfs:label "Gripper 1 force sensor" ;
     dcterms:identifier "Kraft 1 [N]" ;
     sosa:isHostedBy <system/frame/1#gripper-1> ;
     sosa:observes property:gripperForce ;
-    for:hasRelevanceDuringActivity activity:gripping .
+    vpd:hasRelevanceDuringActivity activity:gripping .
 
 <system/frame/1#kraft-2> a sosa:Sensor ;
     rdfs:label "Gripper 2 force sensor" ;
     dcterms:identifier "Kraft 2 [N]" ;
     sosa:isHostedBy <system/frame/1#gripper-2> ;
     sosa:observes property:gripperForce ;
-    for:hasRelevanceDuringActivity activity:gripping .
+    vpd:hasRelevanceDuringActivity activity:gripping .
 
 <system/frame/1#kraft-3> a sosa:Sensor ;
     rdfs:label "Gripper 3 force sensor" ;
     dcterms:identifier "Kraft 3 [N]" ;
     sosa:isHostedBy <system/frame/1#gripper-3> ;
     sosa:observes property:gripperForce ;
-    for:hasRelevanceDuringActivity activity:gripping .
+    vpd:hasRelevanceDuringActivity activity:gripping .
 
 <system/frame/1#kraft-4> a sosa:Sensor ;
     rdfs:label "Gripper 4 force sensor" ;
     dcterms:identifier "Kraft 4 [N]" ;
     sosa:isHostedBy <system/frame/1#gripper-4> ;
     sosa:observes property:gripperForce ;
-    for:hasRelevanceDuringActivity activity:gripping .
+    vpd:hasRelevanceDuringActivity activity:gripping .
 
 <system/frame/1#kraft-5> a sosa:Sensor ;
     rdfs:label "Gripper 5 force sensor" ;
     dcterms:identifier "Kraft 5 [N]" ;
     sosa:isHostedBy <system/frame/1#gripper-5> ;
     sosa:observes property:gripperForce ;
-    for:hasRelevanceDuringActivity activity:gripping .
+    vpd:hasRelevanceDuringActivity activity:gripping .
 
 <system/frame/1#kraft-6> a sosa:Sensor ;
     rdfs:label "Gripper 6 force sensor" ;
     dcterms:identifier "Kraft 6 [N]" ;
     sosa:isHostedBy <system/frame/1#gripper-6> ;
     sosa:observes property:gripperForce ;
-    for:hasRelevanceDuringActivity activity:gripping .
+    vpd:hasRelevanceDuringActivity activity:gripping .
 
 <system/frame/1#kraft-7> a sosa:Sensor ;
     rdfs:label "Gripper 7 force sensor" ;
     dcterms:identifier "Kraft 7 [N]" ;
     sosa:isHostedBy <system/frame/1#gripper-7> ;
     sosa:observes property:gripperForce ;
-    for:hasRelevanceDuringActivity activity:gripping .
+    vpd:hasRelevanceDuringActivity activity:gripping .
 
 <system/frame/1#kraft-8> a sosa:Sensor ;
     rdfs:label "Gripper 8 force sensor" ;
     dcterms:identifier "Kraft 8 [N]" ;
     sosa:isHostedBy <system/frame/1#gripper-8> ;
     sosa:observes property:gripperForce ;
-    for:hasRelevanceDuringActivity activity:gripping .
+    vpd:hasRelevanceDuringActivity activity:gripping .
 
 <system/frame/1#winkel-1> a sosa:Sensor ;
     rdfs:label "Gripper 1 angle sensor" ;
     dcterms:identifier "Winkel 1 [°]" ;
     sosa:isHostedBy <system/frame/1#gripper-1> ;
     sosa:observes property:gripperAngle ;
-    for:hasRelevanceDuringActivity activity:gripping .
+    vpd:hasRelevanceDuringActivity activity:gripping .
 
 <system/frame/1#winkel-2> a sosa:Sensor ;
     rdfs:label "Gripper 2 angle sensor" ;
     dcterms:identifier "Winkel 2 [°]" ;
     sosa:isHostedBy <system/frame/1#gripper-2> ;
     sosa:observes property:gripperAngle ;
-    for:hasRelevanceDuringActivity activity:gripping .
+    vpd:hasRelevanceDuringActivity activity:gripping .
 
 <system/frame/1#winkel-3> a sosa:Sensor ;
     rdfs:label "Gripper 3 angle sensor" ;
     dcterms:identifier "Winkel 3 [°]" ;
     sosa:isHostedBy <system/frame/1#gripper-3> ;
     sosa:observes property:gripperAngle ;
-    for:hasRelevanceDuringActivity activity:gripping .
+    vpd:hasRelevanceDuringActivity activity:gripping .
 
 <system/frame/1#winkel-4> a sosa:Sensor ;
     rdfs:label "Gripper 4 angle sensor" ;
     dcterms:identifier "Winkel 4 [°]" ;
     sosa:isHostedBy <system/frame/1#gripper-4> ;
     sosa:observes property:gripperAngle ;
-    for:hasRelevanceDuringActivity activity:gripping .
+    vpd:hasRelevanceDuringActivity activity:gripping .
 
 <system/frame/1#winkel-5> a sosa:Sensor ;
     rdfs:label "Gripper 5 angle sensor" ;
     dcterms:identifier "Winkel 5 [°]" ;
     sosa:isHostedBy <system/frame/1#gripper-5> ;
     sosa:observes property:gripperAngle ;
-    for:hasRelevanceDuringActivity activity:gripping .
+    vpd:hasRelevanceDuringActivity activity:gripping .
 
 <system/frame/1#winkel-6> a sosa:Sensor ;
     rdfs:label "Gripper 6 angle sensor" ;
     dcterms:identifier "Winkel 6 [°]" ;
     sosa:isHostedBy <system/frame/1#gripper-6> ;
     sosa:observes property:gripperAngle ;
-    for:hasRelevanceDuringActivity activity:gripping .
+    vpd:hasRelevanceDuringActivity activity:gripping .
 
 <system/frame/1#winkel-7> a sosa:Sensor ;
     rdfs:label "Gripper 7 angle sensor" ;
     dcterms:identifier "Winkel 7 [°]" ;
     sosa:isHostedBy <system/frame/1#gripper-7> ;
     sosa:observes property:gripperAngle ;
-    for:hasRelevanceDuringActivity activity:gripping .
+    vpd:hasRelevanceDuringActivity activity:gripping .
 
 <system/frame/1#winkel-8> a sosa:Sensor ;
     rdfs:label "Gripper 8 angle sensor" ;
     dcterms:identifier "Winkel 8 [°]" ;
     sosa:isHostedBy <system/frame/1#gripper-8> ;
     sosa:observes property:gripperAngle ;
-    for:hasRelevanceDuringActivity activity:gripping .
+    vpd:hasRelevanceDuringActivity activity:gripping .
 
 <system/frame/1#pos-1> a sosa:Sensor ;
     rdfs:label "Gripper 1 extension sensor" ;
     dcterms:identifier "Pos. 1 [mm]" ;
     sosa:isHostedBy <system/frame/1#gripper-1> ;
     sosa:observes property:gripperExtension ;
-    for:hasRelevanceDuringActivity activity:gripping .
+    vpd:hasRelevanceDuringActivity activity:gripping .
 
 <system/frame/1#pos-2> a sosa:Sensor ;
     rdfs:label "Gripper 2 extension sensor" ;
     dcterms:identifier "Pos. 2 [mm]" ;
     sosa:isHostedBy <system/frame/1#gripper-2> ;
     sosa:observes property:gripperExtension ;
-    for:hasRelevanceDuringActivity activity:gripping .
+    vpd:hasRelevanceDuringActivity activity:gripping .
 
 <system/frame/1#pos-3> a sosa:Sensor ;
     rdfs:label "Gripper 3 extension sensor" ;
     dcterms:identifier "Pos. 3 [mm]" ;
     sosa:isHostedBy <system/frame/1#gripper-3> ;
     sosa:observes property:gripperExtension ;
-    for:hasRelevanceDuringActivity activity:gripping .
+    vpd:hasRelevanceDuringActivity activity:gripping .
 
 <system/frame/1#pos-4> a sosa:Sensor ;
     rdfs:label "Gripper 4 extension sensor" ;
     dcterms:identifier "Pos. 4 [mm]" ;
     sosa:isHostedBy <system/frame/1#gripper-4> ;
     sosa:observes property:gripperExtension ;
-    for:hasRelevanceDuringActivity activity:gripping .
+    vpd:hasRelevanceDuringActivity activity:gripping .
 
 <system/frame/1#pos-5> a sosa:Sensor ;
     rdfs:label "Gripper 5 extension sensor" ;
     dcterms:identifier "Pos. 5 [mm]" ;
     sosa:isHostedBy <system/frame/1#gripper-5> ;
     sosa:observes property:gripperExtension ;
-    for:hasRelevanceDuringActivity activity:gripping .
+    vpd:hasRelevanceDuringActivity activity:gripping .
 
 <system/frame/1#pos-6> a sosa:Sensor ;
     rdfs:label "Gripper 6 extension sensor" ;
     dcterms:identifier "Pos. 6 [mm]" ;
     sosa:isHostedBy <system/frame/1#gripper-6> ;
     sosa:observes property:gripperExtension ;
-    for:hasRelevanceDuringActivity activity:gripping .
+    vpd:hasRelevanceDuringActivity activity:gripping .
 
 <system/frame/1#pos-7> a sosa:Sensor ;
     rdfs:label "Gripper 7 extension sensor" ;
     dcterms:identifier "Pos. 7 [mm]" ;
     sosa:isHostedBy <system/frame/1#gripper-7> ;
     sosa:observes property:gripperExtension ;
-    for:hasRelevanceDuringActivity activity:gripping .
+    vpd:hasRelevanceDuringActivity activity:gripping .
 
 <system/frame/1#pos-8> a sosa:Sensor ;
     rdfs:label "Gripper 8 extension sensor" ;
     dcterms:identifier "Pos. 8 [mm]" ;
     sosa:isHostedBy <system/frame/1#gripper-8> ;
     sosa:observes property:gripperExtension ;
-    for:hasRelevanceDuringActivity activity:gripping .
+    vpd:hasRelevanceDuringActivity activity:gripping .
 
 # <<< sensors <<<
 

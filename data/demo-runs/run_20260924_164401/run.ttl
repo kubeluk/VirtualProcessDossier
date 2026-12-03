@@ -20,7 +20,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix param: <http://purl.org/for/param#> .
 @prefix property: <http://purl.org/for/property#> .
-@prefix vpd: <http://purl.org/for/vpd#> .
+@prefix dossier: <http://purl.org/for/vpd#> .
 
 # Workflow Run
 
@@ -38,7 +38,7 @@
 
 # From journal row aktuell!7 (see journal-mapping-demo.csv).
 
-<workflow/instance/demo-7.3#it> prov:wasDerivedFrom vpd:journal-demo ;
+<workflow/instance/demo-7.3#it> prov:wasDerivedFrom dossier:journal-demo ;
     dcterms:source "aktuell!7" ;
     dcterms:date "2026-09-24T16:44:00+02:00"^^xsd:dateTime ;
     dcterms:isPartOf <study/demo-umformstudie-laminatzuschnitt#it> .

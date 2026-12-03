@@ -6,18 +6,20 @@ export const NS = {
   rdfs: 'http://www.w3.org/2000/01/rdf-schema#',
   xsd: 'http://www.w3.org/2001/XMLSchema#',
   wild: 'http://purl.org/wild/vocab#',
+  // The few terms of our own that a process-aware data catalog needs.
+  vpd: 'http://purl.org/vpd/terms#',
+  // Our terms for stamp forming.
   for: 'http://purl.org/for/terms#',
   // Settings of the forming journal (ssn:Input of workflow activities).
   param: 'http://purl.org/for/param#',
-  // Laminate pattern (tape stack, needle points, fibre values).
-  parameter: 'http://purl.org/for/parameter#',
   activity: 'http://purl.org/for/activity#',
   workflow: 'http://purl.org/for/workflow#',
   property: 'http://purl.org/for/property#',
   observation: 'http://purl.org/for/observation#',
   gripperframe: 'http://purl.org/for/gripperframe#',
   laminate: 'http://purl.org/for/laminate#',
-  vpd: 'http://purl.org/for/vpd#',
+  // The catalog, its datasets and their sources.
+  dossier: 'http://purl.org/for/vpd#',
   prov: 'http://www.w3.org/ns/prov#',
   sosa: 'http://www.w3.org/ns/sosa/',
   ssn: 'http://www.w3.org/ns/ssn/',
@@ -28,6 +30,7 @@ export const NS = {
   dct: 'http://purl.org/dc/terms/',
   geo: 'http://www.opengis.net/ont/geosparql#',
   sh: 'http://www.w3.org/ns/shacl#',
+  prof: 'http://www.w3.org/ns/dx/prof/',
   owl: 'http://www.w3.org/2002/07/owl#',
 } as const
 export const BASE = 'http://purl.org/for/'
@@ -96,7 +99,7 @@ export function label(g: Store, s: Term | string | undefined): string {
     const activityLabel = objects(g, modelActivity, NS.rdfs + 'label')[0]
     if (activityLabel) return activityLabel.value
   }
-  const parameter = object(g, term, NS.for + 'parameter')
+  const parameter = object(g, term, NS.vpd + 'parameter')
   if (parameter) {
     const parameterLabel = objects(g, parameter, NS.rdfs + 'label')[0]
     if (parameterLabel) return parameterLabel.value

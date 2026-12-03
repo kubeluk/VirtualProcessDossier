@@ -20,7 +20,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix param: <http://purl.org/for/param#> .
 @prefix property: <http://purl.org/for/property#> .
-@prefix vpd: <http://purl.org/for/vpd#> .
+@prefix dossier: <http://purl.org/for/vpd#> .
 
 # Workflow Run
 
@@ -38,7 +38,7 @@
 
 # From journal row aktuell!10 (see journal-mapping-demo.csv).
 
-<workflow/instance/demo-5.7#it> prov:wasDerivedFrom vpd:journal-demo ;
+<workflow/instance/demo-5.7#it> prov:wasDerivedFrom dossier:journal-demo ;
     dcterms:source "aktuell!10" ;
     dcterms:date "2026-03-31"^^xsd:date ;
     dcterms:isPartOf <study/demo-verzug-temperaturabhaengig#it> .
@@ -58,21 +58,21 @@
     sosa:hasFeatureOfInterest <workflow/instance/demo-5.7#heating> ;
     sosa:hasResult [ a qudt:QuantityValue ; qudt:value 67.848 ; qudt:hasUnit unit:SEC ; qudt:hasQuantityKind quantitykind:Time ] ;
     dcterms:source "aktuell!AG10" ;
-    prov:wasDerivedFrom vpd:journal-demo .
+    prov:wasDerivedFrom dossier:journal-demo .
 
 <workflow/instance/demo-5.7#journal-transferTime> a sosa:Observation ;
     sosa:observedProperty property:transferTime ;
     sosa:hasFeatureOfInterest <workflow/instance/demo-5.7#moveToPress> ;
     sosa:hasResult [ a qudt:QuantityValue ; qudt:value 7.432 ; qudt:hasUnit unit:SEC ; qudt:hasQuantityKind quantitykind:Time ] ;
     dcterms:source "aktuell!AH10" ;
-    prov:wasDerivedFrom vpd:journal-demo .
+    prov:wasDerivedFrom dossier:journal-demo .
 
 <workflow/instance/demo-5.7#journal-transferAndPressingTime> a sosa:Observation ;
     sosa:observedProperty property:transferAndPressingTime ;
     sosa:hasFeatureOfInterest <workflow/instance/demo-5.7#it> ;
     sosa:hasResult [ a qudt:QuantityValue ; qudt:value 11.344 ; qudt:hasUnit unit:SEC ; qudt:hasQuantityKind quantitykind:Time ] ;
     dcterms:source "aktuell!AI10" ;
-    prov:wasDerivedFrom vpd:journal-demo .
+    prov:wasDerivedFrom dossier:journal-demo .
 
 # <<< journal context demo-5.7 <<<
 

@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { validateGraph } from '../../src/domain/validation'
 import { NS, BASE, Store, df, merge, n, parse, type Quad } from '../../src/domain/rdf'
+import { readDataset } from '../../src/domain/model'
 import { DATA, dataGraph } from '../helpers'
 
 const run = BASE + 'workflow/instance/aplus-37#'
@@ -22,7 +23,7 @@ const broken: [string, string, string, string | undefined, string][] = [
   [
     'a setting without a parameter',
     run + 'setting-pressForce',
-    NS.for + 'parameter',
+    NS.vpd + 'parameter',
     undefined,
     run + 'setting-pressForce',
   ],
@@ -46,7 +47,7 @@ const broken: [string, string, string, string | undefined, string][] = [
   [
     'a sensor relevant during something that is no step',
     sensor,
-    NS.for + 'hasRelevanceDuringActivity',
+    NS.vpd + 'hasRelevanceDuringActivity',
     sensor,
     sensor,
   ],
@@ -59,7 +60,7 @@ const broken: [string, string, string, string | undefined, string][] = [
   ],
   [
     'a dataset that does not name its recording',
-    NS.vpd + 'aplus-37-01-p-kav-ds',
+    NS.dossier + 'aplus-37-01-p-kav-ds',
     NS.prov + 'wasGeneratedBy',
     undefined,
     recording,
@@ -92,7 +93,7 @@ const mismatched: [string, string, string, Quad['object'], string][] = [
   [
     'a setting whose parameter is no input of its step',
     run + 'setting-pressForce',
-    NS.for + 'parameter',
+    NS.vpd + 'parameter',
     n(BASE + 'param#holdingTime'),
     'The parameter is not an input of the step that used the setting.',
   ],
@@ -103,22 +104,23 @@ const readShapes = async (file: string) => parse(await readFile(join(DATA, file)
 describe('context shapes', () => {
   let graph: Store
   let profile: Store
+  let vpdAp: Store
   let shapes: Store
   beforeAll(async () => {
     graph = await dataGraph()
-    profile = await readShapes('vpd-ap-shapes.ttl')
-    shapes = merge(
-      profile,
-      await readShapes('vpd-vocab-shapes.ttl'),
-      await readShapes('vpd-for-shapes.ttl'),
-    )
+    profile = await readShapes('vpd-ap/vpd-ap-shapes.ttl')
+    vpdAp = merge(profile, await readShapes('vpd-ap/vpd-vocab-shapes.ttl'))
+    shapes = merge(vpdAp, await readShapes('stamp-forming/vpd-for-shapes.ttl'))
   })
 
   it('keep our own terms out of the general profile', () => {
     const own = profile
       .getQuads(null, null, null, null)
       .flatMap((q) => [q.subject, q.predicate, q.object])
-      .filter((t) => t.termType === 'NamedNode' && t.value.startsWith(BASE))
+      .filter(
+        (t) =>
+          t.termType === 'NamedNode' && (t.value.startsWith(BASE) || t.value.startsWith(NS.vpd)),
+      )
       .filter((t) => !t.value.startsWith(BASE + 'shape#'))
     expect(own.map((t) => t.value)).toEqual([])
   })
@@ -135,6 +137,10 @@ describe('context shapes', () => {
 
   it('accept the demo data with the general profile alone', async () => {
     expect((await validateGraph(graph, profile)).messages).toEqual([])
+  })
+
+  it('accept the demo data with all rules of VPD-AP', async () => {
+    expect((await validateGraph(graph, vpdAp)).messages).toEqual([])
   })
 
   it('accept the demo data', async () => {
@@ -206,11 +212,26 @@ describe('context shapes', () => {
 
   it('reject a recording without sensor that its dataset does not name', async () => {
     const changed = merge(graph)
-    const dataset = n(NS.vpd + 'aplus-37-01-p-kav-ds')
+    const dataset = n(NS.dossier + 'aplus-37-01-p-kav-ds')
     changed.removeQuads(changed.getQuads(n(recording), n(NS.sosa + 'madeBySensor'), null, null))
     changed.removeQuads(changed.getQuads(dataset, n(NS.prov + 'wasGeneratedBy'), null, null))
     const report = await validateGraph(changed, shapes)
     expect(report.messages.some((m) => m.startsWith(recording + ' · '))).toBe(true)
+  })
+
+  it('accept a dataset with several distributions and show all of them', async () => {
+    const changed = merge(graph)
+    const dataset = n(NS.dossier + 'aplus-37-01-p-kav-ds')
+    const before = readDataset(changed, dataset)
+    const other = n(NS.dossier + 'test-distribution')
+    changed.addQuad(df.quad(dataset, n(NS.dcat + 'distribution'), other))
+    changed.addQuad(df.quad(other, n(NS.rdf + 'type'), n(NS.dcat + 'Distribution')))
+    changed.addQuad(df.quad(other, n(NS.dcat + 'mediaType'), df.literal('application/x-test')))
+    changed.addQuad(df.quad(other, n(NS.dcat + 'downloadURL'), n('http://example.com/test')))
+    expect((await validateGraph(changed, shapes)).messages).toEqual([])
+    const after = readDataset(changed, dataset)
+    expect(after.downloads).toEqual([...before.downloads, 'http://example.com/test'])
+    expect(after.media.split(', ')).toEqual(['application/x-test', before.media].sort())
   })
 
   it('reject a run with two laminates', async () => {
@@ -227,10 +248,10 @@ describe('context shapes', () => {
 
   it.each([
     ['missing', undefined],
-    ['of another run', NS.vpd + 'demo-7.6-source'],
+    ['of another run', NS.dossier + 'demo-7.6-source'],
   ])('reject a dataset whose series is %s', async (_, series) => {
     const changed = merge(graph)
-    const dataset = n(NS.vpd + 'aplus-37-01-p-kav-ds')
+    const dataset = n(NS.dossier + 'aplus-37-01-p-kav-ds')
     const old = changed.getQuads(dataset, n(NS.dcat + 'inSeries'), null, null)
     expect(old.length).toBe(1)
     changed.removeQuads(old)

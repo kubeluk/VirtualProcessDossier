@@ -1,6 +1,7 @@
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix shape: <http://purl.org/for/shape#> .
 @prefix for: <http://purl.org/for/terms#> .
+@prefix vpd: <http://purl.org/vpd/terms#> .
 @prefix wild: <http://purl.org/wild/vocab#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix qudt: <http://qudt.org/schema/qudt/> .
@@ -10,8 +11,10 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-# Rules for the stamp forming use case. Use together with vpd-ap-shapes.ttl and vpd-vocab-shapes.ttl.
-# The values of the parameters and the structure of the laminate are checked in shapes.ttl and shapes-inframe.ttl.
+# Rules for the stamp forming use case. Part of the stamp forming profile (profiles.ttl), which builds on VPD-AP
+# (vpd-ap-shapes.ttl and vpd-vocab-shapes.ttl).
+# The values of the parameters are checked in shapes.ttl, shapes-ict.ttl and shapes-inframe.ttl, the structure of the
+# laminate in shapes-laminate.ttl.
 
 ## Settings and laminates
 
@@ -21,7 +24,7 @@ shape:StepUsesSettingOrLaminate a sh:NodeShape ;
     rdfs:comment "CQ1, CQ3, CQ4, CQ9: what a step used is a setting or a laminate."@en ;
     sh:property [
         sh:path prov:used ;
-        sh:or ( [ sh:class for:Setting ] [ sh:class for:Laminate ] ) ;
+        sh:or ( [ sh:class vpd:Setting ] [ sh:class for:Laminate ] ) ;
         sh:message "The step uses something that is neither a setting nor a laminate."@en
     ] .
 

@@ -47,6 +47,6 @@ Follow the README's [direct UI route test](../README.md#test-the-ui-route-withou
 
 ## Startup behaviour
 
-- Empty dataset: validate all of `data/` against its SHACL shapes (`shapes.ttl`, `shapes-inframe.ttl`), then load it in one Graph Store request before the UI starts.
+- Empty dataset: validate all of `data/` against its SHACL shapes (`*shapes*.ttl`), then load it in one Graph Store request before the UI starts.
 - Nonempty dataset: preserve all triples and skip loading.
 - Invalid data or a failed upload: the seed exits unsuccessfully, and Compose does not start the UI through its seed dependency.

@@ -13,14 +13,15 @@ PREFIX ssn: <http://www.w3.org/ns/ssn/>
 PREFIX qudt: <http://qudt.org/schema/qudt/>
 PREFIX wild: <http://purl.org/wild/vocab#>
 PREFIX for: <http://purl.org/for/terms#>
-PREFIX vpd: <http://purl.org/for/vpd#>
+PREFIX vpd: <http://purl.org/vpd/terms#>
+PREFIX dossier: <http://purl.org/for/vpd#>
 PREFIX activity: <http://purl.org/for/activity#>
 PREFIX property: <http://purl.org/for/property#>
 SELECT ?problem ?x WHERE {
   { ?x a sosa:Observation ; sosa:hasResult ?r . ?r a dcat:Dataset .
     OPTIONAL { ?x sosa:madeBySensor ?s } FILTER(!BOUND(?s)) BIND("channel observation without sensor" AS ?problem) }
   UNION
-  { ?o sosa:madeBySensor ?x ; dcterms:isPartOf ?run . ?x for:hasRelevanceDuringActivity ?a .
+  { ?o sosa:madeBySensor ?x ; dcterms:isPartOf ?run . ?x vpd:hasRelevanceDuringActivity ?a .
     OPTIONAL { ?i wild:activityInstanceOf ?a ; wild:inWorkflowInstance ?run }
     FILTER(!BOUND(?i)) BIND("no instance of the relevant activity" AS ?problem) }
 }

@@ -13,8 +13,11 @@ rdflib.NORMALIZE_LITERALS = False  # keep lexical forms (e.g. 14:22:38.7), as in
 
 HERE = Path(__file__).resolve().parent
 VPD = HERE.parent / "data"
-FILES = [VPD / f for f in ("workflow.ttl", "workflow-ict.ttl", "inputs.ttl", "properties.ttl", "systems.ttl",
-                            "reference-points.ttl", "vocabulary.ttl")] + sorted((VPD / "demo-runs" / "run_20260401_142533").glob("*.ttl"))
+SHARED, ICT = VPD / "stamp-forming", VPD / "stamp-forming" / "ict"
+FILES = [SHARED / "fofa" / "workflow.ttl", ICT / "workflow-ict.ttl", SHARED / "inputs.ttl", ICT / "inputs-ict.ttl",
+         SHARED / "properties.ttl", ICT / "systems.ttl", SHARED / "reference-points.ttl",
+         VPD / "vpd-ap" / "vocabulary.ttl", SHARED / "vocabulary-stamp-forming.ttl", VPD / "profiles.ttl",
+         VPD / "catalog.ttl"] + sorted((VPD / "demo-runs" / "run_20260401_142533").glob("*.ttl"))
 STRIP = "http://purl.org/for/"
 
 

@@ -88,7 +88,7 @@ const steps = computed(() => [
   ...new Map(
     g.value
       .getQuads(null, null, null, null)
-      .filter((q) => q.predicate.value === NS.for + 'hasRelevanceDuringActivity')
+      .filter((q) => q.predicate.value === NS.vpd + 'hasRelevanceDuringActivity')
       .map((q) => [q.object.value, { uri: q.object.value, label: label(g.value, q.object) }]),
   ).values(),
 ])

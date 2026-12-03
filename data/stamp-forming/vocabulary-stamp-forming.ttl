@@ -1,0 +1,474 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix for: <http://purl.org/for/terms#> .
+@prefix vpd: <http://purl.org/vpd/terms#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix ssn: <http://www.w3.org/ns/ssn/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix quantitykind: <http://qudt.org/vocab/quantitykind/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+
+# Terms that only the stamp forming profile needs, hand-written: our own terms (for:) for grippers, profiles, points, directions
+# and the laminate, then the reused terms that only stamp forming needs. The terms that fit any process are in
+# vpd-ap/vocabulary.ttl.
+#
+# The laminate classes come from the VPD laminate pattern (VirtualProcessDossier/data/laminate.ttl), which declares them
+# as classes with shapes; they are restated here so the vocabulary is complete. Keep the two in step by hand.
+
+<http://purl.org/for/terms> a owl:Ontology ;
+    rdfs:label "FOR terms"@en ;
+    rdfs:comment "Our terms for stamp forming: grippers, profiles, points, directions and laminates. They add to the VPD terms (http://purl.org/vpd/terms). Provisional."@en .
+
+# Settings and profiles
+
+for:profile a rdf:Property ;
+    rdfs:label "profile"@en ;
+    rdfs:comment "The points of a setting that is made of several points, as an ordered list, e.g. a speed at each position. The original text can be kept as rdf:value."@en ;
+    rdfs:domain vpd:Setting ;
+    rdfs:range rdf:List ;
+    rdfs:isDefinedBy <http://purl.org/for/terms> .
+
+for:gripper a rdf:Property ;
+    rdfs:label "gripper"@en ;
+    rdfs:comment "The gripper of the gripper frame a per-gripper setting applies to (e.g. param:gripperPosition)."@en ;
+    rdfs:domain vpd:Setting ;
+    rdfs:range ssn:System ;
+    rdfs:isDefinedBy <http://purl.org/for/terms> .
+
+for:ProfilePoint a rdfs:Class ;
+    rdfs:label "Profile point"@en ;
+    rdfs:comment "One point of a profile (for:profile), e.g. of the press closing speed, in the order of the journal: from this position on (for:position), this speed (for:speed) applies."@en ;
+    rdfs:isDefinedBy <http://purl.org/for/terms> .
+
+for:position a rdf:Property ;
+    rdfs:label "position"@en ;
+    rdfs:comment "Position at which a profile point starts, as a qudt:QuantityValue (e.g. remaining press stroke in mm)."@en ;
+    rdfs:domain for:ProfilePoint ;
+    rdfs:range qudt:QuantityValue ;
+    rdfs:isDefinedBy <http://purl.org/for/terms> .
+
+for:speed a rdf:Property ;
+    rdfs:label "speed"@en ;
+    rdfs:comment "Speed of a profile point, as a qudt:QuantityValue (e.g. in mm/s)."@en ;
+    rdfs:domain for:ProfilePoint ;
+    rdfs:range qudt:QuantityValue ;
+    rdfs:isDefinedBy <http://purl.org/for/terms> .
+
+# Points
+
+for:Point a rdfs:Class ;
+    rdfs:label "Point"@en ;
+    rdfs:comment "A point given by its coordinates."@en ;
+    rdfs:isDefinedBy <http://purl.org/for/terms> .
+
+for:x a rdf:Property ;
+    rdfs:label "x"@en ;
+    rdfs:comment "The x coordinate of a point. The unit is the qudt:hasUnit of the point."@en ;
+    rdfs:domain for:Point ;
+    rdfs:range xsd:decimal ;
+    rdfs:isDefinedBy <http://purl.org/for/terms> .
+
+for:y a rdf:Property ;
+    rdfs:label "y"@en ;
+    rdfs:comment "The y coordinate of a point. The unit is the qudt:hasUnit of the point."@en ;
+    rdfs:domain for:Point ;
+    rdfs:range xsd:decimal ;
+    rdfs:isDefinedBy <http://purl.org/for/terms> .
+
+# Reference points
+
+for:referencePoint a rdf:Property ;
+    rdfs:label "reference point"@en ;
+    rdfs:comment "The point that a position is measured from, e.g. the middle of one side of a gripper frame. Used on settings and on points."@en ;
+    rdfs:range for:ReferencePoint ;
+    rdfs:isDefinedBy <http://purl.org/for/terms> .
+
+for:ReferencePoint a rdfs:Class ;
+    rdfs:label "Reference point"@en ;
+    rdfs:comment "A point that positions are measured from, e.g. the middle of a laminate (laminate:origin) or of one side of a gripper frame (reference-points.ttl)."@en ;
+    rdfs:isDefinedBy <http://purl.org/for/terms> .
+
+# Directions (viewed from above, looking down onto the frame)
+
+for:xDirection a rdf:Property ;
+    rdfs:label "x direction"@en ;
+    rdfs:comment "The gripper frame side that +x (for:x, to the right) of this reference point points towards. A square laminate only gets a right and a top from its placement in the frame."@en ;
+    rdfs:domain for:ReferencePoint ;
+    rdfs:range for:ReferencePoint ;
+    rdfs:isDefinedBy <http://purl.org/for/terms> .
+
+for:yDirection a rdf:Property ;
+    rdfs:label "y direction"@en ;
+    rdfs:comment "The gripper frame side that +y (for:y, to the top) of this reference point points towards."@en ;
+    rdfs:domain for:ReferencePoint ;
+    rdfs:range for:ReferencePoint ;
+    rdfs:isDefinedBy <http://purl.org/for/terms> .
+
+for:positiveDirection a rdf:Property ;
+    rdfs:label "positive direction"@en ;
+    rdfs:comment "For the middle of a gripper frame side: gives the sign of positions measured from it. It is the side that positive distances along this side run towards (the top on the right and left sides, the right on the top and bottom sides)."@en ;
+    rdfs:domain for:ReferencePoint ;
+    rdfs:range for:ReferencePoint ;
+    rdfs:isDefinedBy <http://purl.org/for/terms> .
+
+# Laminate (VPD laminate pattern)
+
+for:Laminate a rdfs:Class ;
+    rdfs:label "Laminate"@en ;
+    rdfs:comment "The laminate (blank) formed in one run: material, panel identifier, size, needle points, derived from its layup. Also the feature of interest of the laminate temperature observations. From the VPD laminate pattern."@en ;
+    rdfs:subClassOf prov:Entity , sosa:FeatureOfInterest ;
+    rdfs:isDefinedBy <http://purl.org/for/terms> .
+
+for:Layup a rdfs:Class ;
+    rdfs:label "Layup"@en ;
+    rdfs:comment "Stacking of the plies of a laminate (label e.g. [0/45/F/-45/90]s), with the tapes in order and one qualified derivation per tape carrying its fibre orientation. From the VPD laminate pattern."@en ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:isDefinedBy <http://purl.org/for/terms> .
+
+for:Tape a rdfs:Class ;
+    rdfs:label "Tape"@en ;
+    rdfs:comment "One ply of a layup: polymer, fibre type and fibre mass fraction. A film ply is a tape of pure polymer (fibre mass fraction 0 %, no fibre type, no orientation). From the VPD laminate pattern."@en ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:isDefinedBy <http://purl.org/for/terms> .
+
+for:NeedlePoint a rdfs:Class ;
+    rdfs:label "Needle point"@en ;
+    rdfs:comment "Point where a gripper needle holds the laminate, relative to laminate:origin. From the VPD laminate pattern."@en ;
+    rdfs:subClassOf for:Point ;
+    rdfs:isDefinedBy <http://purl.org/for/terms> .
+
+for:FiberMassFraction a rdfs:Class ;
+    rdfs:label "Fibre mass fraction"@en ;
+    rdfs:comment "Mass fraction of fibres in a tape, as a QUDT value in percent. From the VPD laminate pattern."@en ;
+    rdfs:isDefinedBy <http://purl.org/for/terms> .
+
+for:FiberOrientation a rdfs:Class ;
+    rdfs:label "Fibre orientation"@en ;
+    rdfs:comment "Orientation of the fibres of a tape in a layup, as a QUDT plane angle in degrees. The reference direction (0°) and the sense of positive angles are not stated yet. From the VPD laminate pattern."@en ;
+    rdfs:isDefinedBy <http://purl.org/for/terms> .
+
+# Laminate properties (VPD laminate pattern)
+
+for:hasNeedlePoint a rdf:Property ;
+    rdfs:label "has needle point"@en ;
+    rdfs:comment "A point where a gripper needle holds the laminate. From the VPD laminate pattern."@en ;
+    rdfs:domain for:Laminate ;
+    rdfs:range for:NeedlePoint ;
+    rdfs:isDefinedBy <http://purl.org/for/terms> .
+
+for:tapeStack a rdf:Property ;
+    rdfs:label "tape stack"@en ;
+    rdfs:comment "The tapes of a layup, in stacking order. From the VPD laminate pattern."@en ;
+    rdfs:domain for:Layup ;
+    rdfs:range rdf:List ;
+    rdfs:isDefinedBy <http://purl.org/for/terms> .
+
+for:polymer a rdf:Property ;
+    rdfs:label "polymer"@en ;
+    rdfs:comment "Name of the polymer of a tape. From the VPD laminate pattern."@en ;
+    rdfs:domain for:Tape ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy <http://purl.org/for/terms> .
+
+for:fiberType a rdf:Property ;
+    rdfs:label "fibre type"@en ;
+    rdfs:comment "Name of the fibre type of a tape. Left out for film plies. From the VPD laminate pattern."@en ;
+    rdfs:domain for:Tape ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy <http://purl.org/for/terms> .
+
+for:hasFiberMassFraction a rdf:Property ;
+    rdfs:label "has fibre mass fraction"@en ;
+    rdfs:comment "The fibre mass fraction of a tape. From the VPD laminate pattern."@en ;
+    rdfs:domain for:Tape ;
+    rdfs:range for:FiberMassFraction ;
+    rdfs:isDefinedBy <http://purl.org/for/terms> .
+
+for:fiberOrientation a rdf:Property ;
+    rdfs:label "fibre orientation"@en ;
+    rdfs:comment "The fibre orientation of one ply. Left out for film plies. From the VPD laminate pattern."@en ;
+    rdfs:domain prov:Derivation ;
+    rdfs:range for:FiberOrientation ;
+    rdfs:isDefinedBy <http://purl.org/for/terms> .
+
+# PROV: studies, plies and first sources
+
+prov:Plan a rdfs:Class ;
+    rdfs:label "Plan"@en ;
+    rdfs:comment "A study that runs belong to."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov#> .
+
+prov:Derivation a rdfs:Class ;
+    rdfs:label "Derivation"@en ;
+    rdfs:comment "Details of how one thing was made from another, e.g. from one of its parts."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov#> .
+
+prov:hadPrimarySource a rdf:Property ;
+    rdfs:label "had primary source"@en ;
+    rdfs:comment "Links something to the document that first described it."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov#> .
+
+prov:qualifiedDerivation a rdf:Property ;
+    rdfs:label "qualified derivation"@en ;
+    rdfs:comment "Links something to the details of one of its derivations, e.g. one of the parts it was made from."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov#> .
+
+prov:entity a rdf:Property ;
+    rdfs:label "entity"@en ;
+    rdfs:comment "Links the details of a derivation to the thing that was used, e.g. the part."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov#> .
+
+# SSN: parts of machines
+
+ssn:hasSubSystem a rdf:Property ;
+    rdfs:label "has sub system"@en ;
+    rdfs:comment "Links a system to one of its parts."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/ssn/> .
+
+# DCAT: groups of datasets and sampling
+
+dcat:DatasetSeries a rdfs:Class ;
+    rdfs:label "Dataset series"@en ;
+    rdfs:comment "A group of datasets from one source, e.g. all channels of one machine export."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/dcat#> .
+
+dcat:inSeries a rdf:Property ;
+    rdfs:label "in series"@en ;
+    rdfs:comment "Links a dataset to its series."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/dcat#> .
+
+dcat:temporalResolution a rdf:Property ;
+    rdfs:label "temporal resolution"@en ;
+    rdfs:comment "The time between two samples."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/dcat#> .
+
+# Dublin Core: run date, sources and setpoints
+
+dcterms:date a rdf:Property ;
+    rdfs:label "date"@en ;
+    rdfs:comment "The date of a run."@en ;
+    rdfs:isDefinedBy <http://purl.org/dc/terms/> .
+
+dcterms:source a rdf:Property ;
+    rdfs:label "source"@en ;
+    rdfs:comment "Where a value came from, e.g. a cell of a table or a file."@en ;
+    rdfs:isDefinedBy <http://purl.org/dc/terms/> .
+
+dcterms:subject a rdf:Property ;
+    rdfs:label "subject"@en ;
+    rdfs:comment "What a dataset is about, e.g. the parameter whose target value a channel records."@en ;
+    rdfs:isDefinedBy <http://purl.org/dc/terms/> .
+
+# RDF: text values
+
+rdf:value a rdf:Property ;
+    rdfs:label "value"@en ;
+    rdfs:comment "The text of a text setting, or the raw text of a profile."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+# XSD: datatypes
+
+xsd:string a rdfs:Datatype ;
+    rdfs:label "string"@en ;
+    rdfs:comment "Text."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2001/XMLSchema#> .
+
+xsd:integer a rdfs:Datatype ;
+    rdfs:label "integer"@en ;
+    rdfs:comment "A whole number."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2001/XMLSchema#> .
+
+xsd:decimal a rdfs:Datatype ;
+    rdfs:label "decimal"@en ;
+    rdfs:comment "A decimal number."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2001/XMLSchema#> .
+
+xsd:date a rdfs:Datatype ;
+    rdfs:label "date"@en ;
+    rdfs:comment "A day."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2001/XMLSchema#> .
+
+xsd:duration a rdfs:Datatype ;
+    rdfs:label "duration"@en ;
+    rdfs:comment "A length of time, e.g. PT0.02S."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2001/XMLSchema#> .
+
+# SHACL: rules for values
+
+sh:targetNode a rdf:Property ;
+    rdfs:label "target node"@en ;
+    rdfs:comment "Applies a shape to one named thing."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/shacl#> .
+
+sh:datatype a rdf:Property ;
+    rdfs:label "datatype"@en ;
+    rdfs:comment "The value must have this datatype."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/shacl#> .
+
+sh:hasValue a rdf:Property ;
+    rdfs:label "has value"@en ;
+    rdfs:comment "This value must be present."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/shacl#> .
+
+sh:pattern a rdf:Property ;
+    rdfs:label "pattern"@en ;
+    rdfs:comment "The text must match this pattern."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/shacl#> .
+
+sh:minInclusive a rdf:Property ;
+    rdfs:label "min inclusive"@en ;
+    rdfs:comment "At least this number."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/shacl#> .
+
+sh:maxInclusive a rdf:Property ;
+    rdfs:label "max inclusive"@en ;
+    rdfs:comment "At most this number."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/shacl#> .
+
+sh:minExclusive a rdf:Property ;
+    rdfs:label "min exclusive"@en ;
+    rdfs:comment "More than this number."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/shacl#> .
+
+sh:qualifiedValueShape a rdf:Property ;
+    rdfs:label "qualified value shape"@en ;
+    rdfs:comment "A shape that some of the values must follow."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/shacl#> .
+
+sh:qualifiedMinCount a rdf:Property ;
+    rdfs:label "qualified min count"@en ;
+    rdfs:comment "How many values must follow it, at least."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/shacl#> .
+
+# QUDT: values and units
+
+qudt:Quantity a rdfs:Class ;
+    rdfs:label "Quantity"@en ;
+    rdfs:comment "A quantity with a value and unit, used for laminate sizes."@en ;
+    rdfs:isDefinedBy <http://qudt.org/schema/qudt/> .
+
+qudt:QuantityValue a rdfs:Class ;
+    rdfs:label "Quantity value"@en ;
+    rdfs:comment "A number with a unit, e.g. a measured value or a profile position."@en ;
+    rdfs:isDefinedBy <http://qudt.org/schema/qudt/> .
+
+qudt:hasQuantityKind a rdf:Property ;
+    rdfs:label "has quantity kind"@en ;
+    rdfs:comment "What kind of quantity it is, e.g. length or force."@en ;
+    rdfs:isDefinedBy <http://qudt.org/schema/qudt/> .
+
+qudt:value a rdf:Property ;
+    rdfs:label "value"@en ;
+    rdfs:comment "The number of a setting, measured value, profile point or laminate quantity."@en ;
+    rdfs:isDefinedBy <http://qudt.org/schema/qudt/> .
+
+qudt:hasUnit a rdf:Property ;
+    rdfs:label "has unit"@en ;
+    rdfs:comment "The unit of a setting, measured value, profile point, channel dataset, laminate quantity or needle point."@en ;
+    rdfs:isDefinedBy <http://qudt.org/schema/qudt/> .
+
+# QUDT quantity kinds
+
+quantitykind:DimensionlessRatio rdfs:label "Dimensionless ratio"@en ;
+    rdfs:comment "Quantity kind."@en ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/quantitykind/> .
+
+quantitykind:Force rdfs:label "Force"@en ;
+    rdfs:comment "Quantity kind."@en ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/quantitykind/> .
+
+quantitykind:Length rdfs:label "Length"@en ;
+    rdfs:comment "Quantity kind."@en ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/quantitykind/> .
+
+quantitykind:LinearVelocity rdfs:label "Linear velocity"@en ;
+    rdfs:comment "Quantity kind."@en ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/quantitykind/> .
+
+quantitykind:MassFraction rdfs:label "Mass fraction"@en ;
+    rdfs:comment "Quantity kind."@en ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/quantitykind/> .
+
+quantitykind:PlaneAngle rdfs:label "Plane angle"@en ;
+    rdfs:comment "Quantity kind."@en ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/quantitykind/> .
+
+quantitykind:PositionVector rdfs:label "Position vector"@en ;
+    rdfs:comment "Quantity kind."@en ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/quantitykind/> .
+
+quantitykind:Pressure rdfs:label "Pressure"@en ;
+    rdfs:comment "Quantity kind."@en ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/quantitykind/> .
+
+quantitykind:Temperature rdfs:label "Temperature"@en ;
+    rdfs:comment "Quantity kind."@en ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/quantitykind/> .
+
+quantitykind:Thickness rdfs:label "Thickness"@en ;
+    rdfs:comment "Quantity kind."@en ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/quantitykind/> .
+
+quantitykind:Time rdfs:label "Time"@en ;
+    rdfs:comment "Quantity kind."@en ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/quantitykind/> .
+
+quantitykind:Width rdfs:label "Width"@en ;
+    rdfs:comment "Quantity kind."@en ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/quantitykind/> .
+
+# QUDT units
+
+unit:BAR rdfs:label "bar"@en ;
+    rdfs:comment "Unit."@en ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/unit/> .
+
+unit:DEG rdfs:label "degree (angle)"@en ;
+    rdfs:comment "Unit."@en ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/unit/> .
+
+unit:DEG_C rdfs:label "degree Celsius"@en ;
+    rdfs:comment "Unit."@en ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/unit/> .
+
+unit:K rdfs:label "kelvin"@en ;
+    rdfs:comment "Unit."@en ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/unit/> .
+
+unit:KiloN rdfs:label "kilonewton"@en ;
+    rdfs:comment "Unit."@en ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/unit/> .
+
+unit:MilliM rdfs:label "millimetre"@en ;
+    rdfs:comment "Unit."@en ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/unit/> .
+
+unit:MilliM-PER-SEC rdfs:label "millimetre per second"@en ;
+    rdfs:comment "Unit."@en ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/unit/> .
+
+unit:N rdfs:label "newton"@en ;
+    rdfs:comment "Unit."@en ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/unit/> .
+
+unit:PERCENT rdfs:label "percent"@en ;
+    rdfs:comment "Unit."@en ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/unit/> .
+
+unit:SEC rdfs:label "second"@en ;
+    rdfs:comment "Unit."@en ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/unit/> .
+
+# GeoSPARQL: size
+
+geo:hasSize a rdf:Property ;
+    rdfs:label "has size"@en ;
+    rdfs:comment "Links a laminate to its length, width or thickness."@en ;
+    rdfs:isDefinedBy <http://www.opengis.net/ont/geosparql> .

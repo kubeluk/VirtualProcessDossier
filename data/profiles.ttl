@@ -1,0 +1,98 @@
+@prefix ap: <http://purl.org/for/application-profile#> .
+@prefix prof: <http://www.w3.org/ns/dx/prof/> .
+@prefix role: <http://www.w3.org/ns/dx/prof/role/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Our two application profiles, described with PROF (https://www.w3.org/TR/dx-prof/): what each one builds on, and which
+# files belong to it. Data that follows the stamp forming profile also follows VPD-AP.
+# Each shape file belongs to exactly one profile. catalog.ttl says which profile our data follows.
+
+ap:vpd-ap a prof:Profile ;
+    rdfs:label "Virtual Process Dossier Application Profile (VPD-AP)"@en ;
+    rdfs:comment "General rules for process-aware data catalogs: a dataset comes from an observation, the observation belongs to a run, and the run follows a workflow step by step."@en ;
+    prof:hasToken "vpd-ap"^^xsd:token ;
+    prof:isProfileOf <http://purl.org/wild/vocab#> ,
+        <http://www.w3.org/ns/sosa/> ,
+        <http://www.w3.org/ns/ssn/> ,
+        <http://www.w3.org/ns/prov#> ,
+        <http://www.w3.org/ns/dcat#> ,
+        <http://purl.org/dc/terms/> ;
+    prof:hasResource [
+        a prof:ResourceDescriptor ;
+        rdfs:label "Rules for the reused terms"@en ;
+        prof:hasRole role:constraints ;
+        dcterms:format <https://w3id.org/mediatype/text/turtle> ;
+        dcterms:conformsTo <http://www.w3.org/ns/shacl#> ;
+        prof:hasArtifact <https://raw.githubusercontent.com/kubeluk/VirtualProcessDossier/main/data/vpd-ap/vpd-ap-shapes.ttl>
+    ] , [
+        a prof:ResourceDescriptor ;
+        rdfs:label "Rules for our own general terms"@en ;
+        prof:hasRole role:constraints ;
+        dcterms:format <https://w3id.org/mediatype/text/turtle> ;
+        dcterms:conformsTo <http://www.w3.org/ns/shacl#> ;
+        prof:hasArtifact <https://raw.githubusercontent.com/kubeluk/VirtualProcessDossier/main/data/vpd-ap/vpd-vocab-shapes.ttl>
+    ] , [
+        a prof:ResourceDescriptor ;
+        rdfs:label "Terms used"@en ;
+        prof:hasRole role:vocabulary ;
+        dcterms:format <https://w3id.org/mediatype/text/turtle> ;
+        prof:hasArtifact <https://raw.githubusercontent.com/kubeluk/VirtualProcessDossier/main/data/vpd-ap/vocabulary.ttl>
+    ] , [
+        a prof:ResourceDescriptor ;
+        rdfs:label "Guide to the profile"@en ;
+        prof:hasRole role:guidance ;
+        dcterms:format <https://w3id.org/mediatype/text/markdown> ;
+        prof:hasArtifact <https://raw.githubusercontent.com/kubeluk/VirtualProcessDossier/main/docs/vpd-ap.md>
+    ] .
+
+ap:vpd-stamp-forming a prof:Profile ;
+    rdfs:label "VPD stamp forming profile"@en ;
+    rdfs:comment "Adds the rules for our stamp forming use case to VPD-AP: laminates, values noted by hand and the values of the parameters."@en ;
+    prof:hasToken "vpd-stamp-forming"^^xsd:token ;
+    prof:isProfileOf ap:vpd-ap ,
+        <http://qudt.org/schema/qudt/> ,
+        <http://www.opengis.net/ont/geosparql#> ;
+    prof:hasResource [
+        a prof:ResourceDescriptor ;
+        rdfs:label "Rules for the use case"@en ;
+        prof:hasRole role:constraints ;
+        dcterms:format <https://w3id.org/mediatype/text/turtle> ;
+        dcterms:conformsTo <http://www.w3.org/ns/shacl#> ;
+        prof:hasArtifact <https://raw.githubusercontent.com/kubeluk/VirtualProcessDossier/main/data/stamp-forming/vpd-for-shapes.ttl>
+    ] , [
+        a prof:ResourceDescriptor ;
+        rdfs:label "Rules for the parameter values that both plants use"@en ;
+        prof:hasRole role:constraints ;
+        dcterms:format <https://w3id.org/mediatype/text/turtle> ;
+        dcterms:conformsTo <http://www.w3.org/ns/shacl#> ;
+        prof:hasArtifact <https://raw.githubusercontent.com/kubeluk/VirtualProcessDossier/main/data/stamp-forming/shapes.ttl>
+    ] , [
+        a prof:ResourceDescriptor ;
+        rdfs:label "Rules for the parameter values of the FoFa demonstrator"@en ;
+        prof:hasRole role:constraints ;
+        dcterms:format <https://w3id.org/mediatype/text/turtle> ;
+        dcterms:conformsTo <http://www.w3.org/ns/shacl#> ;
+        prof:hasArtifact <https://raw.githubusercontent.com/kubeluk/VirtualProcessDossier/main/data/stamp-forming/fofa/shapes-inframe.ttl>
+    ] , [
+        a prof:ResourceDescriptor ;
+        rdfs:label "Rules for the parameter values of the ICT line"@en ;
+        prof:hasRole role:constraints ;
+        dcterms:format <https://w3id.org/mediatype/text/turtle> ;
+        dcterms:conformsTo <http://www.w3.org/ns/shacl#> ;
+        prof:hasArtifact <https://raw.githubusercontent.com/kubeluk/VirtualProcessDossier/main/data/stamp-forming/ict/shapes-ict.ttl>
+    ] , [
+        a prof:ResourceDescriptor ;
+        rdfs:label "Rules for laminate and layup"@en ;
+        prof:hasRole role:constraints ;
+        dcterms:format <https://w3id.org/mediatype/text/turtle> ;
+        dcterms:conformsTo <http://www.w3.org/ns/shacl#> ;
+        prof:hasArtifact <https://raw.githubusercontent.com/kubeluk/VirtualProcessDossier/main/data/stamp-forming/shapes-laminate.ttl>
+    ] , [
+        a prof:ResourceDescriptor ;
+        rdfs:label "Terms used for stamp forming"@en ;
+        prof:hasRole role:vocabulary ;
+        dcterms:format <https://w3id.org/mediatype/text/turtle> ;
+        prof:hasArtifact <https://raw.githubusercontent.com/kubeluk/VirtualProcessDossier/main/data/stamp-forming/vocabulary-stamp-forming.ttl>
+    ] .

@@ -16,7 +16,7 @@
 @prefix activity: <http://purl.org/for/activity#> .
 @prefix property: <http://purl.org/for/property#> .
 @prefix param: <http://purl.org/for/param#> .
-@prefix vpd: <http://purl.org/for/vpd#> .
+@prefix dossier: <http://purl.org/for/vpd#> .
 
 # Workflow Run
 
@@ -34,7 +34,7 @@
     dcterms:identifier "run_20261127T093659_ab7260441ace46cf" ;
     dcterms:date "2026-11-27T09:36:59.18Z"^^xsd:dateTime ;
     dcterms:source "metadata.json" ;
-    prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-metadata-ds .
+    prov:wasDerivedFrom dossier:run_20261127T093659_ab7260441ace46cf-metadata-ds .
 
 ## Activity Instances
 
@@ -70,7 +70,7 @@
     prov:startedAtTime "2026-11-27T09:36:59.18Z"^^xsd:dateTime ;
     prov:endedAtTime "2026-11-27T09:40:18.758Z"^^xsd:dateTime ;
     dcterms:source "signals/plc/gripper_close_out.csv" ;
-    prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-gripper-close-out-ds .
+    prov:wasDerivedFrom dossier:run_20261127T093659_ab7260441ace46cf-signals-plc-gripper-close-out-ds .
 
 <workflow/instance/run_20261127T093659_ab7260441ace46cf#manufacture> a wild:ActivityInstance ;
     wild:inWorkflowInstance <workflow/instance/run_20261127T093659_ab7260441ace46cf#it> ;
@@ -98,7 +98,7 @@
     prov:startedAtTime "2026-11-27T09:36:59.18Z"^^xsd:dateTime ;
     prov:endedAtTime "2026-11-27T09:37:09.277Z"^^xsd:dateTime ;
     dcterms:source "metadata.json#/recorded_steps/0" ;
-    prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-metadata-ds .
+    prov:wasDerivedFrom dossier:run_20261127T093659_ab7260441ace46cf-metadata-ds .
 
 <workflow/instance/run_20261127T093659_ab7260441ace46cf#pressingFofa> a wild:ActivityInstance ;
     wild:inWorkflowInstance <workflow/instance/run_20261127T093659_ab7260441ace46cf#it> ;
@@ -107,7 +107,7 @@
     prov:startedAtTime "2026-11-27T09:37:09.277Z"^^xsd:dateTime ;
     prov:endedAtTime "2026-11-27T09:38:24.002Z"^^xsd:dateTime ;
     dcterms:source "metadata.json#/recorded_steps/1" ;
-    prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-metadata-ds .
+    prov:wasDerivedFrom dossier:run_20261127T093659_ab7260441ace46cf-metadata-ds .
 
 <workflow/instance/run_20261127T093659_ab7260441ace46cf#moveToInspection> a wild:ActivityInstance ;
     wild:inWorkflowInstance <workflow/instance/run_20261127T093659_ab7260441ace46cf#it> ;
@@ -116,7 +116,7 @@
     prov:startedAtTime "2026-11-27T09:38:24.002Z"^^xsd:dateTime ;
     prov:endedAtTime "2026-11-27T09:38:39.212Z"^^xsd:dateTime ;
     dcterms:source "metadata.json#/recorded_steps/2" ;
-    prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-metadata-ds .
+    prov:wasDerivedFrom dossier:run_20261127T093659_ab7260441ace46cf-metadata-ds .
 
 <workflow/instance/run_20261127T093659_ab7260441ace46cf#inspection> a wild:ActivityInstance ;
     wild:inWorkflowInstance <workflow/instance/run_20261127T093659_ab7260441ace46cf#it> ;
@@ -125,7 +125,7 @@
     prov:startedAtTime "2026-11-27T09:38:39.212Z"^^xsd:dateTime ;
     prov:endedAtTime "2026-11-27T09:39:58.054Z"^^xsd:dateTime ;
     dcterms:source "metadata.json#/recorded_steps/3" ;
-    prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-metadata-ds .
+    prov:wasDerivedFrom dossier:run_20261127T093659_ab7260441ace46cf-metadata-ds .
 
 <workflow/instance/run_20261127T093659_ab7260441ace46cf#observeLaminateShape1> a wild:ActivityInstance ;
     wild:inWorkflowInstance <workflow/instance/run_20261127T093659_ab7260441ace46cf#it> ;
@@ -134,7 +134,7 @@
     prov:startedAtTime "2026-11-27T09:39:00.743Z"^^xsd:dateTime ;
     prov:endedAtTime "2026-11-27T09:39:16.132Z"^^xsd:dateTime ;
     dcterms:source "inspection/request_0000000001/capture_info.json" ;
-    prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-inspection-request-0000000001-capture-info-ds .
+    prov:wasDerivedFrom dossier:run_20261127T093659_ab7260441ace46cf-inspection-request-0000000001-capture-info-ds .
 
 <workflow/instance/run_20261127T093659_ab7260441ace46cf#observeLaminateShape2> a wild:ActivityInstance ;
     wild:inWorkflowInstance <workflow/instance/run_20261127T093659_ab7260441ace46cf#it> ;
@@ -143,7 +143,7 @@
     prov:startedAtTime "2026-11-27T09:39:18.768Z"^^xsd:dateTime ;
     prov:endedAtTime "2026-11-27T09:39:31.155Z"^^xsd:dateTime ;
     dcterms:source "inspection/request_0000000002/capture_info.json" ;
-    prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-inspection-request-0000000002-capture-info-ds .
+    prov:wasDerivedFrom dossier:run_20261127T093659_ab7260441ace46cf-inspection-request-0000000002-capture-info-ds .
 
 <workflow/instance/run_20261127T093659_ab7260441ace46cf#observeLaminateShape3> a wild:ActivityInstance ;
     wild:inWorkflowInstance <workflow/instance/run_20261127T093659_ab7260441ace46cf#it> ;
@@ -152,7 +152,7 @@
     prov:startedAtTime "2026-11-27T09:39:31.723Z"^^xsd:dateTime ;
     prov:endedAtTime "2026-11-27T09:39:44.217Z"^^xsd:dateTime ;
     dcterms:source "inspection/request_0000000003/capture_info.json" ;
-    prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-inspection-request-0000000003-capture-info-ds .
+    prov:wasDerivedFrom dossier:run_20261127T093659_ab7260441ace46cf-inspection-request-0000000003-capture-info-ds .
 
 <workflow/instance/run_20261127T093659_ab7260441ace46cf#observeLaminateShape4> a wild:ActivityInstance ;
     wild:inWorkflowInstance <workflow/instance/run_20261127T093659_ab7260441ace46cf#it> ;
@@ -161,7 +161,7 @@
     prov:startedAtTime "2026-11-27T09:39:45.673Z"^^xsd:dateTime ;
     prov:endedAtTime "2026-11-27T09:39:57.89Z"^^xsd:dateTime ;
     dcterms:source "inspection/request_0000000004/capture_info.json" ;
-    prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-inspection-request-0000000004-capture-info-ds .
+    prov:wasDerivedFrom dossier:run_20261127T093659_ab7260441ace46cf-inspection-request-0000000004-capture-info-ds .
 
 <workflow/instance/run_20261127T093659_ab7260441ace46cf#moveToUnload> a wild:ActivityInstance ;
     wild:inWorkflowInstance <workflow/instance/run_20261127T093659_ab7260441ace46cf#it> ;
@@ -170,7 +170,7 @@
     prov:startedAtTime "2026-11-27T09:39:58.054Z"^^xsd:dateTime ;
     prov:endedAtTime "2026-11-27T09:40:18.758Z"^^xsd:dateTime ;
     dcterms:source "metadata.json#/recorded_steps/4" ;
-    prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-metadata-ds .
+    prov:wasDerivedFrom dossier:run_20261127T093659_ab7260441ace46cf-metadata-ds .
 
 <workflow/instance/run_20261127T093659_ab7260441ace46cf#unloadFofa> a wild:ActivityInstance ;
     wild:inWorkflowInstance <workflow/instance/run_20261127T093659_ab7260441ace46cf#it> ;
@@ -179,7 +179,7 @@
     prov:startedAtTime "2026-11-27T09:40:18.758Z"^^xsd:dateTime ;
     prov:endedAtTime "2026-11-27T09:40:19.274Z"^^xsd:dateTime ;
     dcterms:source "metadata.json#/recorded_steps/5" ;
-    prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-metadata-ds .
+    prov:wasDerivedFrom dossier:run_20261127T093659_ab7260441ace46cf-metadata-ds .
 
 # <<< upload run_20261127T093659_ab7260441ace46cf <<<
 

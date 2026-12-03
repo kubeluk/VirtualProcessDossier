@@ -7,9 +7,9 @@ import { buildSeedGraph } from '../scripts/seed'
 /** The documented example run (docs/competency-questions.md). */
 export const exampleRun = BASE + 'workflow/instance/aplus-37#it'
 export const exampleLaminate = BASE + 'laminate/aplus-37#it'
-export const kraft3 = NS.vpd + 'aplus-37-37-kraft-3-ds'
-export const topTemperature = NS.vpd + 'aplus-37-23-t-o-ds'
-export const bottomTemperature = NS.vpd + 'aplus-37-24-t-u-ds'
+export const kraft3 = NS.dossier + 'aplus-37-37-kraft-3-ds'
+export const topTemperature = NS.dossier + 'aplus-37-23-t-o-ds'
+export const bottomTemperature = NS.dossier + 'aplus-37-24-t-u-ds'
 // Tests run from the repository root; jsdom suites have no file: import.meta.url.
 export const DATA = resolve(process.cwd(), 'data')
 export const readStore = async (file: string) => parse(await readFile(resolve(DATA, file), 'utf8'))

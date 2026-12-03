@@ -14,6 +14,19 @@ This section states the VPD-AP using Dot-LD.
 
 - An observation has a dataset as its result
 
+## The profiles and their files
+
+There are two profiles. They are described in `data/profiles.ttl` with [PROF](https://www.w3.org/TR/dx-prof/), the W3C vocabulary for profiles.
+
+| Profile | Builds on | Rules in `data/` |
+| --- | --- | --- |
+| **VPD-AP**: any process | WiLD, SOSA, SSN, PROV-O, DCAT, Dublin Core | `vpd-ap/vpd-ap-shapes.ttl`, `vpd-ap/vpd-vocab-shapes.ttl` |
+| **Stamp forming profile**: our use case | VPD-AP, QUDT, GeoSPARQL | `stamp-forming/vpd-for-shapes.ttl`, `stamp-forming/shapes.ttl`, `stamp-forming/shapes-laminate.ttl`, `stamp-forming/ict/shapes-ict.ttl`, `stamp-forming/fofa/shapes-inframe.ttl` |
+
+- The stamp forming profile only adds rules. Data that follows it also follows VPD-AP.
+- `data/catalog.ttl` says that our catalog follows the stamp forming profile.
+- Still open: we have not tested our data against all rules of the reused vocabularies.
+
 ## When a SHACL rule is worth having
 
 > If this were wrong, would a competency question silently give a wrong answer? If not, leave the rule out.

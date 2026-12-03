@@ -2,7 +2,6 @@
 
 @prefix for: <http://purl.org/for/terms#> .
 @prefix gripperframe: <http://purl.org/for/gripperframe#> .
-@prefix param: <http://purl.org/for/parameter#> .
 @prefix laminate: <http://purl.org/for/laminate#> .
 @prefix qudt: <http://qudt.org/schema/qudt/> .
 @prefix quantitykind: <http://qudt.org/vocab/quantitykind/> .
@@ -12,7 +11,7 @@
 @prefix sosa: <http://www.w3.org/ns/sosa/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix vpd: <http://purl.org/for/vpd#> .
+@prefix dossier: <http://purl.org/for/vpd#> .
 
 # Laminate
 
@@ -39,14 +38,14 @@ laminate:origin
     geo:hasSize [ a qudt:Quantity ; qudt:hasQuantityKind quantitykind:Length ; qudt:hasUnit unit:MilliM ; qudt:value 400.0 ; dcterms:source "aktuell!M11" ] ;
     geo:hasSize [ a qudt:Quantity ; qudt:hasQuantityKind quantitykind:Width ; qudt:hasUnit unit:MilliM ; qudt:value 400.0 ; dcterms:source "aktuell!M11" ] ;
     dcterms:source "aktuell!G11" , "aktuell!I11" ;
-    prov:hadPrimarySource vpd:journal-demo ;
-    param:hasNeedlePoint <laminate/demo-F1.4#needle-1>, <laminate/demo-F1.4#needle-2>, <laminate/demo-F1.4#needle-3>, <laminate/demo-F1.4#needle-4>, <laminate/demo-F1.4#needle-5>, <laminate/demo-F1.4#needle-6>, <laminate/demo-F1.4#needle-7>, <laminate/demo-F1.4#needle-8> ;
+    prov:hadPrimarySource dossier:journal-demo ;
+    for:hasNeedlePoint <laminate/demo-F1.4#needle-1>, <laminate/demo-F1.4#needle-2>, <laminate/demo-F1.4#needle-3>, <laminate/demo-F1.4#needle-4>, <laminate/demo-F1.4#needle-5>, <laminate/demo-F1.4#needle-6>, <laminate/demo-F1.4#needle-7>, <laminate/demo-F1.4#needle-8> ;
     prov:wasDerivedFrom <laminate/demo-F1.4#layup> .
 
 <laminate/demo-F1.4#needle-1> a for:NeedlePoint ;
     rdfs:label "right side, top"@en ;
     qudt:hasQuantityKind quantitykind:PositionVector ;
-    param:referencePoint laminate:origin ;
+    for:referencePoint laminate:origin ;
     qudt:hasUnit unit:MilliM ;
     for:x 185.0 ;
     for:y 110.0 ;
@@ -55,7 +54,7 @@ laminate:origin
 <laminate/demo-F1.4#needle-2> a for:NeedlePoint ;
     rdfs:label "right side, bottom"@en ;
     qudt:hasQuantityKind quantitykind:PositionVector ;
-    param:referencePoint laminate:origin ;
+    for:referencePoint laminate:origin ;
     qudt:hasUnit unit:MilliM ;
     for:x 185.0 ;
     for:y -110.0 ;
@@ -64,7 +63,7 @@ laminate:origin
 <laminate/demo-F1.4#needle-3> a for:NeedlePoint ;
     rdfs:label "left side, top"@en ;
     qudt:hasQuantityKind quantitykind:PositionVector ;
-    param:referencePoint laminate:origin ;
+    for:referencePoint laminate:origin ;
     qudt:hasUnit unit:MilliM ;
     for:x -185.0 ;
     for:y 110.0 ;
@@ -73,7 +72,7 @@ laminate:origin
 <laminate/demo-F1.4#needle-4> a for:NeedlePoint ;
     rdfs:label "left side, bottom"@en ;
     qudt:hasQuantityKind quantitykind:PositionVector ;
-    param:referencePoint laminate:origin ;
+    for:referencePoint laminate:origin ;
     qudt:hasUnit unit:MilliM ;
     for:x -185.0 ;
     for:y -110.0 ;
@@ -82,7 +81,7 @@ laminate:origin
 <laminate/demo-F1.4#needle-5> a for:NeedlePoint ;
     rdfs:label "top side, right"@en ;
     qudt:hasQuantityKind quantitykind:PositionVector ;
-    param:referencePoint laminate:origin ;
+    for:referencePoint laminate:origin ;
     qudt:hasUnit unit:MilliM ;
     for:x 110.0 ;
     for:y 185.0 ;
@@ -91,7 +90,7 @@ laminate:origin
 <laminate/demo-F1.4#needle-6> a for:NeedlePoint ;
     rdfs:label "top side, left"@en ;
     qudt:hasQuantityKind quantitykind:PositionVector ;
-    param:referencePoint laminate:origin ;
+    for:referencePoint laminate:origin ;
     qudt:hasUnit unit:MilliM ;
     for:x -110.0 ;
     for:y 185.0 ;
@@ -100,7 +99,7 @@ laminate:origin
 <laminate/demo-F1.4#needle-7> a for:NeedlePoint ;
     rdfs:label "bottom side, right"@en ;
     qudt:hasQuantityKind quantitykind:PositionVector ;
-    param:referencePoint laminate:origin ;
+    for:referencePoint laminate:origin ;
     qudt:hasUnit unit:MilliM ;
     for:x 110.0 ;
     for:y -185.0 ;
@@ -109,7 +108,7 @@ laminate:origin
 <laminate/demo-F1.4#needle-8> a for:NeedlePoint ;
     rdfs:label "bottom side, left"@en ;
     qudt:hasQuantityKind quantitykind:PositionVector ;
-    param:referencePoint laminate:origin ;
+    for:referencePoint laminate:origin ;
     qudt:hasUnit unit:MilliM ;
     for:x -110.0 ;
     for:y -185.0 ;
@@ -117,66 +116,66 @@ laminate:origin
 
 <laminate/demo-F1.4#layup> a for:Layup ;
     rdfs:label "[0/90/F/45/-45]s" ;
-    param:tapeStack (<laminate/demo-F1.4#tape-1> <laminate/demo-F1.4#tape-2> <laminate/demo-F1.4#tape-3> <laminate/demo-F1.4#tape-4> <laminate/demo-F1.4#tape-5> <laminate/demo-F1.4#tape-6> <laminate/demo-F1.4#tape-7> <laminate/demo-F1.4#tape-8> <laminate/demo-F1.4#tape-9> <laminate/demo-F1.4#tape-10>) ;
+    for:tapeStack (<laminate/demo-F1.4#tape-1> <laminate/demo-F1.4#tape-2> <laminate/demo-F1.4#tape-3> <laminate/demo-F1.4#tape-4> <laminate/demo-F1.4#tape-5> <laminate/demo-F1.4#tape-6> <laminate/demo-F1.4#tape-7> <laminate/demo-F1.4#tape-8> <laminate/demo-F1.4#tape-9> <laminate/demo-F1.4#tape-10>) ;
     prov:wasDerivedFrom <laminate/demo-F1.4#tape-1>, <laminate/demo-F1.4#tape-2>, <laminate/demo-F1.4#tape-3>, <laminate/demo-F1.4#tape-4>, <laminate/demo-F1.4#tape-5>, <laminate/demo-F1.4#tape-6>, <laminate/demo-F1.4#tape-7>, <laminate/demo-F1.4#tape-8>, <laminate/demo-F1.4#tape-9>, <laminate/demo-F1.4#tape-10> ;
-    prov:qualifiedDerivation [ a prov:Derivation ; prov:entity <laminate/demo-F1.4#tape-1> ; param:fiberOrientation [ a for:FiberOrientation ; qudt:hasQuantityKind quantitykind:PlaneAngle ; qudt:hasUnit unit:DEG ; qudt:value 0.0 ] ],
-        [ a prov:Derivation ; prov:entity <laminate/demo-F1.4#tape-2> ; param:fiberOrientation [ a for:FiberOrientation ; qudt:hasQuantityKind quantitykind:PlaneAngle ; qudt:hasUnit unit:DEG ; qudt:value 90.0 ] ],
+    prov:qualifiedDerivation [ a prov:Derivation ; prov:entity <laminate/demo-F1.4#tape-1> ; for:fiberOrientation [ a for:FiberOrientation ; qudt:hasQuantityKind quantitykind:PlaneAngle ; qudt:hasUnit unit:DEG ; qudt:value 0.0 ] ],
+        [ a prov:Derivation ; prov:entity <laminate/demo-F1.4#tape-2> ; for:fiberOrientation [ a for:FiberOrientation ; qudt:hasQuantityKind quantitykind:PlaneAngle ; qudt:hasUnit unit:DEG ; qudt:value 90.0 ] ],
         [ a prov:Derivation ; prov:entity <laminate/demo-F1.4#tape-3> ],
-        [ a prov:Derivation ; prov:entity <laminate/demo-F1.4#tape-4> ; param:fiberOrientation [ a for:FiberOrientation ; qudt:hasQuantityKind quantitykind:PlaneAngle ; qudt:hasUnit unit:DEG ; qudt:value 45.0 ] ],
-        [ a prov:Derivation ; prov:entity <laminate/demo-F1.4#tape-5> ; param:fiberOrientation [ a for:FiberOrientation ; qudt:hasQuantityKind quantitykind:PlaneAngle ; qudt:hasUnit unit:DEG ; qudt:value -45.0 ] ],
-        [ a prov:Derivation ; prov:entity <laminate/demo-F1.4#tape-6> ; param:fiberOrientation [ a for:FiberOrientation ; qudt:hasQuantityKind quantitykind:PlaneAngle ; qudt:hasUnit unit:DEG ; qudt:value -45.0 ] ],
-        [ a prov:Derivation ; prov:entity <laminate/demo-F1.4#tape-7> ; param:fiberOrientation [ a for:FiberOrientation ; qudt:hasQuantityKind quantitykind:PlaneAngle ; qudt:hasUnit unit:DEG ; qudt:value 45.0 ] ],
+        [ a prov:Derivation ; prov:entity <laminate/demo-F1.4#tape-4> ; for:fiberOrientation [ a for:FiberOrientation ; qudt:hasQuantityKind quantitykind:PlaneAngle ; qudt:hasUnit unit:DEG ; qudt:value 45.0 ] ],
+        [ a prov:Derivation ; prov:entity <laminate/demo-F1.4#tape-5> ; for:fiberOrientation [ a for:FiberOrientation ; qudt:hasQuantityKind quantitykind:PlaneAngle ; qudt:hasUnit unit:DEG ; qudt:value -45.0 ] ],
+        [ a prov:Derivation ; prov:entity <laminate/demo-F1.4#tape-6> ; for:fiberOrientation [ a for:FiberOrientation ; qudt:hasQuantityKind quantitykind:PlaneAngle ; qudt:hasUnit unit:DEG ; qudt:value -45.0 ] ],
+        [ a prov:Derivation ; prov:entity <laminate/demo-F1.4#tape-7> ; for:fiberOrientation [ a for:FiberOrientation ; qudt:hasQuantityKind quantitykind:PlaneAngle ; qudt:hasUnit unit:DEG ; qudt:value 45.0 ] ],
         [ a prov:Derivation ; prov:entity <laminate/demo-F1.4#tape-8> ],
-        [ a prov:Derivation ; prov:entity <laminate/demo-F1.4#tape-9> ; param:fiberOrientation [ a for:FiberOrientation ; qudt:hasQuantityKind quantitykind:PlaneAngle ; qudt:hasUnit unit:DEG ; qudt:value 90.0 ] ],
-        [ a prov:Derivation ; prov:entity <laminate/demo-F1.4#tape-10> ; param:fiberOrientation [ a for:FiberOrientation ; qudt:hasQuantityKind quantitykind:PlaneAngle ; qudt:hasUnit unit:DEG ; qudt:value 0.0 ] ] ;
+        [ a prov:Derivation ; prov:entity <laminate/demo-F1.4#tape-9> ; for:fiberOrientation [ a for:FiberOrientation ; qudt:hasQuantityKind quantitykind:PlaneAngle ; qudt:hasUnit unit:DEG ; qudt:value 90.0 ] ],
+        [ a prov:Derivation ; prov:entity <laminate/demo-F1.4#tape-10> ; for:fiberOrientation [ a for:FiberOrientation ; qudt:hasQuantityKind quantitykind:PlaneAngle ; qudt:hasUnit unit:DEG ; qudt:value 0.0 ] ] ;
     dcterms:source "aktuell!J11" , "aktuell!I11" .
 
 <laminate/demo-F1.4#tape-1> a for:Tape ;
-    param:polymer "PA6" ;
-    param:fiberType "GF" ;
-    param:hasFiberMassFraction [ a for:FiberMassFraction ; qudt:hasQuantityKind quantitykind:MassFraction ; qudt:hasUnit unit:PERCENT ; qudt:value 70.0 ] .
+    for:polymer "PA6" ;
+    for:fiberType "GF" ;
+    for:hasFiberMassFraction [ a for:FiberMassFraction ; qudt:hasQuantityKind quantitykind:MassFraction ; qudt:hasUnit unit:PERCENT ; qudt:value 70.0 ] .
 
 <laminate/demo-F1.4#tape-2> a for:Tape ;
-    param:polymer "PA6" ;
-    param:fiberType "GF" ;
-    param:hasFiberMassFraction [ a for:FiberMassFraction ; qudt:hasQuantityKind quantitykind:MassFraction ; qudt:hasUnit unit:PERCENT ; qudt:value 70.0 ] .
+    for:polymer "PA6" ;
+    for:fiberType "GF" ;
+    for:hasFiberMassFraction [ a for:FiberMassFraction ; qudt:hasQuantityKind quantitykind:MassFraction ; qudt:hasUnit unit:PERCENT ; qudt:value 70.0 ] .
 
 <laminate/demo-F1.4#tape-3> a for:Tape ;
-    param:polymer "PA6" ;
-    param:hasFiberMassFraction [ a for:FiberMassFraction ; qudt:hasQuantityKind quantitykind:MassFraction ; qudt:hasUnit unit:PERCENT ; qudt:value 0.0 ] .
+    for:polymer "PA6" ;
+    for:hasFiberMassFraction [ a for:FiberMassFraction ; qudt:hasQuantityKind quantitykind:MassFraction ; qudt:hasUnit unit:PERCENT ; qudt:value 0.0 ] .
 
 <laminate/demo-F1.4#tape-4> a for:Tape ;
-    param:polymer "PA6" ;
-    param:fiberType "GF" ;
-    param:hasFiberMassFraction [ a for:FiberMassFraction ; qudt:hasQuantityKind quantitykind:MassFraction ; qudt:hasUnit unit:PERCENT ; qudt:value 70.0 ] .
+    for:polymer "PA6" ;
+    for:fiberType "GF" ;
+    for:hasFiberMassFraction [ a for:FiberMassFraction ; qudt:hasQuantityKind quantitykind:MassFraction ; qudt:hasUnit unit:PERCENT ; qudt:value 70.0 ] .
 
 <laminate/demo-F1.4#tape-5> a for:Tape ;
-    param:polymer "PA6" ;
-    param:fiberType "GF" ;
-    param:hasFiberMassFraction [ a for:FiberMassFraction ; qudt:hasQuantityKind quantitykind:MassFraction ; qudt:hasUnit unit:PERCENT ; qudt:value 70.0 ] .
+    for:polymer "PA6" ;
+    for:fiberType "GF" ;
+    for:hasFiberMassFraction [ a for:FiberMassFraction ; qudt:hasQuantityKind quantitykind:MassFraction ; qudt:hasUnit unit:PERCENT ; qudt:value 70.0 ] .
 
 <laminate/demo-F1.4#tape-6> a for:Tape ;
-    param:polymer "PA6" ;
-    param:fiberType "GF" ;
-    param:hasFiberMassFraction [ a for:FiberMassFraction ; qudt:hasQuantityKind quantitykind:MassFraction ; qudt:hasUnit unit:PERCENT ; qudt:value 70.0 ] .
+    for:polymer "PA6" ;
+    for:fiberType "GF" ;
+    for:hasFiberMassFraction [ a for:FiberMassFraction ; qudt:hasQuantityKind quantitykind:MassFraction ; qudt:hasUnit unit:PERCENT ; qudt:value 70.0 ] .
 
 <laminate/demo-F1.4#tape-7> a for:Tape ;
-    param:polymer "PA6" ;
-    param:fiberType "GF" ;
-    param:hasFiberMassFraction [ a for:FiberMassFraction ; qudt:hasQuantityKind quantitykind:MassFraction ; qudt:hasUnit unit:PERCENT ; qudt:value 70.0 ] .
+    for:polymer "PA6" ;
+    for:fiberType "GF" ;
+    for:hasFiberMassFraction [ a for:FiberMassFraction ; qudt:hasQuantityKind quantitykind:MassFraction ; qudt:hasUnit unit:PERCENT ; qudt:value 70.0 ] .
 
 <laminate/demo-F1.4#tape-8> a for:Tape ;
-    param:polymer "PA6" ;
-    param:hasFiberMassFraction [ a for:FiberMassFraction ; qudt:hasQuantityKind quantitykind:MassFraction ; qudt:hasUnit unit:PERCENT ; qudt:value 0.0 ] .
+    for:polymer "PA6" ;
+    for:hasFiberMassFraction [ a for:FiberMassFraction ; qudt:hasQuantityKind quantitykind:MassFraction ; qudt:hasUnit unit:PERCENT ; qudt:value 0.0 ] .
 
 <laminate/demo-F1.4#tape-9> a for:Tape ;
-    param:polymer "PA6" ;
-    param:fiberType "GF" ;
-    param:hasFiberMassFraction [ a for:FiberMassFraction ; qudt:hasQuantityKind quantitykind:MassFraction ; qudt:hasUnit unit:PERCENT ; qudt:value 70.0 ] .
+    for:polymer "PA6" ;
+    for:fiberType "GF" ;
+    for:hasFiberMassFraction [ a for:FiberMassFraction ; qudt:hasQuantityKind quantitykind:MassFraction ; qudt:hasUnit unit:PERCENT ; qudt:value 70.0 ] .
 
 <laminate/demo-F1.4#tape-10> a for:Tape ;
-    param:polymer "PA6" ;
-    param:fiberType "GF" ;
-    param:hasFiberMassFraction [ a for:FiberMassFraction ; qudt:hasQuantityKind quantitykind:MassFraction ; qudt:hasUnit unit:PERCENT ; qudt:value 70.0 ] .
+    for:polymer "PA6" ;
+    for:fiberType "GF" ;
+    for:hasFiberMassFraction [ a for:FiberMassFraction ; qudt:hasQuantityKind quantitykind:MassFraction ; qudt:hasUnit unit:PERCENT ; qudt:value 70.0 ] .
 
 # <<< journal laminate demo-F1.4 <<<

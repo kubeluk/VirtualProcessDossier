@@ -1,0 +1,10 @@
+@prefix dossier: <http://purl.org/for/vpd#> .
+@prefix ap: <http://purl.org/for/application-profile#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# The profile our catalog follows (profiles.ttl). This is about our descriptions, not the raw measurement files.
+# The title and datasets of the catalog are in demo-runs/.
+
+dossier:it a dcat:Catalog ;
+    dcterms:conformsTo ap:vpd-stamp-forming .

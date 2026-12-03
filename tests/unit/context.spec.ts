@@ -148,8 +148,8 @@ describe('data in context of aplus-37', () => {
   it('CQ5: journal, source export and 58 channels, 45 of them with a sensor', async () => {
     const g = await dataGraph()
     const data = runData(g, run)
-    expect(data.journals).toEqual([NS.vpd + 'journal-2026-01'])
-    expect(data.series).toEqual([NS.vpd + 'aplus-37-source'])
+    expect(data.journals).toEqual([NS.dossier + 'journal-2026-01'])
+    expect(data.series).toEqual([NS.dossier + 'aplus-37-source'])
     expect(data.channels).toHaveLength(58)
     const without = data.channels.filter((c) => !c.sensor).map((c) => c.name)
     expect(without).toHaveLength(13)
@@ -247,12 +247,12 @@ describe('provenance in the knowledge graph (CQ10)', () => {
       objects(g, entity, NS.prov + 'wasDerivedFrom').map((t) => t.value)
     const pressForce = BASE + 'workflow/instance/aplus-37#setting-pressForce'
     expect(value(g, pressForce, NS.dct + 'source')).toBe('aktuell!AD87')
-    expect(derived(pressForce)).toEqual([NS.vpd + 'journal-2026-01'])
-    expect(derived(run)).toContain(NS.vpd + 'journal-2026-01')
+    expect(derived(pressForce)).toEqual([NS.dossier + 'journal-2026-01'])
+    expect(derived(run)).toContain(NS.dossier + 'journal-2026-01')
     expect(objects(g, exampleLaminate, NS.dct + 'source').map((t) => t.value)).toEqual([
       'aktuell!G87',
       'aktuell!I87',
     ])
-    expect(derived(topTemperature)).toEqual([NS.vpd + 'aplus-37-source'])
+    expect(derived(topTemperature)).toEqual([NS.dossier + 'aplus-37-source'])
   })
 })

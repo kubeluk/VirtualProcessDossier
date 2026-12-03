@@ -12,11 +12,12 @@
 @prefix quantitykind: <http://qudt.org/vocab/quantitykind/> .
 @prefix wild: <http://purl.org/wild/vocab#> .
 @prefix for: <http://purl.org/for/terms#> .
+@prefix vpd: <http://purl.org/vpd/terms#> .
 @prefix workflow: <http://purl.org/for/workflow#> .
 @prefix activity: <http://purl.org/for/activity#> .
 @prefix property: <http://purl.org/for/property#> .
 @prefix param: <http://purl.org/for/param#> .
-@prefix vpd: <http://purl.org/for/vpd#> .
+@prefix dossier: <http://purl.org/for/vpd#> .
 
 # Setting Values
 
@@ -63,184 +64,184 @@
 
 <workflow/instance/run_20261127T093659_ab7260441ace46cf#moveToUnload> prov:used <workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-targetStationPosition-load> .
 
-<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-ovenTemperatureSetpoint> a for:Setting , prov:Entity ;
-    for:parameter param:ovenTemperatureSetpoint ;
+<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-ovenTemperatureSetpoint> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:ovenTemperatureSetpoint ;
     qudt:value 280 ;
     qudt:hasUnit unit:DEG_C ;
     qudt:hasQuantityKind quantitykind:Temperature ;
     dcterms:source "parameters.json#/plc_at_start/oven_set" ;
-    prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds .
+    prov:wasDerivedFrom dossier:run_20261127T093659_ab7260441ace46cf-parameters-ds .
 
-<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-temperatureTolerance> a for:Setting , prov:Entity ;
-    for:parameter param:temperatureTolerance ;
+<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-temperatureTolerance> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:temperatureTolerance ;
     qudt:value 20 ;
     qudt:hasUnit unit:K ;
     qudt:hasQuantityKind quantitykind:Temperature ;
     dcterms:source "parameters.json#/plc_at_start/temperature_tolerance" ;
-    prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds .
+    prov:wasDerivedFrom dossier:run_20261127T093659_ab7260441ace46cf-parameters-ds .
 
-<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-temperatureStableTime> a for:Setting , prov:Entity ;
-    for:parameter param:temperatureStableTime ;
+<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-temperatureStableTime> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:temperatureStableTime ;
     qudt:value 1 ;
     qudt:hasUnit unit:SEC ;
     qudt:hasQuantityKind quantitykind:Time ;
     dcterms:source "parameters.json#/plc_at_start/temperature_stable_time_ms" ;
-    prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds .
+    prov:wasDerivedFrom dossier:run_20261127T093659_ab7260441ace46cf-parameters-ds .
 
-<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-moldTemperatureTop> a for:Setting , prov:Entity ;
-    for:parameter param:moldTemperatureTop ;
+<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-moldTemperatureTop> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:moldTemperatureTop ;
     qudt:value 120 ;
     qudt:hasUnit unit:DEG_C ;
     qudt:hasQuantityKind quantitykind:Temperature ;
     dcterms:source "parameters.json#/plc_at_start/reglo1_set" ;
-    prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds .
+    prov:wasDerivedFrom dossier:run_20261127T093659_ab7260441ace46cf-parameters-ds .
 
-<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-moldTemperatureBottom> a for:Setting , prov:Entity ;
-    for:parameter param:moldTemperatureBottom ;
+<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-moldTemperatureBottom> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:moldTemperatureBottom ;
     qudt:value 120 ;
     qudt:hasUnit unit:DEG_C ;
     qudt:hasQuantityKind quantitykind:Temperature ;
     dcterms:source "parameters.json#/plc_at_start/reglo2_set" ;
-    prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds .
+    prov:wasDerivedFrom dossier:run_20261127T093659_ab7260441ace46cf-parameters-ds .
 
-<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-pressProgram> a for:Setting , prov:Entity ;
-    for:parameter param:pressProgram ;
+<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-pressProgram> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:pressProgram ;
     qudt:value 6 ;
     dcterms:source "parameters.json#/plc_at_start/press_program" ;
-    prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds .
+    prov:wasDerivedFrom dossier:run_20261127T093659_ab7260441ace46cf-parameters-ds .
 
-<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-gripperTensionHold> a for:Setting , prov:Entity ;
-    for:parameter param:gripperTensionHold ;
+<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-gripperTensionHold> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:gripperTensionHold ;
     qudt:value 6000 ;
     dcterms:source "parameters.json#/plc_at_start/tension_hold" ;
-    prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds .
+    prov:wasDerivedFrom dossier:run_20261127T093659_ab7260441ace46cf-parameters-ds .
 
-<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-gripperTensionHeating> a for:Setting , prov:Entity ;
-    for:parameter param:gripperTensionHeating ;
+<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-gripperTensionHeating> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:gripperTensionHeating ;
     qudt:value 6000 ;
     dcterms:source "parameters.json#/plc_at_start/tension_heating" ;
-    prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds .
+    prov:wasDerivedFrom dossier:run_20261127T093659_ab7260441ace46cf-parameters-ds .
 
-<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-gripperTensionForming> a for:Setting , prov:Entity ;
-    for:parameter param:gripperTensionForming ;
+<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-gripperTensionForming> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:gripperTensionForming ;
     qudt:value 10000 ;
     dcterms:source "parameters.json#/plc_at_start/tension_forming" ;
-    prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds .
+    prov:wasDerivedFrom dossier:run_20261127T093659_ab7260441ace46cf-parameters-ds .
 
-<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-targetStationPosition-oven> a for:Setting , prov:Entity ;
-    for:parameter param:targetStationPosition ;
+<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-targetStationPosition-oven> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:targetStationPosition ;
     qudt:value 4500 ;
     qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "parameters.json#/plc_at_start/station_oven" ;
-    prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds .
+    prov:wasDerivedFrom dossier:run_20261127T093659_ab7260441ace46cf-parameters-ds .
 
-<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-targetStationPosition-press> a for:Setting , prov:Entity ;
-    for:parameter param:targetStationPosition ;
+<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-targetStationPosition-press> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:targetStationPosition ;
     qudt:value 2300 ;
     qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "parameters.json#/plc_at_start/station_press" ;
-    prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds .
+    prov:wasDerivedFrom dossier:run_20261127T093659_ab7260441ace46cf-parameters-ds .
 
-<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-targetStationPosition-inspection> a for:Setting , prov:Entity ;
-    for:parameter param:targetStationPosition ;
+<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-targetStationPosition-inspection> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:targetStationPosition ;
     qudt:value 6100 ;
     qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "parameters.json#/plc_at_start/station_inspection" ;
-    prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds .
+    prov:wasDerivedFrom dossier:run_20261127T093659_ab7260441ace46cf-parameters-ds .
 
-<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-targetStationPosition-load> a for:Setting , prov:Entity ;
-    for:parameter param:targetStationPosition ;
+<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-targetStationPosition-load> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:targetStationPosition ;
     qudt:value 70 ;
     qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "parameters.json#/plc_at_start/station_load" ;
-    prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds .
+    prov:wasDerivedFrom dossier:run_20261127T093659_ab7260441ace46cf-parameters-ds .
 
-<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-gripperInwardPosition-1> a for:Setting , prov:Entity ;
-    for:parameter param:gripperInwardPosition ;
+<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-gripperInwardPosition-1> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:gripperInwardPosition ;
     for:gripper <system/frame/2#gripper-1> ;
     rdfs:comment "Configured in the FoFa UI only; not transferred to or verified on the machine (parameters.json: ui_only_status configured_in_ui_not_transferred_or_verified_on_machine)." ;
     qudt:value 110 ;
     qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "parameters.json#/ui_only_parameters/gripper_positions/positions/0" ;
-    prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds .
+    prov:wasDerivedFrom dossier:run_20261127T093659_ab7260441ace46cf-parameters-ds .
 
-<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-gripperInwardPosition-2> a for:Setting , prov:Entity ;
-    for:parameter param:gripperInwardPosition ;
+<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-gripperInwardPosition-2> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:gripperInwardPosition ;
     for:gripper <system/frame/2#gripper-2> ;
     rdfs:comment "Configured in the FoFa UI only; not transferred to or verified on the machine (parameters.json: ui_only_status configured_in_ui_not_transferred_or_verified_on_machine)." ;
     qudt:value 110 ;
     qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "parameters.json#/ui_only_parameters/gripper_positions/positions/1" ;
-    prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds .
+    prov:wasDerivedFrom dossier:run_20261127T093659_ab7260441ace46cf-parameters-ds .
 
-<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-gripperInwardPosition-3> a for:Setting , prov:Entity ;
-    for:parameter param:gripperInwardPosition ;
+<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-gripperInwardPosition-3> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:gripperInwardPosition ;
     for:gripper <system/frame/2#gripper-3> ;
     rdfs:comment "Configured in the FoFa UI only; not transferred to or verified on the machine (parameters.json: ui_only_status configured_in_ui_not_transferred_or_verified_on_machine)." ;
     qudt:value 110 ;
     qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "parameters.json#/ui_only_parameters/gripper_positions/positions/2" ;
-    prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds .
+    prov:wasDerivedFrom dossier:run_20261127T093659_ab7260441ace46cf-parameters-ds .
 
-<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-gripperInwardPosition-4> a for:Setting , prov:Entity ;
-    for:parameter param:gripperInwardPosition ;
+<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-gripperInwardPosition-4> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:gripperInwardPosition ;
     for:gripper <system/frame/2#gripper-4> ;
     rdfs:comment "Configured in the FoFa UI only; not transferred to or verified on the machine (parameters.json: ui_only_status configured_in_ui_not_transferred_or_verified_on_machine)." ;
     qudt:value 110 ;
     qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "parameters.json#/ui_only_parameters/gripper_positions/positions/3" ;
-    prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds .
+    prov:wasDerivedFrom dossier:run_20261127T093659_ab7260441ace46cf-parameters-ds .
 
-<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-gripperInwardPosition-5> a for:Setting , prov:Entity ;
-    for:parameter param:gripperInwardPosition ;
+<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-gripperInwardPosition-5> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:gripperInwardPosition ;
     for:gripper <system/frame/2#gripper-5> ;
     rdfs:comment "Configured in the FoFa UI only; not transferred to or verified on the machine (parameters.json: ui_only_status configured_in_ui_not_transferred_or_verified_on_machine)." ;
     qudt:value 110 ;
     qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "parameters.json#/ui_only_parameters/gripper_positions/positions/4" ;
-    prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds .
+    prov:wasDerivedFrom dossier:run_20261127T093659_ab7260441ace46cf-parameters-ds .
 
-<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-gripperInwardPosition-6> a for:Setting , prov:Entity ;
-    for:parameter param:gripperInwardPosition ;
+<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-gripperInwardPosition-6> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:gripperInwardPosition ;
     for:gripper <system/frame/2#gripper-6> ;
     rdfs:comment "Configured in the FoFa UI only; not transferred to or verified on the machine (parameters.json: ui_only_status configured_in_ui_not_transferred_or_verified_on_machine)." ;
     qudt:value 110 ;
     qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "parameters.json#/ui_only_parameters/gripper_positions/positions/5" ;
-    prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds .
+    prov:wasDerivedFrom dossier:run_20261127T093659_ab7260441ace46cf-parameters-ds .
 
-<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-gripperInwardPosition-7> a for:Setting , prov:Entity ;
-    for:parameter param:gripperInwardPosition ;
+<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-gripperInwardPosition-7> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:gripperInwardPosition ;
     for:gripper <system/frame/2#gripper-7> ;
     rdfs:comment "Configured in the FoFa UI only; not transferred to or verified on the machine (parameters.json: ui_only_status configured_in_ui_not_transferred_or_verified_on_machine)." ;
     qudt:value 110 ;
     qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "parameters.json#/ui_only_parameters/gripper_positions/positions/6" ;
-    prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds .
+    prov:wasDerivedFrom dossier:run_20261127T093659_ab7260441ace46cf-parameters-ds .
 
-<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-gripperInwardPosition-8> a for:Setting , prov:Entity ;
-    for:parameter param:gripperInwardPosition ;
+<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-gripperInwardPosition-8> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:gripperInwardPosition ;
     for:gripper <system/frame/2#gripper-8> ;
     rdfs:comment "Configured in the FoFa UI only; not transferred to or verified on the machine (parameters.json: ui_only_status configured_in_ui_not_transferred_or_verified_on_machine)." ;
     qudt:value 110 ;
     qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "parameters.json#/ui_only_parameters/gripper_positions/positions/7" ;
-    prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds .
+    prov:wasDerivedFrom dossier:run_20261127T093659_ab7260441ace46cf-parameters-ds .
 
-<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-pressProfile> a for:Setting , prov:Entity ;
-    for:parameter param:pressProfile ;
+<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-pressProfile> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:pressProfile ;
     rdf:value "Teil_5mm: Approach1 (position) position 252 mm, force 1000 N, velocity 80 mm/s; Approach2 (position) position 287 mm, force 10000 N, velocity 60 mm/s; Approach3 (position) position 302 mm, force 10000 N, velocity 35 mm/s; Aproach4 (position) position 304 mm, force 10000 N, velocity 15 mm/s; Retract1 (position) position 290 mm, force 10000 N, velocity 5 mm/s; Retract2 (position) position 0 mm, force 10000 N, velocity 80 mm/s" ;
     for:profile (
         [ a for:ProfilePoint ; for:position [ a qudt:QuantityValue ; qudt:value 252 ; qudt:hasUnit unit:MilliM ] ; for:speed [ a qudt:QuantityValue ; qudt:value 80 ; qudt:hasUnit unit:MilliM-PER-SEC ] ]
@@ -252,34 +253,34 @@
     ) ;
     rdfs:comment "Configured in the FoFa UI only; not transferred to or verified on the machine (parameters.json: ui_only_status configured_in_ui_not_transferred_or_verified_on_machine)." ;
     dcterms:source "parameters.json#/ui_only_parameters/press_profile" ;
-    prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds .
+    prov:wasDerivedFrom dossier:run_20261127T093659_ab7260441ace46cf-parameters-ds .
 
-<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-cameraPose-1> a for:Setting , prov:Entity ;
-    for:parameter param:cameraPose ;
+<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-cameraPose-1> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:cameraPose ;
     rdf:value "optical centre (-440, 464, 495.5) mm, view direction (0.0234, -0.0094, -0.9997), image up (-0.1373, -0.9905, 0.0061); reference frame gripper_frame_reference_point" ;
     rdfs:comment "Supplied camera pose of capture 1 (merge_report.json: reference_frame_alignment anchored_to_supplied_camera_1_pose_not_independently_verified)." ;
     dcterms:source "inspection/merged/merge_report.json#/settings/poses/0" ;
-    prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-inspection-merged-merge-report-ds .
+    prov:wasDerivedFrom dossier:run_20261127T093659_ab7260441ace46cf-inspection-merged-merge-report-ds .
 
-<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-cameraPose-2> a for:Setting , prov:Entity ;
-    for:parameter param:cameraPose ;
+<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-cameraPose-2> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:cameraPose ;
     rdf:value "optical centre (-788.4, 457.8, 390.6) mm, view direction (0.5899, 0.0194, -0.8072), image up (-0.2119, -0.9609, -0.178); reference frame gripper_frame_reference_point" ;
     rdfs:comment "Supplied camera pose of capture 2 (merge_report.json: reference_frame_alignment anchored_to_supplied_camera_1_pose_not_independently_verified)." ;
     dcterms:source "inspection/merged/merge_report.json#/settings/poses/1" ;
-    prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-inspection-merged-merge-report-ds .
+    prov:wasDerivedFrom dossier:run_20261127T093659_ab7260441ace46cf-inspection-merged-merge-report-ds .
 
-<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-cameraPose-3> a for:Setting , prov:Entity ;
-    for:parameter param:cameraPose ;
+<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-cameraPose-3> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:cameraPose ;
     rdf:value "optical centre (-522.9, 137.8, 353.9) mm, view direction (0.1385, 0.5636, -0.8144), image up (0.0945, -0.8261, -0.5556); reference frame gripper_frame_reference_point" ;
     rdfs:comment "Supplied camera pose of capture 3 (merge_report.json: reference_frame_alignment anchored_to_supplied_camera_1_pose_not_independently_verified)." ;
     dcterms:source "inspection/merged/merge_report.json#/settings/poses/2" ;
-    prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-inspection-merged-merge-report-ds .
+    prov:wasDerivedFrom dossier:run_20261127T093659_ab7260441ace46cf-inspection-merged-merge-report-ds .
 
-<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-cameraPose-4> a for:Setting , prov:Entity ;
-    for:parameter param:cameraPose ;
+<workflow/instance/run_20261127T093659_ab7260441ace46cf#setting-cameraPose-4> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:cameraPose ;
     rdf:value "optical centre (-158.6, 654.5, 379.3) mm, view direction (-0.447, -0.313, -0.838), image up (0.0952, -0.9481, 0.3033); reference frame gripper_frame_reference_point" ;
     rdfs:comment "Supplied camera pose of capture 4 (merge_report.json: reference_frame_alignment anchored_to_supplied_camera_1_pose_not_independently_verified)." ;
     dcterms:source "inspection/merged/merge_report.json#/settings/poses/3" ;
-    prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-inspection-merged-merge-report-ds .
+    prov:wasDerivedFrom dossier:run_20261127T093659_ab7260441ace46cf-inspection-merged-merge-report-ds .
 
 # <<< upload settings run_20261127T093659_ab7260441ace46cf <<<

@@ -1,0 +1,533 @@
+@prefix vpd: <http://purl.org/vpd/terms#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix ssn: <http://www.w3.org/ns/ssn/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix wild: <http://purl.org/wild/vocab#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix prof: <http://www.w3.org/ns/dx/prof/> .
+@prefix role: <http://www.w3.org/ns/dx/prof/role/> .
+
+# The minimal terms of a process-aware data catalog, for any process, hand-written: first our own terms (vpd:), then the terms reused from other vocabularies
+# (see "Reused terms" below). The terms for stamp forming are in stamp-forming/vocabulary-stamp-forming.ttl.
+#
+# RDFS only: labels, comments, domains and ranges, for people and tools looking a term up. Nothing here is needed
+# to answer the competency questions; the value rules are in the shape files (SHACL). Domains and ranges state
+# how the terms are used here; the queries run without inference.
+#
+# The vpd: terms are provisional (see AGENTS.md, open points).
+
+<http://purl.org/vpd/terms> a owl:Ontology ;
+    rdfs:label "VPD terms"@en ;
+    rdfs:comment "Our terms for a process-aware data catalog: settings, their parameters, and the step in which the data of a sensor matters. Provisional."@en .
+
+# Sensors and the workflow
+
+vpd:hasRelevanceDuringActivity a rdf:Property ;
+    rdfs:label "has relevance during activity"@en ;
+    rdfs:comment "The step in which the data of this sensor matters. To find the time window in a run, take the start and end time of that step in the same run. It is stated once per sensor and holds for every run. A sensor can have several relevant steps. Data from outside the window still exists, but is not what the sensor is there for. The link is on the sensor and not on the observed property, because the relevant step depends on where the sensor is and where the material is at that time. This is a shortcut until the model says where the material is in each step. See docs/observation-context.md."@en ;
+    rdfs:domain sosa:Sensor ;
+    rdfs:range wild:Activity ;
+    rdfs:isDefinedBy <http://purl.org/vpd/terms> .
+
+# Settings
+
+vpd:Setting a rdfs:Class ;
+    rdfs:label "Setting"@en ;
+    rdfs:comment "The value that a parameter (vpd:parameter) had in one run. It is used (prov:used) by the step it applies to. How the value is written is up to the use case."@en ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:isDefinedBy <http://purl.org/vpd/terms> .
+
+vpd:parameter a rdf:Property ;
+    rdfs:label "parameter"@en ;
+    rdfs:comment "The parameter that this setting gives a value for. A parameter is an input (ssn:Input) of a step of the plan."@en ;
+    rdfs:domain vpd:Setting ;
+    rdfs:range ssn:Input ;
+    rdfs:isDefinedBy <http://purl.org/vpd/terms> .
+
+# Reused terms
+
+# Terms from other vocabularies that the files in data/ use. Each comment says how the VPD uses the term. The examples
+# are not limited to stamp forming.
+# The official definition is in the vocabulary named by rdfs:isDefinedBy. No domains or ranges are added here.
+
+# WiLD: workflows and runs
+
+wild:WorkflowModel a rdfs:Class ;
+    rdfs:label "Workflow model"@en ;
+    rdfs:comment "A process plan: the steps of a process, independent of any run."@en ;
+    rdfs:isDefinedBy <http://purl.org/wild/vocab#> .
+
+wild:AtomicActivity a rdfs:Class ;
+    rdfs:label "Atomic activity"@en ;
+    rdfs:comment "A step of the plan that is not split further, e.g. heating."@en ;
+    rdfs:isDefinedBy <http://purl.org/wild/vocab#> .
+
+wild:SequentialActivity a rdfs:Class ;
+    rdfs:label "Sequential activity"@en ;
+    rdfs:comment "A step made of child steps that run one after another."@en ;
+    rdfs:isDefinedBy <http://purl.org/wild/vocab#> .
+
+wild:ParallelActivity a rdfs:Class ;
+    rdfs:label "Parallel activity"@en ;
+    rdfs:comment "A step made of child steps that run at the same time."@en ;
+    rdfs:isDefinedBy <http://purl.org/wild/vocab#> .
+
+wild:WorkflowInstance a rdfs:Class ;
+    rdfs:label "Workflow instance"@en ;
+    rdfs:comment "One run of a workflow model."@en ;
+    rdfs:isDefinedBy <http://purl.org/wild/vocab#> .
+
+wild:ActivityInstance a rdfs:Class ;
+    rdfs:label "Activity instance"@en ;
+    rdfs:comment "One step as it happened in one run."@en ;
+    rdfs:isDefinedBy <http://purl.org/wild/vocab#> .
+
+wild:hasBehaviour a rdf:Property ;
+    rdfs:label "has behaviour"@en ;
+    rdfs:comment "Links a workflow model to its top step."@en ;
+    rdfs:isDefinedBy <http://purl.org/wild/vocab#> .
+
+wild:hasChildActivities a rdf:Property ;
+    rdfs:label "has child activities"@en ;
+    rdfs:comment "The child steps as an ordered list."@en ;
+    rdfs:isDefinedBy <http://purl.org/wild/vocab#> .
+
+wild:hasChildActivity a rdf:Property ;
+    rdfs:label "has child activity"@en ;
+    rdfs:comment "One child step. Repeats the list entries without their order, for simple queries."@en ;
+    rdfs:isDefinedBy <http://purl.org/wild/vocab#> .
+
+wild:workflowInstanceOf a rdf:Property ;
+    rdfs:label "workflow instance of"@en ;
+    rdfs:comment "Links a run to its workflow model."@en ;
+    rdfs:isDefinedBy <http://purl.org/wild/vocab#> .
+
+wild:activityInstanceOf a rdf:Property ;
+    rdfs:label "activity instance of"@en ;
+    rdfs:comment "Links a step of a run to the step of the plan."@en ;
+    rdfs:isDefinedBy <http://purl.org/wild/vocab#> .
+
+wild:inWorkflowInstance a rdf:Property ;
+    rdfs:label "in workflow instance"@en ;
+    rdfs:comment "Links a step of a run to its run."@en ;
+    rdfs:isDefinedBy <http://purl.org/wild/vocab#> .
+
+wild:hasState a rdf:Property ;
+    rdfs:label "has state"@en ;
+    rdfs:comment "The state of a run or of one of its steps."@en ;
+    rdfs:isDefinedBy <http://purl.org/wild/vocab#> .
+
+wild:done rdfs:label "done"@en ;
+    rdfs:comment "State: finished."@en ;
+    rdfs:isDefinedBy <http://purl.org/wild/vocab#> .
+
+wild:uninitialized rdfs:label "uninitialized"@en ;
+    rdfs:comment "State: not started."@en ;
+    rdfs:isDefinedBy <http://purl.org/wild/vocab#> .
+
+# SOSA: sensors and observations
+
+sosa:Sensor a rdfs:Class ;
+    rdfs:label "Sensor"@en ;
+    rdfs:comment "A device or channel that observes a property."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/sosa/> .
+
+sosa:Platform a rdfs:Class ;
+    rdfs:label "Platform"@en ;
+    rdfs:comment "What a sensor is mounted on, e.g. a machine or a part of a machine."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/sosa/> .
+
+sosa:ObservableProperty a rdfs:Class ;
+    rdfs:label "Observable property"@en ;
+    rdfs:comment "What can be observed, e.g. a temperature or a position."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/sosa/> .
+
+sosa:FeatureOfInterest a rdfs:Class ;
+    rdfs:label "Feature of interest"@en ;
+    rdfs:comment "The thing an observation is about, e.g. a workpiece, a machine or a step of a run."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/sosa/> .
+
+sosa:Observation a rdfs:Class ;
+    rdfs:label "Observation"@en ;
+    rdfs:comment "One act of observing: a channel recorded during a run, or a value that somebody wrote down."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/sosa/> .
+
+sosa:Result a rdfs:Class ;
+    rdfs:label "Result"@en ;
+    rdfs:comment "The outcome of an observation. Also typed on the channel datasets."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/sosa/> .
+
+sosa:hasFeatureOfInterest a rdf:Property ;
+    rdfs:label "has feature of interest"@en ;
+    rdfs:comment "Links an observation to the thing it is about."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/sosa/> .
+
+sosa:hasResult a rdf:Property ;
+    rdfs:label "has result"@en ;
+    rdfs:comment "Links an observation to its dataset or value."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/sosa/> .
+
+sosa:isHostedBy a rdf:Property ;
+    rdfs:label "is hosted by"@en ;
+    rdfs:comment "Links a sensor to the platform it sits on."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/sosa/> .
+
+sosa:madeBySensor a rdf:Property ;
+    rdfs:label "made by sensor"@en ;
+    rdfs:comment "Links an observation to the sensor that made it."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/sosa/> .
+
+sosa:observedProperty a rdf:Property ;
+    rdfs:label "observed property"@en ;
+    rdfs:comment "Links an observation to the property it observed."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/sosa/> .
+
+sosa:observes a rdf:Property ;
+    rdfs:label "observes"@en ;
+    rdfs:comment "Links a sensor to the property it observes."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/sosa/> .
+
+# SSN: systems and inputs
+
+ssn:System a rdfs:Class ;
+    rdfs:label "System"@en ;
+    rdfs:comment "A machine, a setup of machines, or a part of a machine."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/ssn/> .
+
+ssn:Input a rdfs:Class ;
+    rdfs:label "Input"@en ;
+    rdfs:comment "A parameter of a step, e.g. a temperature or a force."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/ssn/> .
+
+ssn:hasInput a rdf:Property ;
+    rdfs:label "has input"@en ;
+    rdfs:comment "Links a step of the plan to a parameter it needs."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/ssn/> .
+
+ssn:implementedBy a rdf:Property ;
+    rdfs:label "implemented by"@en ;
+    rdfs:comment "Links a step of the plan to the system that carries it out."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/ssn/> .
+
+# PROV: provenance
+
+prov:Entity a rdfs:Class ;
+    rdfs:label "Entity"@en ;
+    rdfs:comment "A thing whose origin can be described, e.g. a material or a setting."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov#> .
+
+prov:startedAtTime a rdf:Property ;
+    rdfs:label "started at time"@en ;
+    rdfs:comment "When a run, a step or a recording started."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov#> .
+
+prov:endedAtTime a rdf:Property ;
+    rdfs:label "ended at time"@en ;
+    rdfs:comment "When a run, a step or a recording ended."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov#> .
+
+prov:used a rdf:Property ;
+    rdfs:label "used"@en ;
+    rdfs:comment "Links a step of a run to something it used, e.g. a setting or a material."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov#> .
+
+prov:wasDerivedFrom a rdf:Property ;
+    rdfs:label "was derived from"@en ;
+    rdfs:comment "Links something to its source, e.g. a run to its log file or a workpiece to the parts it was made from."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov#> .
+
+prov:wasGeneratedBy a rdf:Property ;
+    rdfs:label "was generated by"@en ;
+    rdfs:comment "Links a channel dataset to the observation that made it."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov#> .
+
+# DCAT: datasets
+
+dcat:Catalog a rdfs:Class ;
+    rdfs:label "Catalog"@en ;
+    rdfs:comment "A catalog that lists datasets."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/dcat#> .
+
+dcat:Dataset a rdfs:Class ;
+    rdfs:label "Dataset"@en ;
+    rdfs:comment "A collection of data, e.g. one channel of a run or a logbook."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/dcat#> .
+
+dcat:Distribution a rdfs:Class ;
+    rdfs:label "Distribution"@en ;
+    rdfs:comment "A downloadable form of a dataset."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/dcat#> .
+
+dcat:dataset a rdf:Property ;
+    rdfs:label "dataset"@en ;
+    rdfs:comment "Links the catalog to a dataset."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/dcat#> .
+
+dcat:distribution a rdf:Property ;
+    rdfs:label "distribution"@en ;
+    rdfs:comment "Links a dataset to its downloadable form."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/dcat#> .
+
+dcat:downloadURL a rdf:Property ;
+    rdfs:label "download URL"@en ;
+    rdfs:comment "The download address of a distribution."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/dcat#> .
+
+dcat:mediaType a rdf:Property ;
+    rdfs:label "media type"@en ;
+    rdfs:comment "The file format of a distribution, e.g. text/csv. Written as text here."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/dcat#> .
+
+# Dublin Core: general description
+
+dcterms:title a rdf:Property ;
+    rdfs:label "title"@en ;
+    rdfs:comment "Name of a catalog, dataset or series."@en ;
+    rdfs:isDefinedBy <http://purl.org/dc/terms/> .
+
+dcterms:description a rdf:Property ;
+    rdfs:label "description"@en ;
+    rdfs:comment "Free text about a catalog, dataset or series."@en ;
+    rdfs:isDefinedBy <http://purl.org/dc/terms/> .
+
+dcterms:identifier a rdf:Property ;
+    rdfs:label "identifier"@en ;
+    rdfs:comment "A given number or code, e.g. the number of a run or the name of a channel."@en ;
+    rdfs:isDefinedBy <http://purl.org/dc/terms/> .
+
+dcterms:isPartOf a rdf:Property ;
+    rdfs:label "is part of"@en ;
+    rdfs:comment "Links a part to its whole: run to study, study to campaign, observation to run."@en ;
+    rdfs:isDefinedBy <http://purl.org/dc/terms/> .
+
+dcterms:conformsTo a rdf:Property ;
+    rdfs:label "conforms to"@en ;
+    rdfs:comment "The profile that the catalog follows, or the standard that a file of a profile follows."@en ;
+    rdfs:isDefinedBy <http://purl.org/dc/terms/> .
+
+dcterms:format a rdf:Property ;
+    rdfs:label "format"@en ;
+    rdfs:comment "The file format of a file that belongs to a profile."@en ;
+    rdfs:isDefinedBy <http://purl.org/dc/terms/> .
+
+# PROF: application profiles (profiles.ttl)
+
+prof:Profile a rdfs:Class ;
+    rdfs:label "Profile"@en ;
+    rdfs:comment "A set of rules and explanations for using other vocabularies, e.g. VPD-AP."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/dx/prof/> .
+
+prof:ResourceDescriptor a rdfs:Class ;
+    rdfs:label "Resource descriptor"@en ;
+    rdfs:comment "Describes one file of a profile: its role, its format and where it is."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/dx/prof/> .
+
+prof:isProfileOf a rdf:Property ;
+    rdfs:label "is profile of"@en ;
+    rdfs:comment "A vocabulary or profile that this profile builds on."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/dx/prof/> .
+
+prof:hasResource a rdf:Property ;
+    rdfs:label "has resource"@en ;
+    rdfs:comment "A file of the profile, described by a resource descriptor."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/dx/prof/> .
+
+prof:hasArtifact a rdf:Property ;
+    rdfs:label "has artifact"@en ;
+    rdfs:comment "Where the file can be downloaded."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/dx/prof/> .
+
+prof:hasRole a rdf:Property ;
+    rdfs:label "has role"@en ;
+    rdfs:comment "What the file does in the profile."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/dx/prof/> .
+
+prof:hasToken a rdf:Property ;
+    rdfs:label "has token"@en ;
+    rdfs:comment "A short name of the profile."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/dx/prof/> .
+
+role:constraints a rdfs:Resource ;
+    rdfs:label "Constraints"@en ;
+    rdfs:comment "The file holds rules."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/dx/prof/role/> .
+
+role:vocabulary a rdfs:Resource ;
+    rdfs:label "Vocabulary"@en ;
+    rdfs:comment "The file explains terms."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/dx/prof/role/> .
+
+role:guidance a rdfs:Resource ;
+    rdfs:label "Guidance"@en ;
+    rdfs:comment "The file explains how to use the profile."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/dx/prof/role/> .
+
+# RDF: basic building blocks
+
+rdf:Property a rdfs:Class ;
+    rdfs:label "Property"@en ;
+    rdfs:comment "A link or attribute. Used in this file."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+rdf:type a rdf:Property ;
+    rdfs:label "type"@en ;
+    rdfs:comment "Says which class something belongs to (written \"a\")."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+rdf:List a rdfs:Class ;
+    rdfs:label "List"@en ;
+    rdfs:comment "An ordered list, e.g. of child steps."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+rdf:first a rdf:Property ;
+    rdfs:label "first"@en ;
+    rdfs:comment "The first item of a list."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+rdf:rest a rdf:Property ;
+    rdfs:label "rest"@en ;
+    rdfs:comment "The remaining items of a list."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+rdf:nil rdfs:label "nil"@en ;
+    rdfs:comment "The empty list; ends every list."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+rdf:langString a rdfs:Datatype ;
+    rdfs:label "lang string"@en ;
+    rdfs:comment "Text with a language tag."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+# RDFS: labels and definitions
+
+rdfs:label a rdf:Property ;
+    rdfs:label "label"@en ;
+    rdfs:comment "The readable name."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2000/01/rdf-schema#> .
+
+rdfs:comment a rdf:Property ;
+    rdfs:label "comment"@en ;
+    rdfs:comment "An explanation in free text."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2000/01/rdf-schema#> .
+
+rdfs:Class a rdfs:Class ;
+    rdfs:label "Class"@en ;
+    rdfs:comment "A group of things. Used in this file."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2000/01/rdf-schema#> .
+
+rdfs:Datatype a rdfs:Class ;
+    rdfs:label "Datatype"@en ;
+    rdfs:comment "A type of literal value. Used in this file."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2000/01/rdf-schema#> .
+
+rdfs:domain a rdf:Property ;
+    rdfs:label "domain"@en ;
+    rdfs:comment "What a property is used on. Used in this file."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2000/01/rdf-schema#> .
+
+rdfs:range a rdf:Property ;
+    rdfs:label "range"@en ;
+    rdfs:comment "What a property points to. Used in this file."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2000/01/rdf-schema#> .
+
+rdfs:subClassOf a rdf:Property ;
+    rdfs:label "sub class of"@en ;
+    rdfs:comment "Says that one class is part of a wider class. Used in this file."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2000/01/rdf-schema#> .
+
+rdfs:isDefinedBy a rdf:Property ;
+    rdfs:label "is defined by"@en ;
+    rdfs:comment "The vocabulary a term comes from. Used in this file."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2000/01/rdf-schema#> .
+
+# OWL
+
+owl:Ontology a rdfs:Class ;
+    rdfs:label "Ontology"@en ;
+    rdfs:comment "A vocabulary. Used for the VPD terms and the FOR terms."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2002/07/owl#> .
+
+# XSD: datatypes
+
+xsd:dateTime a rdfs:Datatype ;
+    rdfs:label "date time"@en ;
+    rdfs:comment "A date with a time."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2001/XMLSchema#> .
+
+# SHACL: validation rules (*shapes*.ttl)
+
+sh:NodeShape a rdfs:Class ;
+    rdfs:label "Node shape"@en ;
+    rdfs:comment "A set of rules that a thing must follow."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/shacl#> .
+
+sh:targetClass a rdf:Property ;
+    rdfs:label "target class"@en ;
+    rdfs:comment "Applies a shape to all members of a class."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/shacl#> .
+
+sh:property a rdf:Property ;
+    rdfs:label "property"@en ;
+    rdfs:comment "Adds a rule about a property."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/shacl#> .
+
+sh:path a rdf:Property ;
+    rdfs:label "path"@en ;
+    rdfs:comment "The property or path that a rule checks."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/shacl#> .
+
+sh:inversePath a rdf:Property ;
+    rdfs:label "inverse path"@en ;
+    rdfs:comment "Follows a property backwards."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/shacl#> .
+
+sh:zeroOrMorePath a rdf:Property ;
+    rdfs:label "zero or more path"@en ;
+    rdfs:comment "Follows a property any number of times, e.g. along a list."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/shacl#> .
+
+sh:class a rdf:Property ;
+    rdfs:label "class"@en ;
+    rdfs:comment "The value must belong to this class."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/shacl#> .
+
+sh:in a rdf:Property ;
+    rdfs:label "in"@en ;
+    rdfs:comment "The value must be in this list."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/shacl#> .
+
+sh:equals a rdf:Property ;
+    rdfs:label "equals"@en ;
+    rdfs:comment "The values must be the same as those of another property."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/shacl#> .
+
+sh:node a rdf:Property ;
+    rdfs:label "node"@en ;
+    rdfs:comment "The value must follow another shape."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/shacl#> .
+
+sh:minCount a rdf:Property ;
+    rdfs:label "min count"@en ;
+    rdfs:comment "At least this many values."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/shacl#> .
+
+sh:maxCount a rdf:Property ;
+    rdfs:label "max count"@en ;
+    rdfs:comment "At most this many values."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/shacl#> .
+
+sh:or a rdf:Property ;
+    rdfs:label "or"@en ;
+    rdfs:comment "At least one of the listed shapes must hold."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/shacl#> .
+
+sh:xone a rdf:Property ;
+    rdfs:label "xone"@en ;
+    rdfs:comment "Exactly one of the listed shapes must hold."@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/shacl#> .

@@ -1,0 +1,81 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <http://purl.org/for/shape#> .
+@prefix for: <http://purl.org/for/terms#> .
+@prefix vpd: <http://purl.org/vpd/terms#> .
+@prefix param: <http://purl.org/for/param#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix quantitykind: <http://qudt.org/vocab/quantitykind/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Rules for the values of the parameters that both plants use (inputs.ttl), and for profile points.
+# The rules of one plant are in ict/shapes-ict.ttl and fofa/shapes-inframe.ttl; the laminate is in shapes-laminate.ttl.
+# For each param:X, shape:X requires every setting that points to it (^vpd:parameter) to conform to shape:XValue.
+# Split by hand from the output of journal_to_ttl.py.
+
+shape:gripperTensionHeating a sh:NodeShape ;
+    sh:targetNode param:gripperTensionHeating ;
+    sh:property [ sh:path [ sh:inversePath vpd:parameter ] ; sh:node shape:gripperTensionHeatingValue ] .
+
+shape:gripperTensionHeatingValue a sh:NodeShape ;
+    rdfs:label "Value of Gripper tension during heating"@en ;
+    rdfs:comment "One setting of param:gripperTensionHeating: a number."@en ;
+    sh:class vpd:Setting ;
+    sh:property [ sh:path vpd:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:gripperTensionHeating ] ;
+    sh:property [ sh:path qudt:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
+    sh:property [ sh:path qudt:hasUnit ; sh:maxCount 0 ] .
+
+shape:gripperTensionForming a sh:NodeShape ;
+    sh:targetNode param:gripperTensionForming ;
+    sh:property [ sh:path [ sh:inversePath vpd:parameter ] ; sh:node shape:gripperTensionFormingValue ] .
+
+shape:gripperTensionFormingValue a sh:NodeShape ;
+    rdfs:label "Value of Gripper tension during forming"@en ;
+    rdfs:comment "One setting of param:gripperTensionForming: a number."@en ;
+    sh:class vpd:Setting ;
+    sh:property [ sh:path vpd:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:gripperTensionForming ] ;
+    sh:property [ sh:path qudt:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
+    sh:property [ sh:path qudt:hasUnit ; sh:maxCount 0 ] .
+
+shape:moldTemperatureTop a sh:NodeShape ;
+    sh:targetNode param:moldTemperatureTop ;
+    sh:property [ sh:path [ sh:inversePath vpd:parameter ] ; sh:node shape:moldTemperatureTopValue ] .
+
+shape:moldTemperatureTopValue a sh:NodeShape ;
+    rdfs:label "Value of Mold temperature goal top"@en ;
+    rdfs:comment "One setting of param:moldTemperatureTop: a number in DEG_C."@en ;
+    sh:class vpd:Setting ;
+    sh:property [ sh:path vpd:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:moldTemperatureTop ] ;
+    sh:property [ sh:path qudt:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
+    sh:property [ sh:path qudt:hasUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:DEG_C ] ;
+    sh:property [ sh:path qudt:hasQuantityKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue quantitykind:Temperature ] .
+
+shape:moldTemperatureBottom a sh:NodeShape ;
+    sh:targetNode param:moldTemperatureBottom ;
+    sh:property [ sh:path [ sh:inversePath vpd:parameter ] ; sh:node shape:moldTemperatureBottomValue ] .
+
+shape:moldTemperatureBottomValue a sh:NodeShape ;
+    rdfs:label "Value of Mold temperature goal bottom"@en ;
+    rdfs:comment "One setting of param:moldTemperatureBottom: a number in DEG_C."@en ;
+    sh:class vpd:Setting ;
+    sh:property [ sh:path vpd:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:moldTemperatureBottom ] ;
+    sh:property [ sh:path qudt:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
+    sh:property [ sh:path qudt:hasUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:DEG_C ] ;
+    sh:property [ sh:path qudt:hasQuantityKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue quantitykind:Temperature ] .
+
+shape:ProfilePoint a sh:NodeShape ;
+    rdfs:label "Profile point"@en ;
+    sh:class for:ProfilePoint ;
+    sh:property [ sh:path for:position ; sh:minCount 1 ; sh:maxCount 1 ; sh:node shape:LengthMilliM ] ;
+    sh:property [ sh:path for:speed ; sh:minCount 1 ; sh:maxCount 1 ; sh:node shape:SpeedMilliMPerSec ] .
+
+shape:LengthMilliM a sh:NodeShape ;
+    sh:class qudt:QuantityValue ;
+    sh:property [ sh:path qudt:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
+    sh:property [ sh:path qudt:hasUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:MilliM ] .
+
+shape:SpeedMilliMPerSec a sh:NodeShape ;
+    sh:class qudt:QuantityValue ;
+    sh:property [ sh:path qudt:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
+    sh:property [ sh:path qudt:hasUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:MilliM-PER-SEC ] .

@@ -8,9 +8,9 @@ describe('seed data', () => {
     const files = await seedFiles(DATA)
     expect(files).toEqual(
       expect.arrayContaining([
-        'shapes.ttl',
-        'systems.ttl',
-        'workflow-ict.ttl',
+        'stamp-forming/shapes.ttl',
+        'stamp-forming/ict/systems.ttl',
+        'stamp-forming/ict/workflow-ict.ttl',
         'demo-runs/run_20260401_142533/vpd.ttl',
         'demo-runs/journal-demo.ttl',
       ]),
@@ -47,7 +47,7 @@ describe('seed data', () => {
     const graph = merge(await dataGraph())
     const setting = n(BASE + 'workflow/instance/aplus-37#setting-pressForce')
     graph.removeQuads(graph.getQuads(setting, n(NS.qudt + 'hasUnit'), null, null))
-    await expect(validateSeedGraph(graph)).rejects.toThrow(/shapes\.ttl/)
+    await expect(validateSeedGraph(graph)).rejects.toThrow(/does not satisfy the shapes/)
   })
 
   it('rejects a laminate used by two runs', async () => {

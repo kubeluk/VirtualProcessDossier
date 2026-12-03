@@ -12,7 +12,7 @@ import WindowChip from './WindowChip.vue'
 const props = defineProps<{ sensors: string[]; graph: Store }>()
 
 const relevance = (sensor: string) =>
-  objects(props.graph, sensor, NS.for + 'hasRelevanceDuringActivity')
+  objects(props.graph, sensor, NS.vpd + 'hasRelevanceDuringActivity')
     .map((t) => t.value)
     .sort()
 const key = (steps: string[]) => steps.join(' ')

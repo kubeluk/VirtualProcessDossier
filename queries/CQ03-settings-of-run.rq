@@ -9,17 +9,17 @@ PREFIX ssn: <http://www.w3.org/ns/ssn/>
 PREFIX qudt: <http://qudt.org/schema/qudt/>
 PREFIX wild: <http://purl.org/wild/vocab#>
 PREFIX for: <http://purl.org/for/terms#>
-PREFIX vpd: <http://purl.org/for/vpd#>
+PREFIX vpd: <http://purl.org/vpd/terms#>
+PREFIX dossier: <http://purl.org/for/vpd#>
 PREFIX activity: <http://purl.org/for/activity#>
 PREFIX param: <http://purl.org/for/param#>
-PREFIX parameter: <http://purl.org/for/parameter#>
 PREFIX property: <http://purl.org/for/property#>
 PREFIX quantitykind: <http://qudt.org/vocab/quantitykind/>
 PREFIX geo: <http://www.opengis.net/ont/geosparql#>
 # CQ3: Which parameter values were set in run R, which step and machine used each, and where was each gripper?
 SELECT ?step ?machine ?parameter ?value ?unit ?gripper ?side WHERE {
   ?i wild:inWorkflowInstance <http://purl.org/for/workflow/instance/aplus-37#it> ; wild:activityInstanceOf ?step ; prov:used ?s .
-  ?s a for:Setting ; for:parameter ?parameter .
+  ?s a vpd:Setting ; vpd:parameter ?parameter .
   OPTIONAL { ?step ssn:implementedBy ?m . ?m rdfs:label ?machine }
   OPTIONAL { ?s qudt:value ?n } OPTIONAL { ?s rdf:value ?t } OPTIONAL { ?s qudt:hasUnit ?unit }
   OPTIONAL { ?s for:gripper/rdfs:label ?gripper } OPTIONAL { ?s for:referencePoint ?side }

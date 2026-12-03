@@ -85,7 +85,7 @@ describe('quantity metadata', () => {
   it('keeps a setting a link, although it carries its value itself', async () => {
     const term = n('urn:test:setting')
     const graph = new Store([
-      df.quad(term, n(NS.rdf + 'type'), n(NS.for + 'Setting')),
+      df.quad(term, n(NS.rdf + 'type'), n(NS.vpd + 'Setting')),
       df.quad(term, n(NS.qudt + 'value'), df.literal('280', n(NS.xsd + 'integer'))),
       df.quad(term, n(NS.qudt + 'hasUnit'), n(NS.unit + 'DEG_C')),
     ])

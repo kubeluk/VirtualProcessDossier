@@ -4,7 +4,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix ssn: <http://www.w3.org/ns/ssn/> .
 @prefix sosa: <http://www.w3.org/ns/sosa/> .
-@prefix for: <http://purl.org/for/terms#> .
+@prefix vpd: <http://purl.org/vpd/terms#> .
 @prefix activity: <http://purl.org/for/activity#> .
 @prefix property: <http://purl.org/for/property#> .
 
@@ -93,7 +93,7 @@
     dcterms:identifier "s=Messbox 24CH.Greifer24[0]" ;
     sosa:isHostedBy <system/frame/2#gripper-1> ;
     sosa:observes property:gripperForce ;
-    for:hasRelevanceDuringActivity activity:grippingFofa .
+    vpd:hasRelevanceDuringActivity activity:grippingFofa .
 
 <system/frame/2#angle-1> a sosa:Sensor ;
     rdfs:label "Gripper 1 angle sensor" ;
@@ -101,7 +101,7 @@
     dcterms:identifier "s=Messbox 24CH.Greifer24[8]" ;
     sosa:isHostedBy <system/frame/2#gripper-1> ;
     sosa:observes property:gripperAngle ;
-    for:hasRelevanceDuringActivity activity:grippingFofa .
+    vpd:hasRelevanceDuringActivity activity:grippingFofa .
 
 <system/frame/2#position-1> a sosa:Sensor ;
     rdfs:label "Gripper 1 position sensor" ;
@@ -109,7 +109,7 @@
     dcterms:identifier "s=Messbox 24CH.Greifer24[16]" ;
     sosa:isHostedBy <system/frame/2#gripper-1> ;
     sosa:observes property:gripperExtension ;
-    for:hasRelevanceDuringActivity activity:grippingFofa .
+    vpd:hasRelevanceDuringActivity activity:grippingFofa .
 
 <system/frame/2#force-2> a sosa:Sensor ;
     rdfs:label "Gripper 2 force sensor" ;
@@ -117,7 +117,7 @@
     dcterms:identifier "s=Messbox 24CH.Greifer24[1]" ;
     sosa:isHostedBy <system/frame/2#gripper-2> ;
     sosa:observes property:gripperForce ;
-    for:hasRelevanceDuringActivity activity:grippingFofa .
+    vpd:hasRelevanceDuringActivity activity:grippingFofa .
 
 <system/frame/2#angle-2> a sosa:Sensor ;
     rdfs:label "Gripper 2 angle sensor" ;
@@ -125,7 +125,7 @@
     dcterms:identifier "s=Messbox 24CH.Greifer24[9]" ;
     sosa:isHostedBy <system/frame/2#gripper-2> ;
     sosa:observes property:gripperAngle ;
-    for:hasRelevanceDuringActivity activity:grippingFofa .
+    vpd:hasRelevanceDuringActivity activity:grippingFofa .
 
 <system/frame/2#position-2> a sosa:Sensor ;
     rdfs:label "Gripper 2 position sensor" ;
@@ -133,7 +133,7 @@
     dcterms:identifier "s=Messbox 24CH.Greifer24[17]" ;
     sosa:isHostedBy <system/frame/2#gripper-2> ;
     sosa:observes property:gripperExtension ;
-    for:hasRelevanceDuringActivity activity:grippingFofa .
+    vpd:hasRelevanceDuringActivity activity:grippingFofa .
 
 <system/frame/2#force-3> a sosa:Sensor ;
     rdfs:label "Gripper 3 force sensor" ;
@@ -141,7 +141,7 @@
     dcterms:identifier "s=Messbox 24CH.Greifer24[2]" ;
     sosa:isHostedBy <system/frame/2#gripper-3> ;
     sosa:observes property:gripperForce ;
-    for:hasRelevanceDuringActivity activity:grippingFofa .
+    vpd:hasRelevanceDuringActivity activity:grippingFofa .
 
 <system/frame/2#angle-3> a sosa:Sensor ;
     rdfs:label "Gripper 3 angle sensor" ;
@@ -149,7 +149,7 @@
     dcterms:identifier "s=Messbox 24CH.Greifer24[10]" ;
     sosa:isHostedBy <system/frame/2#gripper-3> ;
     sosa:observes property:gripperAngle ;
-    for:hasRelevanceDuringActivity activity:grippingFofa .
+    vpd:hasRelevanceDuringActivity activity:grippingFofa .
 
 <system/frame/2#position-3> a sosa:Sensor ;
     rdfs:label "Gripper 3 position sensor" ;
@@ -157,7 +157,7 @@
     dcterms:identifier "s=Messbox 24CH.Greifer24[18]" ;
     sosa:isHostedBy <system/frame/2#gripper-3> ;
     sosa:observes property:gripperExtension ;
-    for:hasRelevanceDuringActivity activity:grippingFofa .
+    vpd:hasRelevanceDuringActivity activity:grippingFofa .
 
 <system/frame/2#force-4> a sosa:Sensor ;
     rdfs:label "Gripper 4 force sensor" ;
@@ -165,7 +165,7 @@
     dcterms:identifier "s=Messbox 24CH.Greifer24[3]" ;
     sosa:isHostedBy <system/frame/2#gripper-4> ;
     sosa:observes property:gripperForce ;
-    for:hasRelevanceDuringActivity activity:grippingFofa .
+    vpd:hasRelevanceDuringActivity activity:grippingFofa .
 
 <system/frame/2#angle-4> a sosa:Sensor ;
     rdfs:label "Gripper 4 angle sensor" ;
@@ -173,7 +173,7 @@
     dcterms:identifier "s=Messbox 24CH.Greifer24[11]" ;
     sosa:isHostedBy <system/frame/2#gripper-4> ;
     sosa:observes property:gripperAngle ;
-    for:hasRelevanceDuringActivity activity:grippingFofa .
+    vpd:hasRelevanceDuringActivity activity:grippingFofa .
 
 <system/frame/2#position-4> a sosa:Sensor ;
     rdfs:label "Gripper 4 position sensor" ;
@@ -181,7 +181,7 @@
     dcterms:identifier "s=Messbox 24CH.Greifer24[19]" ;
     sosa:isHostedBy <system/frame/2#gripper-4> ;
     sosa:observes property:gripperExtension ;
-    for:hasRelevanceDuringActivity activity:grippingFofa .
+    vpd:hasRelevanceDuringActivity activity:grippingFofa .
 
 <system/frame/2#force-5> a sosa:Sensor ;
     rdfs:label "Gripper 5 force sensor" ;
@@ -189,7 +189,7 @@
     dcterms:identifier "s=Messbox 24CH.Greifer24[4]" ;
     sosa:isHostedBy <system/frame/2#gripper-5> ;
     sosa:observes property:gripperForce ;
-    for:hasRelevanceDuringActivity activity:grippingFofa .
+    vpd:hasRelevanceDuringActivity activity:grippingFofa .
 
 <system/frame/2#angle-5> a sosa:Sensor ;
     rdfs:label "Gripper 5 angle sensor" ;
@@ -197,7 +197,7 @@
     dcterms:identifier "s=Messbox 24CH.Greifer24[12]" ;
     sosa:isHostedBy <system/frame/2#gripper-5> ;
     sosa:observes property:gripperAngle ;
-    for:hasRelevanceDuringActivity activity:grippingFofa .
+    vpd:hasRelevanceDuringActivity activity:grippingFofa .
 
 <system/frame/2#position-5> a sosa:Sensor ;
     rdfs:label "Gripper 5 position sensor" ;
@@ -205,7 +205,7 @@
     dcterms:identifier "s=Messbox 24CH.Greifer24[20]" ;
     sosa:isHostedBy <system/frame/2#gripper-5> ;
     sosa:observes property:gripperExtension ;
-    for:hasRelevanceDuringActivity activity:grippingFofa .
+    vpd:hasRelevanceDuringActivity activity:grippingFofa .
 
 <system/frame/2#force-6> a sosa:Sensor ;
     rdfs:label "Gripper 6 force sensor" ;
@@ -213,7 +213,7 @@
     dcterms:identifier "s=Messbox 24CH.Greifer24[5]" ;
     sosa:isHostedBy <system/frame/2#gripper-6> ;
     sosa:observes property:gripperForce ;
-    for:hasRelevanceDuringActivity activity:grippingFofa .
+    vpd:hasRelevanceDuringActivity activity:grippingFofa .
 
 <system/frame/2#angle-6> a sosa:Sensor ;
     rdfs:label "Gripper 6 angle sensor" ;
@@ -221,7 +221,7 @@
     dcterms:identifier "s=Messbox 24CH.Greifer24[13]" ;
     sosa:isHostedBy <system/frame/2#gripper-6> ;
     sosa:observes property:gripperAngle ;
-    for:hasRelevanceDuringActivity activity:grippingFofa .
+    vpd:hasRelevanceDuringActivity activity:grippingFofa .
 
 <system/frame/2#position-6> a sosa:Sensor ;
     rdfs:label "Gripper 6 position sensor" ;
@@ -229,7 +229,7 @@
     dcterms:identifier "s=Messbox 24CH.Greifer24[21]" ;
     sosa:isHostedBy <system/frame/2#gripper-6> ;
     sosa:observes property:gripperExtension ;
-    for:hasRelevanceDuringActivity activity:grippingFofa .
+    vpd:hasRelevanceDuringActivity activity:grippingFofa .
 
 <system/frame/2#force-7> a sosa:Sensor ;
     rdfs:label "Gripper 7 force sensor" ;
@@ -237,7 +237,7 @@
     dcterms:identifier "s=Messbox 24CH.Greifer24[6]" ;
     sosa:isHostedBy <system/frame/2#gripper-7> ;
     sosa:observes property:gripperForce ;
-    for:hasRelevanceDuringActivity activity:grippingFofa .
+    vpd:hasRelevanceDuringActivity activity:grippingFofa .
 
 <system/frame/2#angle-7> a sosa:Sensor ;
     rdfs:label "Gripper 7 angle sensor" ;
@@ -245,7 +245,7 @@
     dcterms:identifier "s=Messbox 24CH.Greifer24[14]" ;
     sosa:isHostedBy <system/frame/2#gripper-7> ;
     sosa:observes property:gripperAngle ;
-    for:hasRelevanceDuringActivity activity:grippingFofa .
+    vpd:hasRelevanceDuringActivity activity:grippingFofa .
 
 <system/frame/2#position-7> a sosa:Sensor ;
     rdfs:label "Gripper 7 position sensor" ;
@@ -253,7 +253,7 @@
     dcterms:identifier "s=Messbox 24CH.Greifer24[22]" ;
     sosa:isHostedBy <system/frame/2#gripper-7> ;
     sosa:observes property:gripperExtension ;
-    for:hasRelevanceDuringActivity activity:grippingFofa .
+    vpd:hasRelevanceDuringActivity activity:grippingFofa .
 
 <system/frame/2#force-8> a sosa:Sensor ;
     rdfs:label "Gripper 8 force sensor" ;
@@ -261,7 +261,7 @@
     dcterms:identifier "s=Messbox 24CH.Greifer24[7]" ;
     sosa:isHostedBy <system/frame/2#gripper-8> ;
     sosa:observes property:gripperForce ;
-    for:hasRelevanceDuringActivity activity:grippingFofa .
+    vpd:hasRelevanceDuringActivity activity:grippingFofa .
 
 <system/frame/2#angle-8> a sosa:Sensor ;
     rdfs:label "Gripper 8 angle sensor" ;
@@ -269,7 +269,7 @@
     dcterms:identifier "s=Messbox 24CH.Greifer24[15]" ;
     sosa:isHostedBy <system/frame/2#gripper-8> ;
     sosa:observes property:gripperAngle ;
-    for:hasRelevanceDuringActivity activity:grippingFofa .
+    vpd:hasRelevanceDuringActivity activity:grippingFofa .
 
 <system/frame/2#position-8> a sosa:Sensor ;
     rdfs:label "Gripper 8 position sensor" ;
@@ -277,7 +277,7 @@
     dcterms:identifier "s=Messbox 24CH.Greifer24[23]" ;
     sosa:isHostedBy <system/frame/2#gripper-8> ;
     sosa:observes property:gripperExtension ;
-    for:hasRelevanceDuringActivity activity:grippingFofa .
+    vpd:hasRelevanceDuringActivity activity:grippingFofa .
 
 <system/oven/2#pyrometer> a sosa:Sensor ;
     rdfs:label "Laminate temperature sensor (pyrometer)" ;
@@ -285,7 +285,7 @@
     dcterms:identifier "GVL_Oven.fActualTempC" ;
     sosa:isHostedBy <system/oven/2#it> ;
     sosa:observes property:laminateTopSurfaceTemperature ;
-    for:hasRelevanceDuringActivity activity:heatingFofa .
+    vpd:hasRelevanceDuringActivity activity:heatingFofa .
 
 <system/press/2#position> a sosa:Sensor ;
     rdfs:label "Press actual position" ;
@@ -293,7 +293,7 @@
     dcterms:identifier "GVL_Press.rActualPosition" ;
     sosa:isHostedBy <system/press/2#it> ;
     sosa:observes property:pressPosition ;
-    for:hasRelevanceDuringActivity activity:pressingFofa .
+    vpd:hasRelevanceDuringActivity activity:pressingFofa .
 
 <system/press/2#reglo-1> a sosa:Sensor ;
     rdfs:label "Tool temperature sensor 1 (Reglo 1, top)" ;
@@ -301,7 +301,7 @@
     dcterms:identifier "GVL_Press.tool_temp1_is" ;
     sosa:isHostedBy <system/press/2#it> ;
     sosa:observes property:moldTemperatureTop ;
-    for:hasRelevanceDuringActivity activity:pressingFofa .
+    vpd:hasRelevanceDuringActivity activity:pressingFofa .
 
 <system/press/2#reglo-2> a sosa:Sensor ;
     rdfs:label "Tool temperature sensor 2 (Reglo 2, bottom)" ;
@@ -309,13 +309,13 @@
     dcterms:identifier "GVL_Press.tool_temp2_is" ;
     sosa:isHostedBy <system/press/2#it> ;
     sosa:observes property:moldTemperatureBottom ;
-    for:hasRelevanceDuringActivity activity:pressingFofa .
+    vpd:hasRelevanceDuringActivity activity:pressingFofa .
 
 <system/inspector/1#camera> a sosa:Sensor ;
     rdfs:label "3D camera" ;
     rdfs:comment "Structured-light 3D camera of the inspection station; one capture (Zivid .zdf) per pose." ;
     sosa:isHostedBy <system/inspector/1#it> ;
     sosa:observes property:laminateShape ;
-    for:hasRelevanceDuringActivity activity:inspection .
+    vpd:hasRelevanceDuringActivity activity:inspection .
 
 # <<< fofa systems <<<

@@ -9,10 +9,10 @@ PREFIX ssn: <http://www.w3.org/ns/ssn/>
 PREFIX qudt: <http://qudt.org/schema/qudt/>
 PREFIX wild: <http://purl.org/wild/vocab#>
 PREFIX for: <http://purl.org/for/terms#>
-PREFIX vpd: <http://purl.org/for/vpd#>
+PREFIX vpd: <http://purl.org/vpd/terms#>
+PREFIX dossier: <http://purl.org/for/vpd#>
 PREFIX activity: <http://purl.org/for/activity#>
 PREFIX param: <http://purl.org/for/param#>
-PREFIX parameter: <http://purl.org/for/parameter#>
 PREFIX property: <http://purl.org/for/property#>
 PREFIX quantitykind: <http://qudt.org/vocab/quantitykind/>
 PREFIX geo: <http://www.opengis.net/ont/geosparql#>
@@ -21,13 +21,13 @@ PREFIX geo: <http://www.opengis.net/ont/geosparql#>
 SELECT ?kind ?item ?from ?to ?value ?unit WHERE {
   VALUES ?step { activity:pressing }
   { ?i wild:inWorkflowInstance <http://purl.org/for/workflow/instance/aplus-37#it> ; wild:activityInstanceOf ?step .
-    ?s for:hasRelevanceDuringActivity ?step .
+    ?s vpd:hasRelevanceDuringActivity ?step .
     ?obs sosa:madeBySensor ?s ; dcterms:isPartOf <http://purl.org/for/workflow/instance/aplus-37#it> ; sosa:hasResult ?item .
     OPTIONAL { ?i prov:startedAtTime ?from ; prov:endedAtTime ?to }
     BIND("dataset" AS ?kind) }
   UNION
   { ?i wild:inWorkflowInstance <http://purl.org/for/workflow/instance/aplus-37#it> ; wild:activityInstanceOf ?step ;
-       prov:used ?set . ?set for:parameter ?item .
+       prov:used ?set . ?set vpd:parameter ?item .
     OPTIONAL { ?set qudt:value ?n } OPTIONAL { ?set rdf:value ?t } OPTIONAL { ?set qudt:hasUnit ?unit }
     BIND(COALESCE(STR(?n), ?t) AS ?value) BIND("setting" AS ?kind) }
 } ORDER BY ?kind ?item

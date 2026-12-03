@@ -9,10 +9,10 @@ PREFIX ssn: <http://www.w3.org/ns/ssn/>
 PREFIX qudt: <http://qudt.org/schema/qudt/>
 PREFIX wild: <http://purl.org/wild/vocab#>
 PREFIX for: <http://purl.org/for/terms#>
-PREFIX vpd: <http://purl.org/for/vpd#>
+PREFIX vpd: <http://purl.org/vpd/terms#>
+PREFIX dossier: <http://purl.org/for/vpd#>
 PREFIX activity: <http://purl.org/for/activity#>
 PREFIX param: <http://purl.org/for/param#>
-PREFIX parameter: <http://purl.org/for/parameter#>
 PREFIX property: <http://purl.org/for/property#>
 PREFIX quantitykind: <http://qudt.org/vocab/quantitykind/>
 PREFIX geo: <http://www.opengis.net/ont/geosparql#>
@@ -22,6 +22,6 @@ SELECT ?kind ?ds ?sensor ?mediaType ?url WHERE {
   UNION { ?ds dcterms:isPartOf <http://purl.org/for/workflow/instance/aplus-37#it> ; a dcat:DatasetSeries . BIND("source export" AS ?kind) }
   UNION { ?src dcterms:isPartOf <http://purl.org/for/workflow/instance/aplus-37#it> ; a dcat:DatasetSeries . ?ds dcat:inSeries ?src . BIND("channel" AS ?kind)
           OPTIONAL { ?ds prov:wasGeneratedBy ?obs . ?obs sosa:madeBySensor ?sensor } }
-  OPTIONAL { ?ds dcat:distribution/dcat:mediaType ?mediaType }
-  OPTIONAL { ?ds dcat:distribution ?d . ?d dcat:downloadURL ?url }
+  # One row per distribution: format and download belong together.
+  OPTIONAL { ?ds dcat:distribution ?d . OPTIONAL { ?d dcat:mediaType ?mediaType } OPTIONAL { ?d dcat:downloadURL ?url } }
 } ORDER BY ?kind ?ds

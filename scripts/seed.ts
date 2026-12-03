@@ -7,7 +7,7 @@ import { validateGraph } from '../src/domain/validation'
 /** data/ next to this script (also inside the Docker seed stage, which copies data/ and scripts/). */
 export const dataDirectory = () => fileURLToPath(new URL('../data/', import.meta.url))
 
-/** Every Turtle file below data/: the shared models and each run folder in data/demo-runs/. */
+/** Every Turtle file below data/, in any folder: models, shapes and the runs in data/demo-runs/. */
 export async function seedFiles(directory = dataDirectory()): Promise<string[]> {
   const entries = await readdir(directory, { withFileTypes: true, recursive: true })
   return entries
@@ -28,7 +28,7 @@ export async function validateSeedGraph(graph: Store): Promise<void> {
   const errors: string[] = []
   const report = await validateGraph(graph, graph)
   if (!report.conforms)
-    errors.push('The seed data does not satisfy data/shapes.ttl:', ...report.messages)
+    errors.push('The seed data does not satisfy the shapes in data/ (*shapes*.ttl):', ...report.messages)
   const usedLaminates = new Map<string, string>()
   for (const run of subjects(graph, NS.rdf + 'type', NS.wild + 'WorkflowInstance')) {
     if (objects(graph, run, NS.wild + 'hasState').length !== 1)

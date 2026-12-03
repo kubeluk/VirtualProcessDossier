@@ -17,7 +17,7 @@ interface Binding {
  * distributions, derivations, ordered lists, shape constraints). Traversal is limited to these
  * predicates so a closure never walks the whole graph.
  */
-const NESTED = `(rdf:first|rdf:rest|for:profile|for:position|for:speed|sosa:hasResult|geo:hasSize|dcat:distribution|prov:qualifiedDerivation|parameter:fiberOrientation|parameter:hasFiberMassFraction|parameter:tapeStack|wild:hasChildActivities|sh:property|sh:path|sh:node|sh:or|sh:xone|sh:and|sh:not|sh:in|sh:qualifiedValueShape|sh:inversePath|sh:zeroOrMorePath)`
+const NESTED = `(rdf:first|rdf:rest|for:profile|for:position|for:speed|sosa:hasResult|geo:hasSize|dcat:distribution|prov:qualifiedDerivation|for:fiberOrientation|for:hasFiberMassFraction|for:tapeStack|wild:hasChildActivities|sh:property|sh:path|sh:node|sh:or|sh:xone|sh:and|sh:not|sh:in|sh:qualifiedValueShape|sh:inversePath|sh:zeroOrMorePath)`
 const closure = (root = '?root') =>
   `${root} ${NESTED}* ?s . FILTER(?s = ${root} || isBlank(?s)) ?s ?p ?o .`
 
@@ -37,7 +37,7 @@ function runRoots(run: string, withData = true) {
     UNION { ?root wild:inWorkflowInstance ${run} }
     UNION { ?instance wild:inWorkflowInstance ${run} ; prov:used ?root }
     UNION { ?instance wild:inWorkflowInstance ${run} ; prov:used ?laminate . ?laminate a for:Laminate .
-            ?laminate (prov:wasDerivedFrom|parameter:hasNeedlePoint)+ ?root . FILTER(isIRI(?root)) }
+            ?laminate (prov:wasDerivedFrom|for:hasNeedlePoint)+ ?root . FILTER(isIRI(?root)) }
     UNION { ?root sosa:hasFeatureOfInterest ${run} }
     UNION { ?instance wild:inWorkflowInstance ${run} . ?root sosa:hasFeatureOfInterest ?instance }
     ${
@@ -249,9 +249,12 @@ export class KnowledgeRepository {
       )
     if (filters.step)
       constraints.push(
-        `FILTER(BOUND(?sensor) && EXISTS { ?sensor for:hasRelevanceDuringActivity ${safeIri(filters.step)} })`,
+        `FILTER(BOUND(?sensor) && EXISTS { ?sensor vpd:hasRelevanceDuringActivity ${safeIri(filters.step)} })`,
       )
-    if (filters.media) constraints.push(`FILTER(STR(?media) = ${textLiteral(filters.media)})`)
+    if (filters.media)
+      constraints.push(
+        `FILTER EXISTS { ?uri dcat:distribution/dcat:mediaType ?wanted . FILTER(STR(?wanted) = ${textLiteral(filters.media)}) }`,
+      )
     if (filters.kind === 'channel') constraints.push('FILTER(BOUND(?series))')
     if (filters.kind === 'series') constraints.push('FILTER EXISTS { ?uri a dcat:DatasetSeries }')
     if (filters.kind === 'dataset')
@@ -267,9 +270,9 @@ export class KnowledgeRepository {
           : `STR(?settingValue) = ${textLiteral(text)}`
       // CQ9: a setting of the step during which the dataset's sensor is relevant, in the same run.
       constraints.push(`FILTER(BOUND(?sensor) && BOUND(?run) && EXISTS {
-        ?sensor for:hasRelevanceDuringActivity ?relevant .
+        ?sensor vpd:hasRelevanceDuringActivity ?relevant .
         ?relevantStep wild:inWorkflowInstance ?run ; wild:activityInstanceOf ?relevant ; prov:used ?setting .
-        ?setting for:parameter ${safeIri(filters.parameter)} .
+        ?setting vpd:parameter ${safeIri(filters.parameter)} .
         { ?setting qudt:value ?settingValue } UNION { ?setting rdf:value ?settingValue }
         ${comparison ? `FILTER(${comparison})` : ''}
       })`)
@@ -277,7 +280,7 @@ export class KnowledgeRepository {
     if (filters.film === '1')
       constraints.push(`FILTER(BOUND(?run) && EXISTS {
         ?loadStep wild:inWorkflowInstance ?run ; prov:used ?filmLaminate . ?filmLaminate a for:Laminate ;
-          prov:wasDerivedFrom/parameter:tapeStack/rdf:rest*/rdf:first/parameter:hasFiberMassFraction/qudt:value ?fraction .
+          prov:wasDerivedFrom/for:tapeStack/rdf:rest*/rdf:first/for:hasFiberMassFraction/qudt:value ?fraction .
         FILTER(?fraction = 0)
       })`)
     if (filters.search)
@@ -297,7 +300,7 @@ export class KnowledgeRepository {
           OPTIONAL { ?property rdfs:label ?propertyLabel } }
         OPTIONAL { ?observation sosa:madeBySensor ?sensor . OPTIONAL { ?sensor rdfs:label ?sensorLabel }
           OPTIONAL { ?sensor sosa:isHostedBy ?host . OPTIONAL { ?host rdfs:label ?hostLabel } }
-          OPTIONAL { ?sensor for:hasRelevanceDuringActivity ?step } } }
+          OPTIONAL { ?sensor vpd:hasRelevanceDuringActivity ?step } } }
       OPTIONAL { ?uri qudt:hasQuantityKind ?quantityKind } OPTIONAL { ?uri qudt:hasUnit ?unit }
       OPTIONAL { ?uri dcat:distribution/dcat:mediaType ?media }
       BIND(COALESCE(?observationRun, ?seriesRun, ?ownRun) AS ?run)
@@ -307,7 +310,7 @@ export class KnowledgeRepository {
       this.select(`SELECT ?uri (SAMPLE(?title) AS ?t) (SAMPLE(?run) AS ?r) (SAMPLE(?trial) AS ?tr)
         (SAMPLE(?sensor) AS ?se) (SAMPLE(?sensorLabel) AS ?sel) (SAMPLE(?host) AS ?h) (SAMPLE(?hostLabel) AS ?hl)
         (SAMPLE(?property) AS ?p) (SAMPLE(?propertyLabel) AS ?pl) (SAMPLE(?quantityKind) AS ?qk) (SAMPLE(?unit) AS ?u)
-        (GROUP_CONCAT(DISTINCT STR(?step); separator=" ") AS ?steps) (SAMPLE(?media) AS ?me)
+        (GROUP_CONCAT(DISTINCT STR(?step); separator=" ") AS ?steps) (GROUP_CONCAT(DISTINCT STR(?media); separator=", ") AS ?me)
         (SAMPLE(?series) AS ?ser) (SAMPLE(?isSeries) AS ?isSer)
         WHERE { ${where} BIND(EXISTS { ?uri a dcat:DatasetSeries } AS ?isSeries) }
         GROUP BY ?uri ORDER BY STR(?r) STR(?uri)
@@ -389,7 +392,7 @@ export class KnowledgeRepository {
       )
     if (filters.film === '1')
       constraints.push(
-        `FILTER EXISTS { ?uri prov:wasDerivedFrom/parameter:tapeStack/rdf:rest*/rdf:first/parameter:hasFiberMassFraction/qudt:value ?f . FILTER(?f = 0) }`,
+        `FILTER EXISTS { ?uri prov:wasDerivedFrom/for:tapeStack/rdf:rest*/rdf:first/for:hasFiberMassFraction/qudt:value ?f . FILTER(?f = 0) }`,
       )
     const where = `?uri a for:Laminate .
       OPTIONAL { ?uri dct:identifier ?identifier } OPTIONAL { ?uri rdfs:label ?material }
@@ -403,8 +406,8 @@ export class KnowledgeRepository {
         (GROUP_CONCAT(DISTINCT STR(?trial); separator=", ") AS ?trials)
         WHERE { ${where}
           OPTIONAL { SELECT ?uri (COUNT(?cell) AS ?plyCount) WHERE {
-            ?uri a for:Laminate ; prov:wasDerivedFrom/parameter:tapeStack/rdf:rest* ?cell . ?cell rdf:first ?tape } GROUP BY ?uri }
-          BIND(EXISTS { ?uri prov:wasDerivedFrom/parameter:tapeStack/rdf:rest*/rdf:first/parameter:hasFiberMassFraction/qudt:value ?zero . FILTER(?zero = 0) } AS ?hasFilm)
+            ?uri a for:Laminate ; prov:wasDerivedFrom/for:tapeStack/rdf:rest* ?cell . ?cell rdf:first ?tape } GROUP BY ?uri }
+          BIND(EXISTS { ?uri prov:wasDerivedFrom/for:tapeStack/rdf:rest*/rdf:first/for:hasFiberMassFraction/qudt:value ?zero . FILTER(?zero = 0) } AS ?hasFilm)
           OPTIONAL { ?step wild:inWorkflowInstance ?run ; prov:used ?uri . OPTIONAL { ?run dct:identifier ?trial } }
         }
         GROUP BY ?uri ORDER BY LCASE(STR(?id)) STR(?uri)
@@ -429,8 +432,8 @@ export class KnowledgeRepository {
     const laminate = safeIri(uri)
     return this.construct(`CONSTRUCT { ?s ?p ?o } WHERE {
       { BIND(${laminate} AS ?root) }
-      UNION { ${laminate} (prov:wasDerivedFrom|parameter:hasNeedlePoint)+ ?root . FILTER(isIRI(?root)) }
-      UNION { ${laminate} parameter:hasNeedlePoint/parameter:referencePoint ?root }
+      UNION { ${laminate} (prov:wasDerivedFrom|for:hasNeedlePoint)+ ?root . FILTER(isIRI(?root)) }
+      UNION { ${laminate} for:hasNeedlePoint/for:referencePoint ?root }
       UNION { ${laminate} prov:hadPrimarySource ?root }
       ${closure()}
     }`)
@@ -458,4 +461,4 @@ export class KnowledgeRepository {
   }
 }
 export const repository = new KnowledgeRepository()
-export const CATALOG = NS.vpd + 'it'
+export const CATALOG = NS.dossier + 'it'

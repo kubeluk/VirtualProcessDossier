@@ -1,6 +1,7 @@
 @base <http://purl.org/for/> .
 
 @prefix for: <http://purl.org/for/terms#> .
+@prefix vpd: <http://purl.org/vpd/terms#> .
 @prefix gripperframe: <http://purl.org/for/gripperframe#> .
 @prefix press: <http://purl.org/system/press/1#> .
 @prefix oven: <http://purl.org/system/oven/1#> .
@@ -21,7 +22,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix param: <http://purl.org/for/param#> .
 @prefix property: <http://purl.org/for/property#> .
-@prefix vpd: <http://purl.org/for/vpd#> .
+@prefix dossier: <http://purl.org/for/vpd#> .
 
 # Setting Values
 
@@ -63,216 +64,216 @@
         <workflow/instance/demo-5.7#setting-heatingZonePowerBottomCorner> ,
         <workflow/instance/demo-5.7#setting-holdingTime> .
 
-<workflow/instance/demo-5.7#setting-toolConfiguration> a for:Setting , prov:Entity ;
-    for:parameter param:toolConfiguration ;
+<workflow/instance/demo-5.7#setting-toolConfiguration> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:toolConfiguration ;
     rdf:value "Drapiernapf" ;
     dcterms:source "aktuell!H10" ;
-    prov:wasDerivedFrom vpd:journal-demo .
+    prov:wasDerivedFrom dossier:journal-demo .
 
-<workflow/instance/demo-5.7#setting-gripperTensionHeating> a for:Setting , prov:Entity ;
-    for:parameter param:gripperTensionHeating ;
+<workflow/instance/demo-5.7#setting-gripperTensionHeating> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:gripperTensionHeating ;
     qudt:value 100 ;
     dcterms:source "aktuell!N10" ;
-    prov:wasDerivedFrom vpd:journal-demo .
+    prov:wasDerivedFrom dossier:journal-demo .
 
-<workflow/instance/demo-5.7#setting-gripperTensionForming> a for:Setting , prov:Entity ;
-    for:parameter param:gripperTensionForming ;
+<workflow/instance/demo-5.7#setting-gripperTensionForming> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:gripperTensionForming ;
     qudt:value 300 ;
     dcterms:source "aktuell!O10" ;
-    prov:wasDerivedFrom vpd:journal-demo .
+    prov:wasDerivedFrom dossier:journal-demo .
 
-<workflow/instance/demo-5.7#setting-gripperReworkForce> a for:Setting , prov:Entity ;
-    for:parameter param:gripperReworkForce ;
+<workflow/instance/demo-5.7#setting-gripperReworkForce> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:gripperReworkForce ;
     qudt:value 0 ;
     dcterms:source "aktuell!P10" ;
-    prov:wasDerivedFrom vpd:journal-demo .
+    prov:wasDerivedFrom dossier:journal-demo .
 
-<workflow/instance/demo-5.7#setting-gripperPosition-1> a for:Setting , prov:Entity ;
-    for:parameter param:gripperPosition ;
+<workflow/instance/demo-5.7#setting-gripperPosition-1> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:gripperPosition ;
     for:gripper <system/frame/1#gripper-1> ;
     for:referencePoint gripperframe:side-right ;
     qudt:value 110 ;
     qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "aktuell!Q10" ;
-    prov:wasDerivedFrom vpd:journal-demo .
+    prov:wasDerivedFrom dossier:journal-demo .
 
-<workflow/instance/demo-5.7#setting-gripperPosition-2> a for:Setting , prov:Entity ;
-    for:parameter param:gripperPosition ;
+<workflow/instance/demo-5.7#setting-gripperPosition-2> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:gripperPosition ;
     for:gripper <system/frame/1#gripper-2> ;
     for:referencePoint gripperframe:side-right ;
     qudt:value -110 ;
     qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "aktuell!Q10" ;
-    prov:wasDerivedFrom vpd:journal-demo .
+    prov:wasDerivedFrom dossier:journal-demo .
 
-<workflow/instance/demo-5.7#setting-gripperPosition-3> a for:Setting , prov:Entity ;
-    for:parameter param:gripperPosition ;
+<workflow/instance/demo-5.7#setting-gripperPosition-3> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:gripperPosition ;
     for:gripper <system/frame/1#gripper-3> ;
     for:referencePoint gripperframe:side-left ;
     qudt:value 110 ;
     qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "aktuell!Q10" ;
-    prov:wasDerivedFrom vpd:journal-demo .
+    prov:wasDerivedFrom dossier:journal-demo .
 
-<workflow/instance/demo-5.7#setting-gripperPosition-4> a for:Setting , prov:Entity ;
-    for:parameter param:gripperPosition ;
+<workflow/instance/demo-5.7#setting-gripperPosition-4> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:gripperPosition ;
     for:gripper <system/frame/1#gripper-4> ;
     for:referencePoint gripperframe:side-left ;
     qudt:value -110 ;
     qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "aktuell!Q10" ;
-    prov:wasDerivedFrom vpd:journal-demo .
+    prov:wasDerivedFrom dossier:journal-demo .
 
-<workflow/instance/demo-5.7#setting-gripperPosition-5> a for:Setting , prov:Entity ;
-    for:parameter param:gripperPosition ;
+<workflow/instance/demo-5.7#setting-gripperPosition-5> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:gripperPosition ;
     for:gripper <system/frame/1#gripper-5> ;
     for:referencePoint gripperframe:side-top ;
     qudt:value 110 ;
     qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "aktuell!Q10" ;
-    prov:wasDerivedFrom vpd:journal-demo .
+    prov:wasDerivedFrom dossier:journal-demo .
 
-<workflow/instance/demo-5.7#setting-gripperPosition-6> a for:Setting , prov:Entity ;
-    for:parameter param:gripperPosition ;
+<workflow/instance/demo-5.7#setting-gripperPosition-6> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:gripperPosition ;
     for:gripper <system/frame/1#gripper-6> ;
     for:referencePoint gripperframe:side-top ;
     qudt:value -110 ;
     qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "aktuell!Q10" ;
-    prov:wasDerivedFrom vpd:journal-demo .
+    prov:wasDerivedFrom dossier:journal-demo .
 
-<workflow/instance/demo-5.7#setting-gripperPosition-7> a for:Setting , prov:Entity ;
-    for:parameter param:gripperPosition ;
+<workflow/instance/demo-5.7#setting-gripperPosition-7> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:gripperPosition ;
     for:gripper <system/frame/1#gripper-7> ;
     for:referencePoint gripperframe:side-bottom ;
     qudt:value 110 ;
     qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "aktuell!Q10" ;
-    prov:wasDerivedFrom vpd:journal-demo .
+    prov:wasDerivedFrom dossier:journal-demo .
 
-<workflow/instance/demo-5.7#setting-gripperPosition-8> a for:Setting , prov:Entity ;
-    for:parameter param:gripperPosition ;
+<workflow/instance/demo-5.7#setting-gripperPosition-8> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:gripperPosition ;
     for:gripper <system/frame/1#gripper-8> ;
     for:referencePoint gripperframe:side-bottom ;
     qudt:value -110 ;
     qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "aktuell!Q10" ;
-    prov:wasDerivedFrom vpd:journal-demo .
+    prov:wasDerivedFrom dossier:journal-demo .
 
-<workflow/instance/demo-5.7#setting-remainingPressPath> a for:Setting , prov:Entity ;
-    for:parameter param:remainingPressPath ;
+<workflow/instance/demo-5.7#setting-remainingPressPath> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:remainingPressPath ;
     qudt:value 0 ;
     qudt:hasUnit unit:MilliM ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcterms:source "aktuell!R10" ;
-    prov:wasDerivedFrom vpd:journal-demo .
+    prov:wasDerivedFrom dossier:journal-demo .
 
-<workflow/instance/demo-5.7#setting-moldTemperatureTop> a for:Setting , prov:Entity ;
-    for:parameter param:moldTemperatureTop ;
+<workflow/instance/demo-5.7#setting-moldTemperatureTop> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:moldTemperatureTop ;
     qudt:value 110 ;
     qudt:hasUnit unit:DEG_C ;
     qudt:hasQuantityKind quantitykind:Temperature ;
     dcterms:source "aktuell!S10" ;
-    prov:wasDerivedFrom vpd:journal-demo .
+    prov:wasDerivedFrom dossier:journal-demo .
 
-<workflow/instance/demo-5.7#setting-moldTemperatureBottom> a for:Setting , prov:Entity ;
-    for:parameter param:moldTemperatureBottom ;
+<workflow/instance/demo-5.7#setting-moldTemperatureBottom> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:moldTemperatureBottom ;
     qudt:value 90 ;
     qudt:hasUnit unit:DEG_C ;
     qudt:hasQuantityKind quantitykind:Temperature ;
     dcterms:source "aktuell!T10" ;
-    prov:wasDerivedFrom vpd:journal-demo .
+    prov:wasDerivedFrom dossier:journal-demo .
 
-<workflow/instance/demo-5.7#setting-targetLaminateTemperatureTop> a for:Setting , prov:Entity ;
-    for:parameter param:targetLaminateTemperatureTop ;
+<workflow/instance/demo-5.7#setting-targetLaminateTemperatureTop> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:targetLaminateTemperatureTop ;
     qudt:value 280 ;
     qudt:hasUnit unit:DEG_C ;
     qudt:hasQuantityKind quantitykind:Temperature ;
     dcterms:source "aktuell!Y10" ;
-    prov:wasDerivedFrom vpd:journal-demo .
+    prov:wasDerivedFrom dossier:journal-demo .
 
-<workflow/instance/demo-5.7#setting-targetLaminateTemperatureBottom> a for:Setting , prov:Entity ;
-    for:parameter param:targetLaminateTemperatureBottom ;
+<workflow/instance/demo-5.7#setting-targetLaminateTemperatureBottom> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:targetLaminateTemperatureBottom ;
     qudt:value 280 ;
     qudt:hasUnit unit:DEG_C ;
     qudt:hasQuantityKind quantitykind:Temperature ;
     dcterms:source "aktuell!Z10" ;
-    prov:wasDerivedFrom vpd:journal-demo .
+    prov:wasDerivedFrom dossier:journal-demo .
 
-<workflow/instance/demo-5.7#setting-heatingZonePowerTopMiddle> a for:Setting , prov:Entity ;
-    for:parameter param:heatingZonePowerTopMiddle ;
+<workflow/instance/demo-5.7#setting-heatingZonePowerTopMiddle> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:heatingZonePowerTopMiddle ;
     qudt:value 80 ;
     qudt:hasUnit unit:PERCENT ;
     qudt:hasQuantityKind quantitykind:DimensionlessRatio ;
     dcterms:source "aktuell!AA10" ;
-    prov:wasDerivedFrom vpd:journal-demo .
+    prov:wasDerivedFrom dossier:journal-demo .
 
-<workflow/instance/demo-5.7#setting-heatingZonePowerTopEdge> a for:Setting , prov:Entity ;
-    for:parameter param:heatingZonePowerTopEdge ;
+<workflow/instance/demo-5.7#setting-heatingZonePowerTopEdge> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:heatingZonePowerTopEdge ;
     qudt:value 20 ;
     qudt:hasUnit unit:PERCENT ;
     qudt:hasQuantityKind quantitykind:DimensionlessRatio ;
     dcterms:source "aktuell!AA10" ;
-    prov:wasDerivedFrom vpd:journal-demo .
+    prov:wasDerivedFrom dossier:journal-demo .
 
-<workflow/instance/demo-5.7#setting-heatingZonePowerTopCorner> a for:Setting , prov:Entity ;
-    for:parameter param:heatingZonePowerTopCorner ;
+<workflow/instance/demo-5.7#setting-heatingZonePowerTopCorner> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:heatingZonePowerTopCorner ;
     qudt:value 20 ;
     qudt:hasUnit unit:PERCENT ;
     qudt:hasQuantityKind quantitykind:DimensionlessRatio ;
     dcterms:source "aktuell!AA10" ;
-    prov:wasDerivedFrom vpd:journal-demo .
+    prov:wasDerivedFrom dossier:journal-demo .
 
-<workflow/instance/demo-5.7#setting-heatingZonePowerBottomMiddle> a for:Setting , prov:Entity ;
-    for:parameter param:heatingZonePowerBottomMiddle ;
+<workflow/instance/demo-5.7#setting-heatingZonePowerBottomMiddle> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:heatingZonePowerBottomMiddle ;
     qudt:value 100 ;
     qudt:hasUnit unit:PERCENT ;
     qudt:hasQuantityKind quantitykind:DimensionlessRatio ;
     dcterms:source "aktuell!AB10" ;
-    prov:wasDerivedFrom vpd:journal-demo .
+    prov:wasDerivedFrom dossier:journal-demo .
 
-<workflow/instance/demo-5.7#setting-heatingZonePowerBottomEdge> a for:Setting , prov:Entity ;
-    for:parameter param:heatingZonePowerBottomEdge ;
+<workflow/instance/demo-5.7#setting-heatingZonePowerBottomEdge> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:heatingZonePowerBottomEdge ;
     qudt:value 20 ;
     qudt:hasUnit unit:PERCENT ;
     qudt:hasQuantityKind quantitykind:DimensionlessRatio ;
     dcterms:source "aktuell!AB10" ;
-    prov:wasDerivedFrom vpd:journal-demo .
+    prov:wasDerivedFrom dossier:journal-demo .
 
-<workflow/instance/demo-5.7#setting-heatingZonePowerBottomCorner> a for:Setting , prov:Entity ;
-    for:parameter param:heatingZonePowerBottomCorner ;
+<workflow/instance/demo-5.7#setting-heatingZonePowerBottomCorner> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:heatingZonePowerBottomCorner ;
     qudt:value 20 ;
     qudt:hasUnit unit:PERCENT ;
     qudt:hasQuantityKind quantitykind:DimensionlessRatio ;
     dcterms:source "aktuell!AB10" ;
-    prov:wasDerivedFrom vpd:journal-demo .
+    prov:wasDerivedFrom dossier:journal-demo .
 
-<workflow/instance/demo-5.7#setting-holdingTime> a for:Setting , prov:Entity ;
-    for:parameter param:holdingTime ;
+<workflow/instance/demo-5.7#setting-holdingTime> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:holdingTime ;
     qudt:value 10 ;
     qudt:hasUnit unit:SEC ;
     qudt:hasQuantityKind quantitykind:Time ;
     dcterms:source "aktuell!AC10" ;
-    prov:wasDerivedFrom vpd:journal-demo .
+    prov:wasDerivedFrom dossier:journal-demo .
 
-<workflow/instance/demo-5.7#setting-pressForce> a for:Setting , prov:Entity ;
-    for:parameter param:pressForce ;
+<workflow/instance/demo-5.7#setting-pressForce> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:pressForce ;
     qudt:value 1000 ;
     qudt:hasUnit unit:KiloN ;
     qudt:hasQuantityKind quantitykind:Force ;
     dcterms:source "aktuell!AD10" ;
-    prov:wasDerivedFrom vpd:journal-demo .
+    prov:wasDerivedFrom dossier:journal-demo .
 
-<workflow/instance/demo-5.7#setting-closingSpeedProfile> a for:Setting , prov:Entity ;
-    for:parameter param:closingSpeedProfile ;
+<workflow/instance/demo-5.7#setting-closingSpeedProfile> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:closingSpeedProfile ;
     rdf:value "60-80, 25-60, 10-35, 5-15, 0-10" ;
     for:profile (
         [ a for:ProfilePoint ; for:position [ a qudt:QuantityValue ; qudt:value 60 ; qudt:hasUnit unit:MilliM ] ; for:speed [ a qudt:QuantityValue ; qudt:value 80 ; qudt:hasUnit unit:MilliM-PER-SEC ] ]
@@ -282,14 +283,14 @@
         [ a for:ProfilePoint ; for:position [ a qudt:QuantityValue ; qudt:value 0 ; qudt:hasUnit unit:MilliM ] ; for:speed [ a qudt:QuantityValue ; qudt:value 10 ; qudt:hasUnit unit:MilliM-PER-SEC ] ]
     ) ;
     dcterms:source "aktuell!AE10" ;
-    prov:wasDerivedFrom vpd:journal-demo .
+    prov:wasDerivedFrom dossier:journal-demo .
 
-<workflow/instance/demo-5.7#setting-coolingTime> a for:Setting , prov:Entity ;
-    for:parameter param:coolingTime ;
+<workflow/instance/demo-5.7#setting-coolingTime> a vpd:Setting , prov:Entity ;
+    vpd:parameter param:coolingTime ;
     qudt:value 60 ;
     qudt:hasUnit unit:SEC ;
     qudt:hasQuantityKind quantitykind:Time ;
     dcterms:source "aktuell!AF10" ;
-    prov:wasDerivedFrom vpd:journal-demo .
+    prov:wasDerivedFrom dossier:journal-demo .
 
 # <<< journal settings demo-5.7 <<<

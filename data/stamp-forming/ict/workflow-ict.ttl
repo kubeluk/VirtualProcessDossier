@@ -10,7 +10,7 @@
 #
 # Process only. The laminate is taken out of the gripper frame after pressing and then photographed once by hand.
 # Activities shared with workflow.ttl keep their URIs; composites that differ carry the Ict suffix. Sensors and logged
-# channels are not activities here; they are described as sensors with for:hasRelevanceDuringActivity
+# channels are not activities here; they are described as sensors with vpd:hasRelevanceDuringActivity
 # (see docs/observation-context.md).
 
 ## Stamp Forming

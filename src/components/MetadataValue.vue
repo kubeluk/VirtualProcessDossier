@@ -25,7 +25,7 @@ const properties = computed(() => [
 // A setting carries its value itself; it stays a link so that its name is shown.
 const q = computed(() =>
   object(props.graph, props.term, NS.qudt + 'value') &&
-  !isType(props.graph, props.term, NS.for + 'Setting')
+  !isType(props.graph, props.term, NS.vpd + 'Setting')
     ? quantity(props.graph, props.term)
     : undefined,
 )

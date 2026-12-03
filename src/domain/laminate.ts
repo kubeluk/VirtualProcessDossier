@@ -49,21 +49,21 @@ export function readLaminate(g: Store, uri: string): LaminateView {
   let plies: Ply[] = []
   let pliesError = ''
   try {
-    plies = list(g, object(g, layupTerm, NS.parameter + 'tapeStack')).map((tape) => {
+    plies = list(g, object(g, layupTerm, NS.for + 'tapeStack')).map((tape) => {
       const derivation = derivations.find((d) => value(g, d, NS.prov + 'entity') === tape.value)
       const fraction = value(
         g,
-        object(g, tape, NS.parameter + 'hasFiberMassFraction'),
+        object(g, tape, NS.for + 'hasFiberMassFraction'),
         NS.qudt + 'value',
       )
       return {
         tape: tape.value,
-        polymer: value(g, tape, NS.parameter + 'polymer'),
-        fiberType: value(g, tape, NS.parameter + 'fiberType'),
+        polymer: value(g, tape, NS.for + 'polymer'),
+        fiberType: value(g, tape, NS.for + 'fiberType'),
         fraction,
         orientation: value(
           g,
-          object(g, derivation, NS.parameter + 'fiberOrientation'),
+          object(g, derivation, NS.for + 'fiberOrientation'),
           NS.qudt + 'value',
         ),
         film: fraction !== '' && Number(fraction) === 0,
@@ -87,14 +87,14 @@ export function readLaminate(g: Store, uri: string): LaminateView {
         ib = SIZE_ORDER.indexOf(b.kind)
       return (ia < 0 ? 9 : ia) - (ib < 0 ? 9 : ib)
     })
-  const needles = objects(g, uri, NS.parameter + 'hasNeedlePoint')
+  const needles = objects(g, uri, NS.for + 'hasNeedlePoint')
     .map((point) => ({
       uri: point.value,
       label: value(g, point, NS.rdfs + 'label'),
       x: value(g, point, NS.for + 'x'),
       y: value(g, point, NS.for + 'y'),
       unit: unit(value(g, point, NS.qudt + 'hasUnit')),
-      reference: value(g, point, NS.parameter + 'referencePoint'),
+      reference: value(g, point, NS.for + 'referencePoint'),
     }))
     .sort((a, b) => trailing(a.uri) - trailing(b.uri) || a.uri.localeCompare(b.uri))
   return {

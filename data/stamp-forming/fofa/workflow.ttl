@@ -10,7 +10,7 @@
 #
 # Process only. The laminate stays in the gripper frame for the inspection, where a camera scans it from four angles.
 # Sensors and logged channels are not activities here; they are described as sensors with
-# for:hasRelevanceDuringActivity (see docs/observation-context.md). Inspection is a real observation step.
+# vpd:hasRelevanceDuringActivity (see docs/observation-context.md). Inspection is a real observation step.
 #
 # The in-frame setup is the FoFa demonstrator, a physical system of its own (vpd/systems-inframe.ttl). It shares no
 # activity with the ICT model (workflow-ict.ttl): the steps both setups have carry the suffix Fofa here (loadFofa,

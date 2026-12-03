@@ -11,7 +11,7 @@ const inputs = (g: Store, a: string) =>
     .map((t) => t.value)
     .sort()
 const sensors = (g: Store, a: string) =>
-  subjects(g, NS.for + 'hasRelevanceDuringActivity', a).length
+  subjects(g, NS.vpd + 'hasRelevanceDuringActivity', a).length
 </script>
 <template>
   <li>
