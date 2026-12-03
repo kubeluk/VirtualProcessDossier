@@ -22,6 +22,6 @@ SELECT ?kind ?ds ?sensor ?mediaType ?url WHERE {
   UNION { ?ds dcterms:isPartOf <http://purl.org/for/workflow/instance/aplus-37#it> ; a dcat:DatasetSeries . BIND("source export" AS ?kind) }
   UNION { ?src dcterms:isPartOf <http://purl.org/for/workflow/instance/aplus-37#it> ; a dcat:DatasetSeries . ?ds dcat:inSeries ?src . BIND("channel" AS ?kind)
           OPTIONAL { ?ds prov:wasGeneratedBy ?obs . ?obs sosa:madeBySensor ?sensor } }
-  OPTIONAL { ?ds dcat:mediaType ?mediaType }
+  OPTIONAL { ?ds dcat:distribution/dcat:mediaType ?mediaType }
   OPTIONAL { ?ds dcat:distribution ?d . ?d dcat:downloadURL ?url }
 } ORDER BY ?kind ?ds

@@ -254,11 +254,9 @@ export function downloads(g: Store, entity: Term | string | undefined): string[]
 export function mediaType(g: Store, entity: Term | string | undefined): string {
   if (!entity) return ''
   return (
-    value(g, entity, NS.dcat + 'mediaType') ||
     objects(g, entity, NS.dcat + 'distribution')
       .map((d) => value(g, d, NS.dcat + 'mediaType'))
-      .find(Boolean) ||
-    ''
+      .find(Boolean) || ''
   )
 }
 export function readDataset(g: Store, dataset: Term | string): Channel {

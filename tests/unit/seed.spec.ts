@@ -32,6 +32,17 @@ describe('seed data', () => {
     }
   })
 
+  it('states media types on distributions only', async () => {
+    const graph = await dataGraph()
+    const stated = graph.getQuads(null, n(NS.dcat + 'mediaType'), null, null)
+    expect(stated.length).toBeGreaterThan(0)
+    for (const { subject } of stated)
+      expect(
+        graph.countQuads(subject, n(NS.rdf + 'type'), n(NS.dcat + 'Distribution'), null),
+        subject.value,
+      ).toBe(1)
+  })
+
   it('rejects a setting that violates its value shape', async () => {
     const graph = merge(await dataGraph())
     const setting = n(BASE + 'workflow/instance/aplus-37#setting-pressForce')

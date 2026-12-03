@@ -299,7 +299,7 @@ export class KnowledgeRepository {
           OPTIONAL { ?sensor sosa:isHostedBy ?host . OPTIONAL { ?host rdfs:label ?hostLabel } }
           OPTIONAL { ?sensor for:hasRelevanceDuringActivity ?step } } }
       OPTIONAL { ?uri qudt:hasQuantityKind ?quantityKind } OPTIONAL { ?uri qudt:hasUnit ?unit }
-      OPTIONAL { ?uri dcat:mediaType ?media }
+      OPTIONAL { ?uri dcat:distribution/dcat:mediaType ?media }
       BIND(COALESCE(?observationRun, ?seriesRun, ?ownRun) AS ?run)
       BIND(COALESCE(?observationTrial, ?seriesTrial, ?ownTrial) AS ?trial)
       ${constraints.join('\n')}`
@@ -343,7 +343,7 @@ export class KnowledgeRepository {
   async datasetFacets(): Promise<{ quantityKinds: string[]; media: string[] }> {
     const rows = await this.select(`SELECT DISTINCT ?kind ?value WHERE {
       { ?d a dcat:Dataset ; qudt:hasQuantityKind ?value . BIND("quantityKind" AS ?kind) }
-      UNION { ?d a dcat:Dataset ; dcat:inSeries ?series ; dcat:mediaType ?value . BIND("media" AS ?kind) }
+      UNION { ?d a dcat:Dataset ; dcat:inSeries ?series ; dcat:distribution/dcat:mediaType ?value . BIND("media" AS ?kind) }
     } ORDER BY ?kind STR(?value)`)
     const of = (kind: string) =>
       rows.filter((b) => b.kind!.value === kind).map((b) => b.value!.value)

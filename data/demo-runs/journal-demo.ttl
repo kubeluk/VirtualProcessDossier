@@ -11,8 +11,8 @@ vpd:it dcat:dataset vpd:journal-demo .
 vpd:journal-demo a dcat:Dataset ;
     dcterms:title "KI-FOR Kampagne – Demo-Protokoll Umformung" ;
     dcterms:description "Demo forming journal with the same layout as the campaign journal (sheet aktuell, header one row higher): one row per trial with material, gripper, oven and press settings and a few manual measurements. The context of each demo run is derived from its row by journal_to_ttl.py (see journal-mapping-demo.csv)." ;
-    dcat:mediaType "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" ;
         dcat:downloadURL <http://example.com/data/KI-FOR_Kampagne-Demo.xlsx> ;
     ] .

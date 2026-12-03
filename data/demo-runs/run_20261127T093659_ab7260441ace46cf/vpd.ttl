@@ -170,9 +170,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-upload-complete-ds a dcat:Dataset ;
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Upload complete marker" ;
     dcterms:description "SHA-256 of the manifest and the time the upload was verified." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
-    dcat:mediaType "application/json" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "application/json" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/_UPLOAD_COMPLETE.json> ;
     ] .
 
@@ -180,9 +180,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-diagnostics-errors-ds a dcat:Dataset ;
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Errors" ;
     dcterms:description "Errors observed by the PLC interface (none in this run)." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/diagnostics/errors.csv> ;
     ] .
 
@@ -190,9 +190,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-diagnostics-events-ds a dcat:Dataset ;
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Events" ;
     dcterms:description "Events observed by the PLC interface (start, step changes, state changes, end)." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/diagnostics/events.csv> ;
     ] .
 
@@ -200,9 +200,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-diagnostics-press-start-20261127t093710
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Press start trace (CSV)" ;
     dcterms:description "Trace of the press start handshake (outcome YJKP_SYSTEM_ERROR)." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/diagnostics/press_start_20261127T093710481Z_0000000001.csv> ;
     ] .
 
@@ -210,9 +210,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-diagnostics-press-start-20261127t093710
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Press start trace" ;
     dcterms:description "Trace of the press start handshake with flag definitions (outcome YJKP_SYSTEM_ERROR)." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
-    dcat:mediaType "application/json" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "application/json" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/diagnostics/press_start_20261127T093710481Z_0000000001.json> ;
     ] .
 
@@ -220,9 +220,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-diagnostics-process-steps-ds a dcat:Dat
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Process steps" ;
     dcterms:description "Recorded steps with observed start and end times (as in metadata.json)." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/diagnostics/process_steps.csv> ;
     ] .
 
@@ -230,9 +230,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-inspection-merged-merge-report-ds a dca
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Merge report" ;
     dcterms:description "Registration of the captures into one point cloud: method, settings, supplied camera poses, pair results, transforms." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
-    dcat:mediaType "application/json" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "application/json" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/inspection/merged/merge_report.json> ;
     ] .
 
@@ -244,9 +244,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-inspection-merged-merged-ds a dcat:Data
         vpd:run_20261127T093659_ab7260441ace46cf-inspection-request-0000000003-capture-003-ds ,
         vpd:run_20261127T093659_ab7260441ace46cf-inspection-request-0000000004-capture-004-ds ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
-    dcat:mediaType "application/octet-stream" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "application/octet-stream" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/inspection/merged/merged.ply> ;
     ] .
 
@@ -254,9 +254,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-inspection-request-0000000001-capture-0
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Capture 1" ;
     dcterms:description "3D capture 1 of 4 of the inspection (Zivid .zdf, point cloud) in FoFa run 2026-11-27 09:36:59 UTC." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
-    dcat:mediaType "application/octet-stream" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "application/octet-stream" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/inspection/request_0000000001/capture_001.zdf> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-capture-1-obs .
@@ -265,9 +265,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-inspection-request-0000000001-capture-i
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Capture 1 info" ;
     dcterms:description "Request, picture index and frame times of capture 1." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
-    dcat:mediaType "application/json" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "application/json" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/inspection/request_0000000001/capture_info.json> ;
     ] .
 
@@ -275,9 +275,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-inspection-request-0000000002-capture-0
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Capture 2" ;
     dcterms:description "3D capture 2 of 4 of the inspection (Zivid .zdf, point cloud) in FoFa run 2026-11-27 09:36:59 UTC." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
-    dcat:mediaType "application/octet-stream" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "application/octet-stream" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/inspection/request_0000000002/capture_002.zdf> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-capture-2-obs .
@@ -286,9 +286,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-inspection-request-0000000002-capture-i
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Capture 2 info" ;
     dcterms:description "Request, picture index and frame times of capture 2." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
-    dcat:mediaType "application/json" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "application/json" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/inspection/request_0000000002/capture_info.json> ;
     ] .
 
@@ -296,9 +296,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-inspection-request-0000000003-capture-0
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Capture 3" ;
     dcterms:description "3D capture 3 of 4 of the inspection (Zivid .zdf, point cloud) in FoFa run 2026-11-27 09:36:59 UTC." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
-    dcat:mediaType "application/octet-stream" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "application/octet-stream" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/inspection/request_0000000003/capture_003.zdf> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-capture-3-obs .
@@ -307,9 +307,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-inspection-request-0000000003-capture-i
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Capture 3 info" ;
     dcterms:description "Request, picture index and frame times of capture 3." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
-    dcat:mediaType "application/json" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "application/json" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/inspection/request_0000000003/capture_info.json> ;
     ] .
 
@@ -317,9 +317,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-inspection-request-0000000004-capture-0
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Capture 4" ;
     dcterms:description "3D capture 4 of 4 of the inspection (Zivid .zdf, point cloud) in FoFa run 2026-11-27 09:36:59 UTC." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
-    dcat:mediaType "application/octet-stream" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "application/octet-stream" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/inspection/request_0000000004/capture_004.zdf> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-capture-4-obs .
@@ -328,9 +328,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-inspection-request-0000000004-capture-i
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Capture 4 info" ;
     dcterms:description "Request, picture index and frame times of capture 4." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
-    dcat:mediaType "application/json" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "application/json" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/inspection/request_0000000004/capture_info.json> ;
     ] .
 
@@ -338,9 +338,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-manifest-ds a dcat:Dataset ;
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Manifest" ;
     dcterms:description "Name, size and SHA-256 of every file of the upload." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
-    dcat:mediaType "application/json" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "application/json" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/manifest.json> ;
     ] .
 
@@ -348,9 +348,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-metadata-ds a dcat:Dataset ;
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Run metadata" ;
     dcterms:description "Run metadata of the PLC interface: state, outcome, recorded steps with observed times, sample counts, warnings and the VPD context." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
-    dcat:mediaType "application/json" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "application/json" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/metadata.json> ;
     ] .
 
@@ -358,9 +358,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-parameters-ds a dcat:Dataset ;
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Parameters at start" ;
     dcterms:description "Parameters read from the PLC at the start of the run (with read and transfer status), the process options and the parameters configured in the UI only." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
-    dcat:mediaType "application/json" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "application/json" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/parameters.json> ;
     ] .
 
@@ -368,9 +368,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-quality-gripper-quality-ds a dcat:Datas
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Gripper signal quality" ;
     dcterms:description "Per frame and channel: raw voltage, calibration status, OPC-UA status and timestamps." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
-    dcat:mediaType "application/jsonl" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "application/jsonl" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/quality/gripper_quality.jsonl> ;
     ] .
 
@@ -378,9 +378,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-quality-quality-ds a dcat:Dataset ;
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – PLC signal quality" ;
     dcterms:description "Per sample and signal: OPC-UA node, status and source and server timestamps of the PLC snapshot." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
-    dcat:mediaType "application/jsonl" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "application/jsonl" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/quality/quality.jsonl> ;
     ] .
 
@@ -388,9 +388,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-sensor-setup-gripper-calibration-ds a d
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Gripper sensor calibration" ;
     dcterms:description "Zero voltages and sensitivities that convert the gripper force and angle voltages (calibration FoFa_gripper_calibration_2026-11-03); position is not calibrated." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
-    dcat:mediaType "application/json" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "application/json" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/sensor_setup/gripper_calibration.json> ;
     ] .
 
@@ -398,9 +398,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-sensor-setup-gripper-sensor-config-ds a
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Gripper sensor configuration" ;
     dcterms:description "OPC-UA source and channel index of every gripper sensor channel and the physical positions of the grippers." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
-    dcat:mediaType "application/json" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "application/json" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/sensor_setup/gripper_sensor_config.json> ;
     ] .
 
@@ -408,9 +408,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signal-catalog-ds a dcat:Dataset ;
     dcterms:title "FoFa run 2026-11-27 09:36:59 UTC – Signal catalog" ;
     dcterms:description "OPC-UA symbol and file of every recorded signal." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
-    dcat:mediaType "application/json" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "application/json" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signal_catalog.json> ;
     ] .
 
@@ -422,9 +422,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g1-angle-ds a dcat:Dat
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-sensor-setup-gripper-calibration-ds ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.01S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G1/angle.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-1-angle-obs .
@@ -437,9 +437,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g1-force-ds a dcat:Dat
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-sensor-setup-gripper-calibration-ds ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.01S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G1/force.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-1-force-obs .
@@ -449,9 +449,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g1-position-ds a dcat:
     dcterms:description "Gripper 1 position (s=Messbox 24CH.Greifer24[16]) in FoFa run 2026-11-27 09:36:59 UTC. 13917 samples, irregular (polled about every 0.01 s); per-sample status in quality/gripper_quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.01S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G1/position.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-1-position-obs .
@@ -464,9 +464,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g2-angle-ds a dcat:Dat
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-sensor-setup-gripper-calibration-ds ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.01S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G2/angle.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-2-angle-obs .
@@ -479,9 +479,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g2-force-ds a dcat:Dat
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-sensor-setup-gripper-calibration-ds ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.01S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G2/force.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-2-force-obs .
@@ -491,9 +491,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g2-position-ds a dcat:
     dcterms:description "Gripper 2 position (s=Messbox 24CH.Greifer24[17]) in FoFa run 2026-11-27 09:36:59 UTC. 13917 samples, irregular (polled about every 0.01 s); per-sample status in quality/gripper_quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.01S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G2/position.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-2-position-obs .
@@ -506,9 +506,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g3-angle-ds a dcat:Dat
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-sensor-setup-gripper-calibration-ds ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.01S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G3/angle.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-3-angle-obs .
@@ -521,9 +521,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g3-force-ds a dcat:Dat
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-sensor-setup-gripper-calibration-ds ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.01S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G3/force.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-3-force-obs .
@@ -533,9 +533,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g3-position-ds a dcat:
     dcterms:description "Gripper 3 position (s=Messbox 24CH.Greifer24[18]) in FoFa run 2026-11-27 09:36:59 UTC. 13917 samples, irregular (polled about every 0.01 s); per-sample status in quality/gripper_quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.01S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G3/position.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-3-position-obs .
@@ -548,9 +548,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g4-angle-ds a dcat:Dat
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-sensor-setup-gripper-calibration-ds ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.01S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G4/angle.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-4-angle-obs .
@@ -563,9 +563,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g4-force-ds a dcat:Dat
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-sensor-setup-gripper-calibration-ds ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.01S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G4/force.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-4-force-obs .
@@ -575,9 +575,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g4-position-ds a dcat:
     dcterms:description "Gripper 4 position (s=Messbox 24CH.Greifer24[19]) in FoFa run 2026-11-27 09:36:59 UTC. 13917 samples, irregular (polled about every 0.01 s); per-sample status in quality/gripper_quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.01S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G4/position.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-4-position-obs .
@@ -590,9 +590,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g5-angle-ds a dcat:Dat
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-sensor-setup-gripper-calibration-ds ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.01S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G5/angle.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-5-angle-obs .
@@ -605,9 +605,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g5-force-ds a dcat:Dat
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-sensor-setup-gripper-calibration-ds ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.01S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G5/force.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-5-force-obs .
@@ -617,9 +617,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g5-position-ds a dcat:
     dcterms:description "Gripper 5 position (s=Messbox 24CH.Greifer24[20]) in FoFa run 2026-11-27 09:36:59 UTC. 13917 samples, irregular (polled about every 0.01 s); per-sample status in quality/gripper_quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.01S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G5/position.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-5-position-obs .
@@ -632,9 +632,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g6-angle-ds a dcat:Dat
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-sensor-setup-gripper-calibration-ds ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.01S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G6/angle.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-6-angle-obs .
@@ -647,9 +647,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g6-force-ds a dcat:Dat
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-sensor-setup-gripper-calibration-ds ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.01S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G6/force.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-6-force-obs .
@@ -659,9 +659,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g6-position-ds a dcat:
     dcterms:description "Gripper 6 position (s=Messbox 24CH.Greifer24[21]) in FoFa run 2026-11-27 09:36:59 UTC. 13917 samples, irregular (polled about every 0.01 s); per-sample status in quality/gripper_quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.01S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G6/position.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-6-position-obs .
@@ -674,9 +674,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g7-angle-ds a dcat:Dat
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-sensor-setup-gripper-calibration-ds ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.01S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G7/angle.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-7-angle-obs .
@@ -689,9 +689,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g7-force-ds a dcat:Dat
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-sensor-setup-gripper-calibration-ds ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.01S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G7/force.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-7-force-obs .
@@ -701,9 +701,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g7-position-ds a dcat:
     dcterms:description "Gripper 7 position (s=Messbox 24CH.Greifer24[22]) in FoFa run 2026-11-27 09:36:59 UTC. 13917 samples, irregular (polled about every 0.01 s); per-sample status in quality/gripper_quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.01S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G7/position.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-7-position-obs .
@@ -716,9 +716,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g8-angle-ds a dcat:Dat
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-sensor-setup-gripper-calibration-ds ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.01S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G8/angle.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-8-angle-obs .
@@ -731,9 +731,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g8-force-ds a dcat:Dat
     prov:wasDerivedFrom vpd:run_20261127T093659_ab7260441ace46cf-sensor-setup-gripper-calibration-ds ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.01S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G8/force.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-8-force-obs .
@@ -743,9 +743,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-grippers-g8-position-ds a dcat:
     dcterms:description "Gripper 8 position (s=Messbox 24CH.Greifer24[23]) in FoFa run 2026-11-27 09:36:59 UTC. 13917 samples, irregular (polled about every 0.01 s); per-sample status in quality/gripper_quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.01S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/grippers/G8/position.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-gripper-8-position-obs .
@@ -755,9 +755,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-active-ds a dcat:Dataset ;
     dcterms:description "Process active (GVL_Process.bProcessActive) in FoFa run 2026-11-27 09:36:59 UTC. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/active.csv> ;
     ] .
 
@@ -766,9 +766,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-axis-busy-ds a dcat:Dataset
     dcterms:description "Linear axis move busy (GVL_Debug.bAxisMoveBusy) in FoFa run 2026-11-27 09:36:59 UTC. Constant at False in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/axis_busy.csv> ;
     ] .
 
@@ -777,9 +777,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-axis-powered-ds a dcat:Data
     dcterms:description "Linear axis powered (GVL_Debug.bAxisPowered) in FoFa run 2026-11-27 09:36:59 UTC. Constant at False in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/axis_powered.csv> ;
     ] .
 
@@ -790,9 +790,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-axis-x-ds a dcat:Dataset ;
     qudt:hasQuantityKind quantitykind:Length ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/axis_x.csv> ;
     ] .
 
@@ -801,9 +801,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-axis-x-debug-ds a dcat:Data
     dcterms:description "Linear axis actual position (debug) (GVL_Debug.fAxisActualPosition) in FoFa run 2026-11-27 09:36:59 UTC. All values empty (OPC-UA symbol unresolved). 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/axis_x_debug.csv> ;
     ] .
 
@@ -812,9 +812,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-axis-x-direct-ds a dcat:Dat
     dcterms:description "Linear axis actual position (NC) (GVL_LA.LinA_Axis.NcToPlc.ActPos) in FoFa run 2026-11-27 09:36:59 UTC. All values empty (OPC-UA symbol unresolved). 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/axis_x_direct.csv> ;
     ] .
 
@@ -823,9 +823,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-complete-ds a dcat:Dataset 
     dcterms:description "Process complete (GVL_Process.bProcessComplete) in FoFa run 2026-11-27 09:36:59 UTC. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/complete.csv> ;
     ] .
 
@@ -834,9 +834,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-debug-active-ds a dcat:Data
     dcterms:description "Debug mode active (GVL_Debug.bDebugModeActive) in FoFa run 2026-11-27 09:36:59 UTC. Constant at False in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/debug_active.csv> ;
     ] .
 
@@ -845,9 +845,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-debug-blocked-ds a dcat:Dat
     dcterms:description "Debug mode change blocked (GVL_Debug.bModeChangeBlocked) in FoFa run 2026-11-27 09:36:59 UTC. Constant at False in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/debug_blocked.csv> ;
     ] .
 
@@ -856,9 +856,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-debug-error-ds a dcat:Datas
     dcterms:description "Debug error (GVL_Debug.bDebugError) in FoFa run 2026-11-27 09:36:59 UTC. Constant at False in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/debug_error.csv> ;
     ] .
 
@@ -867,9 +867,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-debug-error-id-ds a dcat:Da
     dcterms:description "Debug error ID (GVL_Debug.udiDebugErrorID) in FoFa run 2026-11-27 09:36:59 UTC. Constant at 0 in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/debug_error_id.csv> ;
     ] .
 
@@ -878,9 +878,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-debug-exiting-ds a dcat:Dat
     dcterms:description "Debug mode exit in progress (GVL_Debug.bExitInProgress) in FoFa run 2026-11-27 09:36:59 UTC. Constant at False in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/debug_exiting.csv> ;
     ] .
 
@@ -889,9 +889,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-debug-request-ds a dcat:Dat
     dcterms:description "Debug mode requested (GVL_Debug.bRequestDebugMode) in FoFa run 2026-11-27 09:36:59 UTC. Constant at False in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/debug_request.csv> ;
     ] .
 
@@ -900,9 +900,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-error-ds a dcat:Dataset ;
     dcterms:description "Process error (GVL_Process.bError) in FoFa run 2026-11-27 09:36:59 UTC. Constant at False in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/error.csv> ;
     ] .
 
@@ -911,9 +911,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-error-id-ds a dcat:Dataset 
     dcterms:description "Process error ID (GVL_Process.udiErrorID) in FoFa run 2026-11-27 09:36:59 UTC. Constant at 0 in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/error_id.csv> ;
     ] .
 
@@ -922,9 +922,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-extension-commanded-ds a dc
     dcterms:description "Gripper extension commanded state (GVL_GF.nGripperExtensionState) in FoFa run 2026-11-27 09:36:59 UTC. Constant at 2 in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl. Commanded state, not a feedback of the end position." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/extension_commanded.csv> ;
     ] .
 
@@ -933,9 +933,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-frame-commanded-ds a dcat:D
     dcterms:description "Gripper frame commanded state (GVL_GF.nFrameCommandedState) in FoFa run 2026-11-27 09:36:59 UTC. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl. Commanded state, not a feedback of the end position." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/frame_commanded.csv> ;
     ] .
 
@@ -944,9 +944,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-from-inspection-ds a dcat:D
     dcterms:description "Option: start with inspection (GVL_Process.bStartWithInspection) in FoFa run 2026-11-27 09:36:59 UTC. Constant at False in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl. Process option; at start also in parameters.json (process_options_at_start)." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/from_inspection.csv> ;
     ] .
 
@@ -955,9 +955,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-from-oven-ds a dcat:Dataset
     dcterms:description "Option: start with move to press (GVL_Process.bStartWithMoveToPress) in FoFa run 2026-11-27 09:36:59 UTC. Constant at True in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl. Process option; at start also in parameters.json (process_options_at_start)." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/from_oven.csv> ;
     ] .
 
@@ -966,9 +966,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-gripper-close-cmd-ds a dcat
     dcterms:description "Grippers close command (debug) (GVL_Debug.bGrippersClose) in FoFa run 2026-11-27 09:36:59 UTC. Constant at False in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/gripper_close_cmd.csv> ;
     ] .
 
@@ -977,9 +977,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-gripper-close-out-ds a dcat
     dcterms:description "Grippers close output (GVL_GF.GRIPPERS_close) in FoFa run 2026-11-27 09:36:59 UTC. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl. Output, not a feedback of the end position; its True interval gives the times of gripping." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/gripper_close_out.csv> ;
     ] .
 
@@ -988,9 +988,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-gripper-open-cmd-ds a dcat:
     dcterms:description "Grippers open command (debug) (GVL_Debug.bGrippersOpen) in FoFa run 2026-11-27 09:36:59 UTC. Constant at False in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/gripper_open_cmd.csv> ;
     ] .
 
@@ -999,9 +999,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-gripper-open-out-ds a dcat:
     dcterms:description "Grippers open output (GVL_GF.GRIPPERS_open) in FoFa run 2026-11-27 09:36:59 UTC. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl. Output, not a feedback of the end position." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/gripper_open_out.csv> ;
     ] .
 
@@ -1010,9 +1010,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-inspection-armed-ds a dcat:
     dcterms:description "Inspection armed ID (GVL_Process.udiInspectionArmedId) in FoFa run 2026-11-27 09:36:59 UTC. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/inspection_armed.csv> ;
     ] .
 
@@ -1021,9 +1021,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-inspection-busy-ds a dcat:D
     dcterms:description "Inspection busy ID (GVL_Process.udiInspectionBusyId) in FoFa run 2026-11-27 09:36:59 UTC. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/inspection_busy.csv> ;
     ] .
 
@@ -1032,9 +1032,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-inspection-completed-ds a d
     dcterms:description "Inspection completed ID (GVL_Process.udiInspectionCompletedId) in FoFa run 2026-11-27 09:36:59 UTC. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/inspection_completed.csv> ;
     ] .
 
@@ -1043,9 +1043,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-inspection-done-ds a dcat:D
     dcterms:description "Inspection done ID (GVL_Process.udiInspectionDoneId) in FoFa run 2026-11-27 09:36:59 UTC. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/inspection_done.csv> ;
     ] .
 
@@ -1054,9 +1054,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-inspection-failed-ds a dcat
     dcterms:description "Inspection failed ID (GVL_Process.udiInspectionFailedId) in FoFa run 2026-11-27 09:36:59 UTC. Constant at 0 in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/inspection_failed.csv> ;
     ] .
 
@@ -1065,9 +1065,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-inspection-index-ds a dcat:
     dcterms:description "Inspection picture index (GVL_Process.uiInspectionPictureIndex) in FoFa run 2026-11-27 09:36:59 UTC. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/inspection_index.csv> ;
     ] .
 
@@ -1076,9 +1076,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-inspection-ready-ds a dcat:
     dcterms:description "Inspection camera ready (GVL_Process.bInspectionCameraReady) in FoFa run 2026-11-27 09:36:59 UTC. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/inspection_ready.csv> ;
     ] .
 
@@ -1087,9 +1087,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-inspection-request-ds a dca
     dcterms:description "Inspection request ID (GVL_Process.udiInspectionRequestId) in FoFa run 2026-11-27 09:36:59 UTC. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/inspection_request.csv> ;
     ] .
 
@@ -1098,9 +1098,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-nok-reason-ds a dcat:Datase
     dcterms:description "Press NOK reason (GVL_Press.wNOKReason) in FoFa run 2026-11-27 09:36:59 UTC. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/nok_reason.csv> ;
     ] .
 
@@ -1111,9 +1111,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-oven-act-ds a dcat:Dataset 
     qudt:hasQuantityKind quantitykind:Temperature ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/oven_act.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-oven-act-obs .
@@ -1123,9 +1123,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-oven-commanded-ds a dcat:Da
     dcterms:description "Oven heating commanded (GVL_Oven.bHeatingCommanded) in FoFa run 2026-11-27 09:36:59 UTC. Constant at False in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl. Commanded state, not a feedback." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/oven_commanded.csv> ;
     ] .
 
@@ -1134,9 +1134,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-oven-ready-ds a dcat:Datase
     dcterms:description "Oven ready (GVL_Process.bOvenReady) in FoFa run 2026-11-27 09:36:59 UTC. Constant at False in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl. Laminate temperature (pyrometer) within the tolerance for the stable time (assumed)." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/oven_ready.csv> ;
     ] .
 
@@ -1148,9 +1148,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-oven-set-ds a dcat:Dataset 
     dcterms:subject param:ovenTemperatureSetpoint ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/oven_set.csv> ;
     ] .
 
@@ -1159,9 +1159,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-prep-active-ds a dcat:Datas
     dcterms:description "Pre-experiment active (GVL_Process.bPreExperimentActive) in FoFa run 2026-11-27 09:36:59 UTC. Constant at False in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl. Pre-experiment phase; meaning to be confirmed." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/prep_active.csv> ;
     ] .
 
@@ -1170,9 +1170,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-prep-ready-ds a dcat:Datase
     dcterms:description "Pre-experiment ready (GVL_Process.bPreExperimentReady) in FoFa run 2026-11-27 09:36:59 UTC. Constant at False in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl. Pre-experiment phase (bring oven and tool to temperature?); meaning to be confirmed." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/prep_ready.csv> ;
     ] .
 
@@ -1181,9 +1181,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-prepare-requested-ds a dcat
     dcterms:description "HMI prepare request (GVL_Process.HMI_Prepare) in FoFa run 2026-11-27 09:36:59 UTC. Constant at False in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/prepare_requested.csv> ;
     ] .
 
@@ -1192,9 +1192,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-auto-connected-ds a d
     dcterms:description "Press connected (automatic) (GVL_Press.bAutoPressConnected) in FoFa run 2026-11-27 09:36:59 UTC. Constant at True in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/press_auto_connected.csv> ;
     ] .
 
@@ -1203,9 +1203,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-busy-ds a dcat:Datase
     dcterms:description "Press program busy (GVL_Press.bProgramBusy) in FoFa run 2026-11-27 09:36:59 UTC. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/press_busy.csv> ;
     ] .
 
@@ -1214,9 +1214,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-closed-raw-ds a dcat:
     dcterms:description "Press closed end switch (GVL_Press.ES_Closed) in FoFa run 2026-11-27 09:36:59 UTC. Constant at False in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/press_closed_raw.csv> ;
     ] .
 
@@ -1225,9 +1225,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-connected-ds a dcat:D
     dcterms:description "Press connected (debug) (GVL_Debug.bPressConnected) in FoFa run 2026-11-27 09:36:59 UTC. Constant at False in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/press_connected.csv> ;
     ] .
 
@@ -1236,9 +1236,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-debug-position-ds a d
     dcterms:description "Press actual position (debug) (GVL_Debug.rPressActualPosition) in FoFa run 2026-11-27 09:36:59 UTC. All values empty (OPC-UA symbol unresolved). 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/press_debug_position.csv> ;
     ] .
 
@@ -1247,9 +1247,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-debug-position-valid-
     dcterms:description "Press position data valid (debug) (GVL_Debug.bPressPositionDataValid) in FoFa run 2026-11-27 09:36:59 UTC. All values empty (OPC-UA symbol unresolved). 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/press_debug_position_valid.csv> ;
     ] .
 
@@ -1258,9 +1258,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-error-id-ds a dcat:Da
     dcterms:description "Press program error ID (GVL_Press.uiProgramErrorID) in FoFa run 2026-11-27 09:36:59 UTC. Constant at 0 in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/press_error_id.csv> ;
     ] .
 
@@ -1269,9 +1269,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-fault-ds a dcat:Datas
     dcterms:description "Press program error (GVL_Press.bProgramError) in FoFa run 2026-11-27 09:36:59 UTC. Constant at False in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/press_fault.csv> ;
     ] .
 
@@ -1280,9 +1280,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-open-raw-ds a dcat:Da
     dcterms:description "Press open end switch (GVL_Press.ES_Open) in FoFa run 2026-11-27 09:36:59 UTC. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/press_open_raw.csv> ;
     ] .
 
@@ -1293,9 +1293,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-position-raw-ds a dca
     qudt:hasQuantityKind quantitykind:Length ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/press_position_raw.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-press-position-raw-obs .
@@ -1305,9 +1305,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-position-valid-ds a d
     dcterms:description "Press position data valid (GVL_Press.bPositionDataValid) in FoFa run 2026-11-27 09:36:59 UTC. Constant at True in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/press_position_valid.csv> ;
     ] .
 
@@ -1317,9 +1317,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-program-ds a dcat:Dat
     dcterms:subject param:pressProgram ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/press_program.csv> ;
     ] .
 
@@ -1328,9 +1328,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-program-busy-ds a dca
     dcterms:description "Press program busy (debug) (GVL_Debug.bPressBusy) in FoFa run 2026-11-27 09:36:59 UTC. Constant at False in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/press_program_busy.csv> ;
     ] .
 
@@ -1339,9 +1339,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-program-selected-ds a
     dcterms:description "Press program selected for automatic (GVL_Process.uiAutoPressProgramNumber) in FoFa run 2026-11-27 09:36:59 UTC. Constant at 6 in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl. Should equal press_program." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/press_program_selected.csv> ;
     ] .
 
@@ -1350,9 +1350,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-reconnect-active-ds a
     dcterms:description "Press reconnect active (GVL_Process.bPressReconnectActive) in FoFa run 2026-11-27 09:36:59 UTC. Constant at False in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/press_reconnect_active.csv> ;
     ] .
 
@@ -1361,9 +1361,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-result-nok-ds a dcat:
     dcterms:description "Press program result NOK (GVL_Press.bProgramResultNOK) in FoFa run 2026-11-27 09:36:59 UTC. Constant at False in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/press_result_nok.csv> ;
     ] .
 
@@ -1372,9 +1372,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-result-ok-ds a dcat:D
     dcterms:description "Press program result OK (GVL_Press.bProgramResultOK) in FoFa run 2026-11-27 09:36:59 UTC. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/press_result_ok.csv> ;
     ] .
 
@@ -1383,9 +1383,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-trace-frozen-ds a dca
     dcterms:description "Press start trace frozen (GVL_PressStartTrace.bFrozen) in FoFa run 2026-11-27 09:36:59 UTC. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/press_trace_frozen.csv> ;
     ] .
 
@@ -1394,9 +1394,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-trace-id-ds a dcat:Da
     dcterms:description "Press start trace capture ID (GVL_PressStartTrace.udiCaptureId) in FoFa run 2026-11-27 09:36:59 UTC. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl. The trace is in diagnostics/press_start_*.csv/json." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/press_trace_id.csv> ;
     ] .
 
@@ -1405,9 +1405,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-press-trace-recording-ds a 
     dcterms:description "Press start trace recording (GVL_PressStartTrace.bRecording) in FoFa run 2026-11-27 09:36:59 UTC. Constant at False in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/press_trace_recording.csv> ;
     ] .
 
@@ -1418,9 +1418,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-reglo1-act-ds a dcat:Datase
     qudt:hasQuantityKind quantitykind:Temperature ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/reglo1_act.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-reglo1-act-obs .
@@ -1430,9 +1430,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-reglo1-commanded-ds a dcat:
     dcterms:description "Reglo 1 commanded on (GVL_Press.bReglo1CommandedOn) in FoFa run 2026-11-27 09:36:59 UTC. Constant at False in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/reglo1_commanded.csv> ;
     ] .
 
@@ -1444,9 +1444,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-reglo1-set-ds a dcat:Datase
     dcterms:subject param:moldTemperatureTop ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/reglo1_set.csv> ;
     ] .
 
@@ -1457,9 +1457,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-reglo2-act-ds a dcat:Datase
     qudt:hasQuantityKind quantitykind:Temperature ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/reglo2_act.csv> ;
     ] ;
     prov:wasGeneratedBy observation:run_20261127T093659_ab7260441ace46cf-reglo2-act-obs .
@@ -1469,9 +1469,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-reglo2-commanded-ds a dcat:
     dcterms:description "Reglo 2 commanded on (GVL_Press.bReglo2CommandedOn) in FoFa run 2026-11-27 09:36:59 UTC. Constant at False in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/reglo2_commanded.csv> ;
     ] .
 
@@ -1483,9 +1483,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-reglo2-set-ds a dcat:Datase
     dcterms:subject param:moldTemperatureBottom ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/reglo2_set.csv> ;
     ] .
 
@@ -1494,9 +1494,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-skip-load-ds a dcat:Dataset
     dcterms:description "Option: skip loading (GVL_Process.bSkipLoading) in FoFa run 2026-11-27 09:36:59 UTC. Constant at True in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl. Process option; at start also in parameters.json (process_options_at_start)." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/skip_load.csv> ;
     ] .
 
@@ -1505,9 +1505,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-skip-prep-ds a dcat:Dataset
     dcterms:description "Option: skip pre-experiment (GVL_Process.bSkipPreExperiment) in FoFa run 2026-11-27 09:36:59 UTC. Constant at True in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl. Process option; at start also in parameters.json (process_options_at_start)." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/skip_prep.csv> ;
     ] .
 
@@ -1519,9 +1519,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-station-inspection-ds a dca
     dcterms:subject param:targetStationPosition ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/station_inspection.csv> ;
     ] .
 
@@ -1533,9 +1533,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-station-load-ds a dcat:Data
     dcterms:subject param:targetStationPosition ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/station_load.csv> ;
     ] .
 
@@ -1544,9 +1544,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-station-load-scalar-ds a dc
     dcterms:description "Load station position (scalar) (GVL_LA.fStationLoadPosition) in FoFa run 2026-11-27 09:36:59 UTC. All values empty (OPC-UA symbol unresolved). 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/station_load_scalar.csv> ;
     ] .
 
@@ -1558,9 +1558,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-station-oven-ds a dcat:Data
     dcterms:subject param:targetStationPosition ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/station_oven.csv> ;
     ] .
 
@@ -1572,9 +1572,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-station-press-ds a dcat:Dat
     dcterms:subject param:targetStationPosition ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/station_press.csv> ;
     ] .
 
@@ -1583,9 +1583,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-step-ds a dcat:Dataset ;
     dcterms:description "Current process step (step code) (GVL_Process.eCurrentStep) in FoFa run 2026-11-27 09:36:59 UTC. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl. Step code of the PLC sequence; the step names and times are in metadata.json (recorded_steps)." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/step.csv> ;
     ] .
 
@@ -1594,9 +1594,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-step-done-ds a dcat:Dataset
     dcterms:description "Step done (GVL_Process.bStepDone) in FoFa run 2026-11-27 09:36:59 UTC. All values empty (OPC-UA symbol unresolved). 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/step_done.csv> ;
     ] .
 
@@ -1605,9 +1605,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-step-index-ds a dcat:Datase
     dcterms:description "Current process step (index) (GVL_Process.nStepIndex) in FoFa run 2026-11-27 09:36:59 UTC. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl. Index of the current step in the PLC sequence (step code minus 2)." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/step_index.csv> ;
     ] .
 
@@ -1616,9 +1616,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-step-mode-ds a dcat:Dataset
     dcterms:description "Option: test (step) mode (GVL_Process.bTestMode) in FoFa run 2026-11-27 09:36:59 UTC. Constant at False in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl. Process option; at start also in parameters.json (process_options_at_start)." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/step_mode.csv> ;
     ] .
 
@@ -1628,9 +1628,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-temperature-stable-time-ms-
     dcterms:subject param:temperatureStableTime ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/temperature_stable_time_ms.csv> ;
     ] .
 
@@ -1642,9 +1642,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-temperature-tolerance-ds a 
     dcterms:subject param:temperatureTolerance ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/temperature_tolerance.csv> ;
     ] .
 
@@ -1653,9 +1653,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-tension-extension-output-ra
     dcterms:description "Gripper extension valve output (GVL_GF.propVentilExt) in FoFa run 2026-11-27 09:36:59 UTC. Constant at 0 in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl. Output to the extension proportional valve, raw 0–32767. No observable property in the model yet, so no sensor." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/tension_extension_output_raw.csv> ;
     ] .
 
@@ -1665,9 +1665,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-tension-forming-ds a dcat:D
     dcterms:subject param:gripperTensionForming ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/tension_forming.csv> ;
     ] .
 
@@ -1677,9 +1677,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-tension-heating-ds a dcat:D
     dcterms:subject param:gripperTensionHeating ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/tension_heating.csv> ;
     ] .
 
@@ -1689,9 +1689,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-tension-hold-ds a dcat:Data
     dcterms:subject param:gripperTensionHold ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/tension_hold.csv> ;
     ] .
 
@@ -1700,9 +1700,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-tension-output-raw-ds a dca
     dcterms:description "Gripper tension valve output (GVL_GF.propVentil) in FoFa run 2026-11-27 09:36:59 UTC. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl. Output to the proportional valve, raw 0–32767. No observable property in the model yet, so no sensor." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/tension_output_raw.csv> ;
     ] .
 
@@ -1711,9 +1711,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-torque-active-ds a dcat:Dat
     dcterms:description "Linear axis torque active (GVL_Debug.bTorqueActive) in FoFa run 2026-11-27 09:36:59 UTC. Constant at False in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/torque_active.csv> ;
     ] .
 
@@ -1722,9 +1722,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-valve-ext-requested-ds a dc
     dcterms:description "Extension valve request (debug) (GVL_Debug.nPropValveExt) in FoFa run 2026-11-27 09:36:59 UTC. Constant at 0 in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/valve_ext_requested.csv> ;
     ] .
 
@@ -1733,9 +1733,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-valve-hold-requested-ds a d
     dcterms:description "Tension valve request (debug) (GVL_Debug.nPropValve) in FoFa run 2026-11-27 09:36:59 UTC. Constant at 0 in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/valve_hold_requested.csv> ;
     ] .
 
@@ -1744,9 +1744,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-waiting-next-ds a dcat:Data
     dcterms:description "Waiting for next test (GVL_Process.bWaitingForTestNext) in FoFa run 2026-11-27 09:36:59 UTC. Constant at False in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/waiting_next.csv> ;
     ] .
 
@@ -1755,9 +1755,9 @@ vpd:run_20261127T093659_ab7260441ace46cf-signals-plc-yjkp-error-id-ds a dcat:Dat
     dcterms:description "Press controller (YJKP) error ID (GVL_Press.wYJKPErrorID) in FoFa run 2026-11-27 09:36:59 UTC. Constant at 0 in this run. 4031 samples, irregular (polled about every 0.02 s); per-sample status in quality/quality.jsonl." ;
     dcat:inSeries vpd:run_20261127T093659_ab7260441ace46cf-upload ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/FoFa_ProcessData/2026/11/27/run_20261127T093659_ab7260441ace46cf/signals/plc/yjkp_error_id.csv> ;
     ] .
 

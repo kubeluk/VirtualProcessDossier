@@ -42,9 +42,9 @@ vpd:it a dcat:Catalog ;
 vpd:journal-2026-01 a dcat:Dataset ;
     dcterms:title "KI-FOR Kampagne 2026 01 – Protokoll Umformung" ;
     dcterms:description "Forming journal of the campaign: one row per trial with material, gripper, oven and press settings and a few manual measurements (sheet aktuell; the other sheets are column slices of it). The context of a run is derived from its row by journal_to_ttl.py (see journal-mapping.csv) and described in run.ttl." ;
-    dcat:mediaType "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/KI-FOR_Kampagne%202026%2001_Protokoll%20Umformung.xlsx> ;
     ] .
 
@@ -117,9 +117,9 @@ vpd:aplus-37-source a dcat:DatasetSeries ;
     dcterms:description "Original machine export of run #70F1.1_Aplus_Laminataufbau_37_20260401_142533 (Aplus, Laminataufbau 37): 58 channels plus a time column, tab-separated, decimal commas." ;
     dcterms:isPartOf <http://purl.org/for/workflow/instance/aplus-37#it> ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/tab-separated-values" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/tab-separated-values" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533.txt> ;
     ] .
 
@@ -131,9 +131,9 @@ vpd:aplus-37-01-p-kav-ds a dcat:Dataset , sosa:Result ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/01_P_Kav_bar.csv> ;
     ] ;
     prov:wasGeneratedBy observation:aplus-37-01-p-kav-obs .
@@ -155,9 +155,9 @@ vpd:aplus-37-02-pos-ext-1-ds a dcat:Dataset ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/02_Pos_Ext_1_mm.csv> ;
     ] .
 
@@ -169,9 +169,9 @@ vpd:aplus-37-03-pos-ext-2-ds a dcat:Dataset ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/03_Pos_Ext_2_mm.csv> ;
     ] .
 
@@ -183,9 +183,9 @@ vpd:aplus-37-04-pos-ext-3-ds a dcat:Dataset ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/04_Pos_Ext_3_mm.csv> ;
     ] .
 
@@ -197,9 +197,9 @@ vpd:aplus-37-05-pos-ext-4-ds a dcat:Dataset ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/05_Pos_Ext_4_mm.csv> ;
     ] .
 
@@ -211,9 +211,9 @@ vpd:aplus-37-06-wsez-ds a dcat:Dataset , sosa:Result ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/06_WSEZ_mm.csv> ;
     ] ;
     prov:wasGeneratedBy observation:aplus-37-06-wsez-obs .
@@ -235,9 +235,9 @@ vpd:aplus-37-07-wsp-ds a dcat:Dataset , sosa:Result ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/07_WSP_mm.csv> ;
     ] ;
     prov:wasGeneratedBy observation:aplus-37-07-wsp-obs .
@@ -259,9 +259,9 @@ vpd:aplus-37-08-wvp-ds a dcat:Dataset ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/08_WVP_mm_s.csv> ;
     ] .
 
@@ -273,9 +273,9 @@ vpd:aplus-37-09-sp-1-ds a dcat:Dataset , sosa:Result ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/09_SP_1_mm.csv> ;
     ] ;
     prov:wasGeneratedBy observation:aplus-37-09-sp-1-obs .
@@ -297,9 +297,9 @@ vpd:aplus-37-10-sp-2-ds a dcat:Dataset , sosa:Result ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/10_SP_2_mm.csv> ;
     ] ;
     prov:wasGeneratedBy observation:aplus-37-10-sp-2-obs .
@@ -321,9 +321,9 @@ vpd:aplus-37-11-sp-3-ds a dcat:Dataset , sosa:Result ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/11_SP_3_mm.csv> ;
     ] ;
     prov:wasGeneratedBy observation:aplus-37-11-sp-3-obs .
@@ -345,9 +345,9 @@ vpd:aplus-37-12-sp-4-ds a dcat:Dataset , sosa:Result ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/12_SP_4_mm.csv> ;
     ] ;
     prov:wasGeneratedBy observation:aplus-37-12-sp-4-obs .
@@ -369,9 +369,9 @@ vpd:aplus-37-13-f-netto-ds a dcat:Dataset , sosa:Result ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/13_F_Netto_kN.csv> ;
     ] ;
     prov:wasGeneratedBy observation:aplus-37-13-f-netto-obs .
@@ -393,9 +393,9 @@ vpd:aplus-37-14-f-pll-ds a dcat:Dataset , sosa:Result ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/14_F_PLL_kN.csv> ;
     ] ;
     prov:wasGeneratedBy observation:aplus-37-14-f-pll-obs .
@@ -417,9 +417,9 @@ vpd:aplus-37-15-f-az-ds a dcat:Dataset , sosa:Result ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/15_F_AZ_kN.csv> ;
     ] ;
     prov:wasGeneratedBy observation:aplus-37-15-f-az-obs .
@@ -441,9 +441,9 @@ vpd:aplus-37-16-sez-ds a dcat:Dataset , sosa:Result ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/16_SEZ_mm.csv> ;
     ] ;
     prov:wasGeneratedBy observation:aplus-37-16-sez-obs .
@@ -465,9 +465,9 @@ vpd:aplus-37-17-t-1-ds a dcat:Dataset ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/17_T_1_%C2%B0C.csv> ;
     ] .
 
@@ -479,9 +479,9 @@ vpd:aplus-37-18-t-2-ds a dcat:Dataset ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/18_T_2_%C2%B0C.csv> ;
     ] .
 
@@ -493,9 +493,9 @@ vpd:aplus-37-19-t-3-ds a dcat:Dataset ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/19_T_3_%C2%B0C.csv> ;
     ] .
 
@@ -507,9 +507,9 @@ vpd:aplus-37-20-t-4-ds a dcat:Dataset ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/20_T_4_%C2%B0C.csv> ;
     ] .
 
@@ -521,9 +521,9 @@ vpd:aplus-37-21-t-5-ds a dcat:Dataset ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/21_T_5_%C2%B0C.csv> ;
     ] .
 
@@ -535,9 +535,9 @@ vpd:aplus-37-22-t-6-ds a dcat:Dataset ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/22_T_6_%C2%B0C.csv> ;
     ] .
 
@@ -549,9 +549,9 @@ vpd:aplus-37-23-t-o-ds a dcat:Dataset , sosa:Result ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/23_T_O_%C2%B0C.csv> ;
     ] ;
     prov:wasGeneratedBy observation:aplus-37-23-t-o-obs .
@@ -573,9 +573,9 @@ vpd:aplus-37-24-t-u-ds a dcat:Dataset , sosa:Result ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/24_T_U_%C2%B0C.csv> ;
     ] ;
     prov:wasGeneratedBy observation:aplus-37-24-t-u-obs .
@@ -598,9 +598,9 @@ vpd:aplus-37-25-t-o-soll-ds a dcat:Dataset ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/25_T_O_soll_%C2%B0C.csv> ;
     ] .
 
@@ -613,9 +613,9 @@ vpd:aplus-37-26-t-u-soll-ds a dcat:Dataset ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/26_T_U_soll_%C2%B0C.csv> ;
     ] .
 
@@ -627,9 +627,9 @@ vpd:aplus-37-27-zone-1-ds a dcat:Dataset , sosa:Result ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/27_Zone_1_%25.csv> ;
     ] ;
     prov:wasGeneratedBy observation:aplus-37-27-zone-1-obs .
@@ -651,9 +651,9 @@ vpd:aplus-37-28-zone-2-ds a dcat:Dataset , sosa:Result ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/28_Zone_2_%25.csv> ;
     ] ;
     prov:wasGeneratedBy observation:aplus-37-28-zone-2-obs .
@@ -675,9 +675,9 @@ vpd:aplus-37-29-zone-3-ds a dcat:Dataset , sosa:Result ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/29_Zone_3_%25.csv> ;
     ] ;
     prov:wasGeneratedBy observation:aplus-37-29-zone-3-obs .
@@ -699,9 +699,9 @@ vpd:aplus-37-30-zone-4-ds a dcat:Dataset , sosa:Result ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/30_Zone_4_%25.csv> ;
     ] ;
     prov:wasGeneratedBy observation:aplus-37-30-zone-4-obs .
@@ -723,9 +723,9 @@ vpd:aplus-37-31-zone-5-ds a dcat:Dataset , sosa:Result ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/31_Zone_5_%25.csv> ;
     ] ;
     prov:wasGeneratedBy observation:aplus-37-31-zone-5-obs .
@@ -747,9 +747,9 @@ vpd:aplus-37-32-zone-6-ds a dcat:Dataset , sosa:Result ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/32_Zone_6_%25.csv> ;
     ] ;
     prov:wasGeneratedBy observation:aplus-37-32-zone-6-obs .
@@ -771,9 +771,9 @@ vpd:aplus-37-33-leistung-oben-ds a dcat:Dataset , sosa:Result ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/33_Leistung_oben_%25.csv> ;
     ] ;
     prov:wasGeneratedBy observation:aplus-37-33-leistung-oben-obs .
@@ -795,9 +795,9 @@ vpd:aplus-37-34-leistung-unten-ds a dcat:Dataset , sosa:Result ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/34_Leistung_unten_%25.csv> ;
     ] ;
     prov:wasGeneratedBy observation:aplus-37-34-leistung-unten-obs .
@@ -819,9 +819,9 @@ vpd:aplus-37-35-kraft-1-ds a dcat:Dataset , sosa:Result ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/35_Kraft_1_N.csv> ;
     ] ;
     prov:wasGeneratedBy observation:aplus-37-35-kraft-1-obs .
@@ -843,9 +843,9 @@ vpd:aplus-37-36-kraft-2-ds a dcat:Dataset , sosa:Result ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/36_Kraft_2_N.csv> ;
     ] ;
     prov:wasGeneratedBy observation:aplus-37-36-kraft-2-obs .
@@ -867,9 +867,9 @@ vpd:aplus-37-37-kraft-3-ds a dcat:Dataset , sosa:Result ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/37_Kraft_3_N.csv> ;
     ] ;
     prov:wasGeneratedBy observation:aplus-37-37-kraft-3-obs .
@@ -891,9 +891,9 @@ vpd:aplus-37-38-kraft-4-ds a dcat:Dataset , sosa:Result ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/38_Kraft_4_N.csv> ;
     ] ;
     prov:wasGeneratedBy observation:aplus-37-38-kraft-4-obs .
@@ -915,9 +915,9 @@ vpd:aplus-37-39-kraft-5-ds a dcat:Dataset , sosa:Result ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/39_Kraft_5_N.csv> ;
     ] ;
     prov:wasGeneratedBy observation:aplus-37-39-kraft-5-obs .
@@ -939,9 +939,9 @@ vpd:aplus-37-40-kraft-6-ds a dcat:Dataset , sosa:Result ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/40_Kraft_6_N.csv> ;
     ] ;
     prov:wasGeneratedBy observation:aplus-37-40-kraft-6-obs .
@@ -963,9 +963,9 @@ vpd:aplus-37-41-kraft-7-ds a dcat:Dataset , sosa:Result ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/41_Kraft_7_N.csv> ;
     ] ;
     prov:wasGeneratedBy observation:aplus-37-41-kraft-7-obs .
@@ -987,9 +987,9 @@ vpd:aplus-37-42-kraft-8-ds a dcat:Dataset , sosa:Result ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/42_Kraft_8_N.csv> ;
     ] ;
     prov:wasGeneratedBy observation:aplus-37-42-kraft-8-obs .
@@ -1011,9 +1011,9 @@ vpd:aplus-37-43-winkel-1-ds a dcat:Dataset , sosa:Result ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/43_Winkel_1_%C2%B0.csv> ;
     ] ;
     prov:wasGeneratedBy observation:aplus-37-43-winkel-1-obs .
@@ -1035,9 +1035,9 @@ vpd:aplus-37-44-winkel-2-ds a dcat:Dataset , sosa:Result ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/44_Winkel_2_%C2%B0.csv> ;
     ] ;
     prov:wasGeneratedBy observation:aplus-37-44-winkel-2-obs .
@@ -1059,9 +1059,9 @@ vpd:aplus-37-45-winkel-3-ds a dcat:Dataset , sosa:Result ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/45_Winkel_3_%C2%B0.csv> ;
     ] ;
     prov:wasGeneratedBy observation:aplus-37-45-winkel-3-obs .
@@ -1083,9 +1083,9 @@ vpd:aplus-37-46-winkel-4-ds a dcat:Dataset , sosa:Result ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/46_Winkel_4_%C2%B0.csv> ;
     ] ;
     prov:wasGeneratedBy observation:aplus-37-46-winkel-4-obs .
@@ -1107,9 +1107,9 @@ vpd:aplus-37-47-winkel-5-ds a dcat:Dataset , sosa:Result ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/47_Winkel_5_%C2%B0.csv> ;
     ] ;
     prov:wasGeneratedBy observation:aplus-37-47-winkel-5-obs .
@@ -1131,9 +1131,9 @@ vpd:aplus-37-48-winkel-6-ds a dcat:Dataset , sosa:Result ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/48_Winkel_6_%C2%B0.csv> ;
     ] ;
     prov:wasGeneratedBy observation:aplus-37-48-winkel-6-obs .
@@ -1155,9 +1155,9 @@ vpd:aplus-37-49-winkel-7-ds a dcat:Dataset , sosa:Result ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/49_Winkel_7_%C2%B0.csv> ;
     ] ;
     prov:wasGeneratedBy observation:aplus-37-49-winkel-7-obs .
@@ -1179,9 +1179,9 @@ vpd:aplus-37-50-winkel-8-ds a dcat:Dataset , sosa:Result ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/50_Winkel_8_%C2%B0.csv> ;
     ] ;
     prov:wasGeneratedBy observation:aplus-37-50-winkel-8-obs .
@@ -1203,9 +1203,9 @@ vpd:aplus-37-51-pos-1-ds a dcat:Dataset , sosa:Result ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/51_Pos_1_mm.csv> ;
     ] ;
     prov:wasGeneratedBy observation:aplus-37-51-pos-1-obs .
@@ -1227,9 +1227,9 @@ vpd:aplus-37-52-pos-2-ds a dcat:Dataset , sosa:Result ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/52_Pos_2_mm.csv> ;
     ] ;
     prov:wasGeneratedBy observation:aplus-37-52-pos-2-obs .
@@ -1251,9 +1251,9 @@ vpd:aplus-37-53-pos-3-ds a dcat:Dataset , sosa:Result ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/53_Pos_3_mm.csv> ;
     ] ;
     prov:wasGeneratedBy observation:aplus-37-53-pos-3-obs .
@@ -1275,9 +1275,9 @@ vpd:aplus-37-54-pos-4-ds a dcat:Dataset , sosa:Result ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/54_Pos_4_mm.csv> ;
     ] ;
     prov:wasGeneratedBy observation:aplus-37-54-pos-4-obs .
@@ -1299,9 +1299,9 @@ vpd:aplus-37-55-pos-5-ds a dcat:Dataset , sosa:Result ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/55_Pos_5_mm.csv> ;
     ] ;
     prov:wasGeneratedBy observation:aplus-37-55-pos-5-obs .
@@ -1323,9 +1323,9 @@ vpd:aplus-37-56-pos-6-ds a dcat:Dataset , sosa:Result ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/56_Pos_6_mm.csv> ;
     ] ;
     prov:wasGeneratedBy observation:aplus-37-56-pos-6-obs .
@@ -1347,9 +1347,9 @@ vpd:aplus-37-57-pos-7-ds a dcat:Dataset , sosa:Result ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/57_Pos_7_mm.csv> ;
     ] ;
     prov:wasGeneratedBy observation:aplus-37-57-pos-7-obs .
@@ -1371,9 +1371,9 @@ vpd:aplus-37-58-pos-8-ds a dcat:Dataset , sosa:Result ;
     prov:wasDerivedFrom vpd:aplus-37-source ;
     dcat:inSeries vpd:aplus-37-source ;
     dcat:temporalResolution "PT0.02S"^^xsd:duration ;
-    dcat:mediaType "text/csv" ;
     dcat:distribution [
         a dcat:Distribution ;
+        dcat:mediaType "text/csv" ;
         dcat:downloadURL <https://os-webdav.lsdf.kit.edu/kit/iar/projects/FOR_5339/T1/Versuchsdaten/Versuchskampagne%202026_1/Pressendaten/%2370F1.1_Aplus_Laminataufbau_37_20260401_142533_split/58_Pos_8_mm.csv> ;
     ] ;
     prov:wasGeneratedBy observation:aplus-37-58-pos-8-obs .

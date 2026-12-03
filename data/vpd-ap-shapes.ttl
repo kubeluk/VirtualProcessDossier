@@ -186,11 +186,6 @@ shape:ResultDataset a sh:NodeShape ;
         sh:path dcat:distribution ;
         sh:maxCount 1 ;
         sh:message "A dataset can have at most one distribution."@en
-    ] ;
-    sh:property [
-        sh:path dcat:mediaType ;
-        sh:maxCount 1 ;
-        sh:message "A dataset can have at most one media type."@en
     ] .
 
 shape:Distribution a sh:NodeShape ;
@@ -200,6 +195,11 @@ shape:Distribution a sh:NodeShape ;
         sh:maxCount 1 ;
         sh:nodeKind sh:IRI ;
         sh:message "A distribution can have at most one download URL, and it must be an IRI."@en
+    ] ;
+    sh:property [
+        sh:path dcat:mediaType ;
+        sh:maxCount 1 ;
+        sh:message "A distribution can have at most one media type."@en
     ] .
 
 ## Relations

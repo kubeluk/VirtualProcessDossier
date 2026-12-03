@@ -503,7 +503,7 @@ dcat:inSeries a rdf:Property ;
 
 dcat:mediaType a rdf:Property ;
     rdfs:label "media type"@en ;
-    rdfs:comment "The file format, e.g. text/csv. Written as text here."@en ;
+    rdfs:comment "The file format of a distribution, e.g. text/csv. Written as text here."@en ;
     rdfs:isDefinedBy <http://www.w3.org/ns/dcat#> .
 
 dcat:temporalResolution a rdf:Property ;
