@@ -21,7 +21,7 @@ export default defineConfig(({ mode, command }) => {
   if (command === 'build') return common
 
   const backend = backendConfig(mode, loadEnv(mode, process.cwd(), ''))
-  const label = mode === 'remote' ? 'remote' : 'local'
+  const label = mode === 'remote' ? 'remote' : mode === 'base' ? 'local (base mode)' : 'local'
   return {
     ...common,
     plugins: [
@@ -35,7 +35,7 @@ export default defineConfig(({ mode, command }) => {
     ],
     server: {
       host: '127.0.0.1',
-      port: mode === 'remote' ? 5174 : 5173,
+      port: mode === 'remote' ? 5174 : mode === 'base' ? 5175 : 5173,
       strictPort: true,
       proxy: backendProxy(backend),
     },

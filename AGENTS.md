@@ -24,6 +24,7 @@ Use Node 22 and npm.
 - `npm ci`: install locked dependencies.
 - `docker compose up -d jena seed`: start and seed the local backend.
 - `npm run dev`: launch Vite with Fuseki proxying.
+- `npm run dev:base`: the same on port 5175, without the stamp forming part.
 - `docker compose up --build`: run the complete stack (UI `:8080`, Fuseki `:3030`).
 - `npm run build`: type-check with vue-tsc and build into `dist/`.
 - `npm run lint`: run read-only ESLint checks.

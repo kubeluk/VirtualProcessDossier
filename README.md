@@ -48,6 +48,25 @@ npm run dev:remote
 
 Remote development starts at http://127.0.0.1:5174. It requires an explicit `FUSEKI_PROXY_TARGET` and `FUSEKI_DATASET`; it has no localhost fallback and does not use `ADMIN_PASSWORD`. The example disables authentication. To use Basic authentication, set both `FUSEKI_USERNAME` and `FUSEKI_PASSWORD`; leave both empty for no authentication. Explicit credentials replace incoming browser credentials on both query and update requests. Without configured credentials, the proxy strips incoming Authorization headers. Local mode defaults to `admin` and `ADMIN_PASSWORD` (or `admin`).
 
+To see the UI without the stamp forming part (base mode), run:
+
+```sh
+npm run dev:base
+```
+
+It starts at http://127.0.0.1:5175 and shows your local `vpd` dataset. To see the made-up injection moulding run instead, load it into a temporary dataset of the test database:
+
+```sh
+docker compose -p vpd-tests -f docker-compose.test.yml up -d
+curl -u admin:admin -d 'dbName=base&dbType=mem' 'http://localhost:3330/$/datasets'
+curl -u admin:admin -H 'Content-Type: text/turtle' \
+  --data-binary @tests/fixtures/injection-moulding.ttl 'http://localhost:3330/base/data?default'
+FUSEKI_PROXY_TARGET=http://localhost:3330 FUSEKI_DATASET=base \
+  FUSEKI_USERNAME=admin FUSEKI_PASSWORD=admin npm run dev:base
+```
+
+Base mode is only for development. The built UI always contains the stamp forming part.
+
 Vite loads mode-specific environment files using the selected mode, and shell variables take priority. Restart Vite after changing settings. Startup reports the backend URL without credentials. Both development servers use strict ports; stop the process occupying the selected port instead of accepting a different origin.
 Remote development reads the deployed dataset; future write features will write to it as well. Joining the VPN may be necessary to reach the backend.
 
