@@ -11,9 +11,9 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-# Rules for the values of the parameters of the ICT line (inputs-ict.ttl). Use together with ../shapes.ttl.
+# Rules for the values of the parameters of the ICT line (inputs-ict.ttl). Use together with
+# ../stamp-forming-shapes.ttl.
 # For each param:X, shape:X requires every setting that points to it (^vpd:parameter) to conform to shape:XValue.
-# Split by hand from the output of journal_to_ttl.py.
 
 shape:toolConfiguration a sh:NodeShape ;
     sh:targetNode param:toolConfiguration ;

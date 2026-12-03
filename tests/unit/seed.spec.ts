@@ -8,7 +8,7 @@ describe('seed data', () => {
     const files = await seedFiles(DATA)
     expect(files).toEqual(
       expect.arrayContaining([
-        'stamp-forming/shapes.ttl',
+        'stamp-forming/stamp-forming-shapes.ttl',
         'stamp-forming/ict/systems.ttl',
         'stamp-forming/ict/workflow-ict.ttl',
         'demo-runs/run_20260401_142533/vpd.ttl',

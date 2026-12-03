@@ -22,18 +22,11 @@ vpdAP:it a prof:Profile ;
         <http://purl.org/dc/terms/> ;
     prof:hasResource [
         a prof:ResourceDescriptor ;
-        rdfs:label "Rules for the reused terms"@en ;
+        rdfs:label "Rules for any process"@en ;
         prof:hasRole role:constraints ;
         dcterms:format <https://w3id.org/mediatype/text/turtle> ;
         dcterms:conformsTo <http://www.w3.org/ns/shacl#> ;
         prof:hasArtifact <https://raw.githubusercontent.com/kubeluk/VirtualProcessDossier/main/data/vpd-ap/vpd-ap-shapes.ttl>
-    ] , [
-        a prof:ResourceDescriptor ;
-        rdfs:label "Rules for our own general terms"@en ;
-        prof:hasRole role:constraints ;
-        dcterms:format <https://w3id.org/mediatype/text/turtle> ;
-        dcterms:conformsTo <http://www.w3.org/ns/shacl#> ;
-        prof:hasArtifact <https://raw.githubusercontent.com/kubeluk/VirtualProcessDossier/main/data/vpd-ap/vpd-vocab-shapes.ttl>
     ] , [
         a prof:ResourceDescriptor ;
         rdfs:label "Terms used"@en ;
@@ -57,39 +50,25 @@ forAP:it a prof:Profile ;
         <http://www.opengis.net/ont/geosparql#> ;
     prof:hasResource [
         a prof:ResourceDescriptor ;
-        rdfs:label "Rules for the use case"@en ;
+        rdfs:label "Rules that both plants share"@en ;
         prof:hasRole role:constraints ;
         dcterms:format <https://w3id.org/mediatype/text/turtle> ;
         dcterms:conformsTo <http://www.w3.org/ns/shacl#> ;
-        prof:hasArtifact <https://raw.githubusercontent.com/kubeluk/VirtualProcessDossier/main/data/stamp-forming/vpd-for-shapes.ttl>
-    ] , [
-        a prof:ResourceDescriptor ;
-        rdfs:label "Rules for the parameter values that both plants use"@en ;
-        prof:hasRole role:constraints ;
-        dcterms:format <https://w3id.org/mediatype/text/turtle> ;
-        dcterms:conformsTo <http://www.w3.org/ns/shacl#> ;
-        prof:hasArtifact <https://raw.githubusercontent.com/kubeluk/VirtualProcessDossier/main/data/stamp-forming/shapes.ttl>
+        prof:hasArtifact <https://raw.githubusercontent.com/kubeluk/VirtualProcessDossier/main/data/stamp-forming/stamp-forming-shapes.ttl>
     ] , [
         a prof:ResourceDescriptor ;
         rdfs:label "Rules for the parameter values of the FoFa demonstrator"@en ;
         prof:hasRole role:constraints ;
         dcterms:format <https://w3id.org/mediatype/text/turtle> ;
         dcterms:conformsTo <http://www.w3.org/ns/shacl#> ;
-        prof:hasArtifact <https://raw.githubusercontent.com/kubeluk/VirtualProcessDossier/main/data/stamp-forming/fofa/shapes-inframe.ttl>
+        prof:hasArtifact <https://raw.githubusercontent.com/kubeluk/VirtualProcessDossier/main/data/stamp-forming/fofa/fofa-shapes.ttl>
     ] , [
         a prof:ResourceDescriptor ;
         rdfs:label "Rules for the parameter values of the ICT line"@en ;
         prof:hasRole role:constraints ;
         dcterms:format <https://w3id.org/mediatype/text/turtle> ;
         dcterms:conformsTo <http://www.w3.org/ns/shacl#> ;
-        prof:hasArtifact <https://raw.githubusercontent.com/kubeluk/VirtualProcessDossier/main/data/stamp-forming/ict/shapes-ict.ttl>
-    ] , [
-        a prof:ResourceDescriptor ;
-        rdfs:label "Rules for laminate and layup"@en ;
-        prof:hasRole role:constraints ;
-        dcterms:format <https://w3id.org/mediatype/text/turtle> ;
-        dcterms:conformsTo <http://www.w3.org/ns/shacl#> ;
-        prof:hasArtifact <https://raw.githubusercontent.com/kubeluk/VirtualProcessDossier/main/data/stamp-forming/shapes-laminate.ttl>
+        prof:hasArtifact <https://raw.githubusercontent.com/kubeluk/VirtualProcessDossier/main/data/stamp-forming/ict/ict-shapes.ttl>
     ] , [
         a prof:ResourceDescriptor ;
         rdfs:label "Terms used for stamp forming"@en ;

@@ -20,11 +20,13 @@ There are two profiles. They are described in `data/profiles.ttl` with [PROF](ht
 
 | Profile | Builds on | Rules in `data/` |
 | --- | --- | --- |
-| **VPD-AP**: any process | WiLD, SOSA, SSN, PROV-O, DCAT, Dublin Core | `vpd-ap/vpd-ap-shapes.ttl`, `vpd-ap/vpd-vocab-shapes.ttl` |
-| **Stamp forming profile**: our use case | VPD-AP, QUDT, GeoSPARQL | `stamp-forming/vpd-for-shapes.ttl`, `stamp-forming/shapes.ttl`, `stamp-forming/shapes-laminate.ttl`, `stamp-forming/ict/shapes-ict.ttl`, `stamp-forming/fofa/shapes-inframe.ttl` |
+| **VPD-AP**: any process | WiLD, SOSA, SSN, PROV-O, DCAT, Dublin Core | `vpd-ap/vpd-ap-shapes.ttl` |
+| **Stamp forming profile**: our use case | VPD-AP, QUDT, GeoSPARQL | `stamp-forming/stamp-forming-shapes.ttl`, `stamp-forming/ict/ict-shapes.ttl`, `stamp-forming/fofa/fofa-shapes.ttl` |
 
 - The stamp forming profile only adds rules. Data that follows it also follows VPD-AP.
 - `data/catalog.ttl` says that our catalog follows the stamp forming profile.
+- Each folder has one file with rules. The rules of VPD-AP are named with `http://purl.org/vpd/shape#`, those of the stamp
+  forming profile with `http://purl.org/for/shape#`.
 - Still open: we have not tested our data against all rules of the reused vocabularies.
 
 ## When a SHACL rule is worth having

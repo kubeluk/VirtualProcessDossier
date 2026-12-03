@@ -26,10 +26,10 @@ If readers may not know this name, "semantic data model" is also correct, but le
 
 | Name | What it is | Where to find it |
 | --- | --- | --- |
-| **VPD application profile** | How the terms are combined, and the rules for using them | Sections 1 and 2; rules in `vpd-ap-shapes.ttl` and `vpd-vocab-shapes.ttl` |
+| **VPD application profile** | How the terms are combined, and the rules for using them | Sections 1 and 2; rules in `vpd-ap-shapes.ttl` |
 | **VPD vocabulary** | The 3 general terms we had to add | `vpd:` in `vpd-ap/vocabulary.ttl` |
 | **FOR vocabulary** | The 25 terms we had to add for stamp forming | `for:` in `stamp-forming/vocabulary-stamp-forming.ttl` |
-| **Stamp-forming profile** | What our process and machines add, e.g. the laminate, steps, sensors and parameters | Section 3, without the runs; rules in `vpd-for-shapes.ttl` and the `shapes*.ttl` files |
+| **Stamp-forming profile** | What our process and machines add, e.g. the laminate, steps, sensors and parameters | Section 3, without the runs; rules in the `*-shapes.ttl` files below `stamp-forming/` |
 | **VPD knowledge graph** | The runs and their datasets, described with all of the above | `demo-runs/` and the deployed data |
 
 The stamp-forming profile uses the FOR vocabulary, including its 12 laminate terms.
@@ -131,7 +131,7 @@ These files use the generic terms, but what they describe belongs to our process
 | `stamp-forming/inputs.ttl`, `stamp-forming/ict/inputs-ict.ttl`, `stamp-forming/fofa/inputs-inframe.ttl` | Press force, holding time, gripper tension, camera pose, … | Stamp forming and plant |
 | `stamp-forming/properties.ttl` | Cavity pressure, gripper force, laminate surface temperature, … | Stamp forming |
 | `stamp-forming/reference-points.ttl` | The four sides of a gripper frame | Gripper frames |
-| `stamp-forming/vpd-for-shapes.ttl`, `stamp-forming/shapes.ttl`, `stamp-forming/shapes-laminate.ttl`, `stamp-forming/ict/shapes-ict.ttl`, `stamp-forming/fofa/shapes-inframe.ttl` | Rules for the use case; value rules per parameter; laminate rules; gripper URIs of the ICT frame | Stamp forming and plant |
+| `stamp-forming/stamp-forming-shapes.ttl`, `stamp-forming/ict/ict-shapes.ttl`, `stamp-forming/fofa/fofa-shapes.ttl` | Rules for the use case; value rules per parameter; laminate rules; gripper URIs of the ICT frame | Stamp forming and plant |
 | `demo-runs/` | Runs, setting values, laminates, datasets | Single runs |
 
 Also specific: values in `dcterms:source` (journal cells such as `aktuell!AD87`, PLC file paths) and channel names in
@@ -162,7 +162,7 @@ Most pages follow the generic model. Tied to stamp forming are:
 | Keep | Write new |
 | --- | --- |
 | The terms and rules of section 1 | Workflow: the steps |
-| Connection rules (`vpd-ap-shapes.ttl`, `vpd-vocab-shapes.ttl`) | Machines and sensors, each sensor with its relevant step |
+| Connection rules (`vpd-ap-shapes.ttl`) | Machines and sensors, each sensor with its relevant step |
 | Queries CQ2, CQ5, CQ6, CQ8, CQ10 (with new example values) | Parameters, observed properties and value rules |
 | | Material description, in place of the laminate |
 

@@ -1,5 +1,5 @@
 @prefix sh: <http://www.w3.org/ns/shacl#> .
-@prefix shape: <http://purl.org/for/shape#> .
+@prefix vpdShape: <http://purl.org/vpd/shape#> .
 @prefix wild: <http://purl.org/wild/vocab#> .
 @prefix ssn: <http://www.w3.org/ns/ssn/> .
 @prefix sosa: <http://www.w3.org/ns/sosa/> .
@@ -8,34 +8,34 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix vpd: <http://purl.org/vpd/terms#> .
 
 # VPD application profile: the general idea of a process-oriented data catalog.
 # A dataset comes from an observation; the observation belongs to a run; a run follows a workflow, step by step.
 #
-# Part of the profile VPD-AP (profiles.ttl).
-# Only reused terms and only rules that hold for any process. Everything else is in:
-#   vpd-vocab-shapes.ttl        terms we introduced (vpd:), e.g. the step in which a sensor matters
-#   vpd-for-shapes.ttl          rules for our stamp forming use case
-#   shapes.ttl, shapes-ict.ttl, shapes-inframe.ttl   values of the stamp forming parameters
-#   shapes-laminate.ttl         laminate and layup
+# All rules of the profile VPD-AP (profiles.ttl). Only rules that hold for any process. The rules for stamp forming are
+# in ../stamp-forming/.
+# The first part uses only reused terms. The last part has the rules for the terms we introduced (vpd:).
 #
 # Missing context is allowed: without sh:minCount a connection may be absent (e.g. step times).
 # rdfs:comment names the competency questions (docs/competency-questions.md) that rely on a rule.
 
+# Part 1: rules for the reused terms
+
 ## Process
 
-shape:WorkflowModel a sh:NodeShape ;
+vpdShape:WorkflowModel a sh:NodeShape ;
     sh:targetClass wild:WorkflowModel ;
     rdfs:label "Workflow Model"@en ;
     sh:property [
         sh:path wild:hasBehaviour ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
-        sh:node shape:Activity ;
-        sh:message "A workflow must have exactly one top-level activity, and that activity must pass shape:Activity."@en
+        sh:node vpdShape:Activity ;
+        sh:message "A workflow must have exactly one top-level activity, and that activity must pass vpdShape:Activity."@en
     ] .
 
-shape:Activity a sh:NodeShape ;
+vpdShape:Activity a sh:NodeShape ;
     rdfs:label "Activity"@en ;
     sh:message "An activity must be exactly one of these: atomic, sequential or parallel."@en ;
     sh:xone (
@@ -58,7 +58,7 @@ shape:Activity a sh:NodeShape ;
 
 ## Run
 
-shape:WorkflowInstance a sh:NodeShape ;
+vpdShape:WorkflowInstance a sh:NodeShape ;
     sh:targetClass wild:WorkflowInstance ;
     rdfs:label "Run"@en ;
     sh:property [
@@ -76,7 +76,7 @@ shape:WorkflowInstance a sh:NodeShape ;
         sh:message "A run must have exactly one state: uninitialized, initialized, active or done."@en
     ] .
 
-shape:ActivityInstance a sh:NodeShape ;
+vpdShape:ActivityInstance a sh:NodeShape ;
     sh:targetClass wild:ActivityInstance ;
     rdfs:label "Activity Instance"@en ;
     sh:property [
@@ -90,8 +90,8 @@ shape:ActivityInstance a sh:NodeShape ;
         sh:path wild:activityInstanceOf ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
-        sh:node shape:Activity ;
-        sh:message "A step must follow exactly one activity, and that activity must pass shape:Activity."@en
+        sh:node vpdShape:Activity ;
+        sh:message "A step must follow exactly one activity, and that activity must pass vpdShape:Activity."@en
     ] ;
     sh:property [
         sh:path prov:used ;
@@ -111,7 +111,7 @@ shape:ActivityInstance a sh:NodeShape ;
 
 ## Measurement setup
 
-shape:Sensor a sh:NodeShape ;
+vpdShape:Sensor a sh:NodeShape ;
     sh:targetClass sosa:Sensor ;
     rdfs:label "Sensor"@en ;
     sh:property [
@@ -121,12 +121,12 @@ shape:Sensor a sh:NodeShape ;
         sh:class sosa:Platform ;
         sh:message "A sensor must be hosted by exactly one platform (sosa:Platform)."@en
     ] .
-    # What the sensor observes (sosa:observes) is checked in shape:ObservedPropertyOfSensor.
+    # What the sensor observes (sosa:observes) is checked in vpdShape:ObservedPropertyOfSensor.
 
 ## Data
 
 # Applies to observations made by a sensor. A use case may add other kinds of observations.
-shape:Observation a sh:NodeShape ;
+vpdShape:Observation a sh:NodeShape ;
     sh:targetSubjectsOf sosa:madeBySensor ;
     rdfs:label "Sensor observation"@en ;
     sh:property [
@@ -176,7 +176,7 @@ shape:Observation a sh:NodeShape ;
         sh:message "Exactly one dataset must name the sensor observation as its origin, and it must be the result of that observation."@en
     ] .
 
-shape:ResultDataset a sh:NodeShape ;
+vpdShape:ResultDataset a sh:NodeShape ;
     sh:targetClass dcat:Dataset , sosa:Result ;
     sh:property [ 
         sh:path prov:wasGeneratedBy ;
@@ -186,7 +186,7 @@ shape:ResultDataset a sh:NodeShape ;
     ] .
     # A dataset can have any number of distributions.
 
-shape:Distribution a sh:NodeShape ;
+vpdShape:Distribution a sh:NodeShape ;
     sh:targetClass dcat:Distribution ;
     sh:property [
         sh:path dcat:downloadURL ;
@@ -205,7 +205,7 @@ shape:Distribution a sh:NodeShape ;
 # The shapes above check each link on its own. These check that links fit together.
 # sh:not with sh:disjoint means: the two sets of values have at least one value in common.
 
-shape:ObservedPropertyOfSensor a sh:NodeShape ;
+vpdShape:ObservedPropertyOfSensor a sh:NodeShape ;
     sh:targetSubjectsOf sosa:madeBySensor ;
     rdfs:label "Observed property matches the sensor"@en ;
     rdfs:comment "CQ6: an observation observes the property that its sensor observes."@en ;
@@ -215,7 +215,7 @@ shape:ObservedPropertyOfSensor a sh:NodeShape ;
         sh:message "The observed property is not the one its sensor observes."@en
     ] .
 
-shape:StartNotAfterEnd a sh:NodeShape ;
+vpdShape:StartNotAfterEnd a sh:NodeShape ;
     sh:targetSubjectsOf prov:startedAtTime ;
     rdfs:label "Start is not after end"@en ;
     rdfs:comment "CQ2, CQ7, CQ8: time windows do not end before they start. A missing end is allowed."@en ;
@@ -225,7 +225,7 @@ shape:StartNotAfterEnd a sh:NodeShape ;
         sh:message "The start is after the end."@en
     ] .
 
-shape:StepInWorkflowOfRun a sh:NodeShape ;
+vpdShape:StepInWorkflowOfRun a sh:NodeShape ;
     sh:targetClass wild:ActivityInstance ;
     rdfs:label "Step belongs to the workflow of its run"@en ;
     rdfs:comment "CQ2: the activity of a step is part of the workflow that the run follows. Exact because a step has one activity."@en ;
@@ -239,4 +239,59 @@ shape:StepInWorkflowOfRun a sh:NodeShape ;
             [ sh:zeroOrMorePath wild:hasChildActivity ]
         ) ;
         sh:disjoint wild:activityInstanceOf
+    ] .
+
+# Part 2: rules for the terms we introduced (vpd:hasRelevanceDuringActivity, vpd:Setting and vpd:parameter)
+
+## Sensors and steps
+
+vpdShape:RelevantStepOfSensor a sh:NodeShape ;
+    sh:targetClass sosa:Sensor ;
+    rdfs:label "Relevant step of a sensor"@en ;
+    rdfs:comment "CQ7, CQ8, CQ9: a sensor names at least one step in which its data matters. Several are allowed."@en ;
+    sh:property [
+        sh:path vpd:hasRelevanceDuringActivity ;
+        sh:minCount 1 ;
+        sh:node vpdShape:Activity ;
+        sh:message "A sensor must name at least one activity in which its data matters, and that activity must pass vpdShape:Activity."@en
+    ] .
+
+## Settings
+
+vpdShape:Setting a sh:NodeShape ;
+    sh:targetClass vpd:Setting ;
+    rdfs:label "Setting"@en ;
+    sh:property [
+        sh:path vpd:parameter ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class ssn:Input ;
+        sh:message "A setting must be for exactly one parameter (ssn:Input)."@en
+    ] ;
+    sh:property [
+        sh:path [ sh:inversePath prov:used ] ;
+        sh:minCount 1 ;
+        sh:class wild:ActivityInstance ;
+        sh:message "A setting must be used by at least one step, and only by steps (wild:ActivityInstance)."@en
+    ] ;
+    # CQ10: where the value comes from.
+    sh:property [
+        sh:path prov:wasDerivedFrom ;
+        sh:minCount 1 ;
+        sh:message "A setting must name at least one source of its value."@en
+    ] .
+
+vpdShape:ParameterIsInputOfStep a sh:NodeShape ;
+    sh:targetClass vpd:Setting ;
+    rdfs:label "Parameter is an input of the step"@en ;
+    rdfs:comment "CQ3, CQ7, CQ8: the parameter of a setting is an input of the activity whose instance used it. If several steps use the setting, one match is enough."@en ;
+    sh:message "The parameter is not an input of the step that used the setting."@en ;
+    sh:not [
+        a sh:PropertyShape ;
+        sh:path (
+            [ sh:inversePath prov:used ]
+            wild:activityInstanceOf
+            ssn:hasInput
+        ) ;
+        sh:disjoint vpd:parameter
     ] .

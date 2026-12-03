@@ -1,0 +1,278 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <http://purl.org/for/shape#> .
+@prefix vpdShape: <http://purl.org/vpd/shape#> .
+@prefix for: <http://purl.org/for/terms#> .
+@prefix vpd: <http://purl.org/vpd/terms#> .
+@prefix wild: <http://purl.org/wild/vocab#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix param: <http://purl.org/for/param#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix quantitykind: <http://qudt.org/vocab/quantitykind/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+
+# Rules for stamp forming that both plants share. Part of the stamp forming profile (profiles.ttl), which builds on
+# VPD-AP (../vpd-ap/vpd-ap-shapes.ttl). The rules of one plant are in ict/ict-shapes.ttl and fofa/fofa-shapes.ttl.
+
+## Settings and laminates
+
+shape:StepUsesSettingOrLaminate a sh:NodeShape ;
+    sh:targetClass wild:ActivityInstance ;
+    rdfs:label "A step uses settings and laminates"@en ;
+    rdfs:comment "CQ1, CQ3, CQ4, CQ9: what a step used is a setting or a laminate."@en ;
+    sh:property [
+        sh:path prov:used ;
+        sh:or ( [ sh:class vpd:Setting ] [ sh:class for:Laminate ] ) ;
+        sh:message "The step uses something that is neither a setting nor a laminate."@en
+    ] .
+
+shape:OneLaminatePerRun a sh:NodeShape ;
+    sh:targetClass wild:WorkflowInstance ;
+    rdfs:label "A run has at most one laminate"@en ;
+    rdfs:comment "CQ1, CQ4, CQ7: the steps of a run use at most one laminate. Several steps may use the same one."@en ;
+    sh:property [
+        sh:path ( [ sh:inversePath wild:inWorkflowInstance ] prov:used ) ;
+        sh:qualifiedValueShape [ sh:class for:Laminate ] ;
+        sh:qualifiedMaxCount 1 ;
+        sh:message "The run uses more than one laminate."@en
+    ] .
+
+## Datasets
+
+shape:DatasetInSeriesOfRun a sh:NodeShape ;
+    sh:targetClass sosa:Observation ;
+    rdfs:label "Dataset belongs to the series of its run"@en ;
+    rdfs:comment "CQ5: the dataset of a recording is in a series of the run that the recording belongs to. A value noted by hand has neither, so it passes."@en ;
+    sh:property [
+        sh:path ( sosa:hasResult dcat:inSeries dcterms:isPartOf ) ;
+        sh:equals dcterms:isPartOf ;
+        sh:message "The dataset is not in a series of the run."@en
+    ] .
+
+## Values noted by hand
+
+# An observation made by a sensor is checked in ../vpd-ap/vpd-ap-shapes.ttl (vpdShape:Observation). Any other observation either follows the
+# same rules (its result is a dataset) or is one value that somebody noted by hand. Such a value can be about a thing, a
+# step or a run. A thing that is not described yet (no class) is allowed.
+# Keep the sensor case first: otherwise our SHACL engine hides the messages of vpdShape:Observation.
+shape:DatasetOrValueNotedByHand a sh:NodeShape ;
+    sh:targetClass sosa:Observation ;
+    rdfs:label "Dataset or value noted by hand"@en ;
+    sh:message "The observation is neither a complete recording nor a complete value noted by hand."@en ;
+    sh:or (
+        [ sh:property [ sh:path sosa:madeBySensor ; sh:minCount 1 ] ]
+        [ sh:node vpdShape:Observation ]
+        [
+            sh:property [
+                sh:path sosa:hasResult ;
+                sh:minCount 1 ;
+                sh:maxCount 1 ;
+                sh:class qudt:QuantityValue
+            ] ;
+            sh:property [
+                sh:path sosa:observedProperty ;
+                sh:minCount 1 ;
+                sh:maxCount 1 ;
+                sh:class sosa:ObservableProperty
+            ] ;
+            sh:property [
+                sh:path sosa:hasFeatureOfInterest ;
+                sh:minCount 1 ;
+                sh:maxCount 1 ;
+                sh:or (
+                    [ sh:class sosa:FeatureOfInterest ]
+                    [ sh:class wild:ActivityInstance ]
+                    [ sh:class wild:WorkflowInstance ]
+                    [ sh:property [ sh:path rdf:type ; sh:maxCount 0 ] ]
+                ) ;
+                sh:nodeKind sh:IRI
+            ]
+        ]
+    ) .
+
+shape:QuantityValue a sh:NodeShape ;
+    sh:targetClass qudt:QuantityValue ;
+    sh:property [
+        sh:path qudt:value ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A quantity value must have exactly one value (qudt:value)."@en
+    ] ;
+    sh:property [
+        sh:path qudt:hasUnit ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "A quantity value must have exactly one unit, and it must be an IRI."@en
+    ] ;
+    sh:property [
+        sh:path qudt:hasQuantityKind ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "A quantity value can have at most one quantity kind, and it must be an IRI."@en
+    ] .
+
+## Values of the parameters
+
+# The parameters that both plants use (inputs.ttl).
+# For each param:X, shape:X requires every setting that points to it (^vpd:parameter) to conform to shape:XValue.
+
+shape:gripperTensionHeating a sh:NodeShape ;
+    sh:targetNode param:gripperTensionHeating ;
+    sh:property [ sh:path [ sh:inversePath vpd:parameter ] ; sh:node shape:gripperTensionHeatingValue ] .
+
+shape:gripperTensionHeatingValue a sh:NodeShape ;
+    rdfs:label "Value of Gripper tension during heating"@en ;
+    rdfs:comment "One setting of param:gripperTensionHeating: a number."@en ;
+    sh:class vpd:Setting ;
+    sh:property [ sh:path vpd:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:gripperTensionHeating ] ;
+    sh:property [ sh:path qudt:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
+    sh:property [ sh:path qudt:hasUnit ; sh:maxCount 0 ] .
+
+shape:gripperTensionForming a sh:NodeShape ;
+    sh:targetNode param:gripperTensionForming ;
+    sh:property [ sh:path [ sh:inversePath vpd:parameter ] ; sh:node shape:gripperTensionFormingValue ] .
+
+shape:gripperTensionFormingValue a sh:NodeShape ;
+    rdfs:label "Value of Gripper tension during forming"@en ;
+    rdfs:comment "One setting of param:gripperTensionForming: a number."@en ;
+    sh:class vpd:Setting ;
+    sh:property [ sh:path vpd:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:gripperTensionForming ] ;
+    sh:property [ sh:path qudt:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
+    sh:property [ sh:path qudt:hasUnit ; sh:maxCount 0 ] .
+
+shape:moldTemperatureTop a sh:NodeShape ;
+    sh:targetNode param:moldTemperatureTop ;
+    sh:property [ sh:path [ sh:inversePath vpd:parameter ] ; sh:node shape:moldTemperatureTopValue ] .
+
+shape:moldTemperatureTopValue a sh:NodeShape ;
+    rdfs:label "Value of Mold temperature goal top"@en ;
+    rdfs:comment "One setting of param:moldTemperatureTop: a number in DEG_C."@en ;
+    sh:class vpd:Setting ;
+    sh:property [ sh:path vpd:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:moldTemperatureTop ] ;
+    sh:property [ sh:path qudt:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
+    sh:property [ sh:path qudt:hasUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:DEG_C ] ;
+    sh:property [ sh:path qudt:hasQuantityKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue quantitykind:Temperature ] .
+
+shape:moldTemperatureBottom a sh:NodeShape ;
+    sh:targetNode param:moldTemperatureBottom ;
+    sh:property [ sh:path [ sh:inversePath vpd:parameter ] ; sh:node shape:moldTemperatureBottomValue ] .
+
+shape:moldTemperatureBottomValue a sh:NodeShape ;
+    rdfs:label "Value of Mold temperature goal bottom"@en ;
+    rdfs:comment "One setting of param:moldTemperatureBottom: a number in DEG_C."@en ;
+    sh:class vpd:Setting ;
+    sh:property [ sh:path vpd:parameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue param:moldTemperatureBottom ] ;
+    sh:property [ sh:path qudt:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
+    sh:property [ sh:path qudt:hasUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:DEG_C ] ;
+    sh:property [ sh:path qudt:hasQuantityKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue quantitykind:Temperature ] .
+
+## Profile points
+
+# Used by the profile values of both plants.
+
+shape:ProfilePoint a sh:NodeShape ;
+    rdfs:label "Profile point"@en ;
+    sh:class for:ProfilePoint ;
+    sh:property [ sh:path for:position ; sh:minCount 1 ; sh:maxCount 1 ; sh:node shape:LengthMilliM ] ;
+    sh:property [ sh:path for:speed ; sh:minCount 1 ; sh:maxCount 1 ; sh:node shape:SpeedMilliMPerSec ] .
+
+shape:LengthMilliM a sh:NodeShape ;
+    sh:class qudt:QuantityValue ;
+    sh:property [ sh:path qudt:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
+    sh:property [ sh:path qudt:hasUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:MilliM ] .
+
+shape:SpeedMilliMPerSec a sh:NodeShape ;
+    sh:class qudt:QuantityValue ;
+    sh:property [ sh:path qudt:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
+    sh:property [ sh:path qudt:hasUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:MilliM-PER-SEC ] .
+
+## Laminate and layup
+
+# After the VPD laminate pattern (VirtualProcessDossier/data/laminate.ttl), kept apart from it and simplified:
+# SHACL Core only, one shape per class (targeted by class, so values are not re-checked through sh:node), no vocabulary
+# declarations, no list well-formedness checks (the generator writes the lists). Film plies (fibre mass fraction 0 %)
+# have no fibre type and no fibre orientation.
+
+shape:Laminate a sh:NodeShape ;
+    sh:targetClass for:Laminate ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dcterms:identifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:maxCount 1 ; sh:class for:Layup ] ;
+    sh:property [ sh:path for:hasNeedlePoint ; sh:maxCount 12 ; sh:class for:NeedlePoint ] ;
+    # Three sizes in mm, one each of length, width and thickness.
+    sh:property [ sh:path geo:hasSize ; sh:minCount 3 ; sh:maxCount 3 ; sh:node shape:SizeMilliM ] ;
+    sh:property [ sh:path geo:hasSize ; sh:qualifiedMinCount 1 ;
+                  sh:qualifiedValueShape [ sh:property [ sh:path qudt:hasQuantityKind ; sh:hasValue quantitykind:Length ] ] ] ;
+    sh:property [ sh:path geo:hasSize ; sh:qualifiedMinCount 1 ;
+                  sh:qualifiedValueShape [ sh:property [ sh:path qudt:hasQuantityKind ; sh:hasValue quantitykind:Width ] ] ] ;
+    sh:property [ sh:path geo:hasSize ; sh:qualifiedMinCount 1 ;
+                  sh:qualifiedValueShape [ sh:property [ sh:path qudt:hasQuantityKind ; sh:hasValue quantitykind:Thickness ] ] ] .
+
+shape:SizeMilliM a sh:NodeShape ;
+    sh:class qudt:Quantity ;
+    sh:property [ sh:path qudt:hasQuantityKind ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path qudt:hasUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:MilliM ] ;
+    sh:property [ sh:path qudt:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ; sh:minExclusive 0 ] .
+
+# Coordinates in mm relative to the reference point: for:x to the right, for:y to the top.
+shape:NeedlePoint a sh:NodeShape ;
+    sh:targetClass for:NeedlePoint ;
+    sh:property [ sh:path qudt:hasQuantityKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue quantitykind:PositionVector ] ;
+    sh:property [ sh:path for:referencePoint ; sh:minCount 1 ; sh:maxCount 1 ; sh:class for:ReferencePoint ] ;
+    sh:property [ sh:path qudt:hasUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:MilliM ] ;
+    sh:property [ sh:path for:x ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] ;
+    sh:property [ sh:path for:y ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] .
+
+# The stack, prov:wasDerivedFrom and the qualified derivations name the same tapes.
+shape:Layup a sh:NodeShape ;
+    sh:targetClass for:Layup ;
+    sh:property [ sh:path for:tapeStack ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ( for:tapeStack [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ; sh:minCount 1 ;
+                  sh:class for:Tape ; sh:equals prov:wasDerivedFrom ] ;
+    sh:property [ sh:path ( prov:qualifiedDerivation prov:entity ) ; sh:equals prov:wasDerivedFrom ] ;
+    sh:property [ sh:path prov:qualifiedDerivation ; sh:minCount 1 ; sh:class prov:Derivation ; sh:node shape:PlyDerivation ] .
+
+# A film ply has no fibre orientation; every other ply has exactly one.
+shape:PlyDerivation a sh:NodeShape ;
+    sh:property [ sh:path prov:entity ; sh:minCount 1 ; sh:maxCount 1 ; sh:class for:Tape ] ;
+    sh:property [ sh:path for:fiberOrientation ; sh:maxCount 1 ; sh:class for:FiberOrientation ] ;
+    sh:or (
+        [ sh:property [ sh:path ( prov:entity for:hasFiberMassFraction qudt:value ) ; sh:maxInclusive 0 ] ;
+          sh:property [ sh:path for:fiberOrientation ; sh:maxCount 0 ] ]
+        [ sh:property [ sh:path ( prov:entity for:hasFiberMassFraction qudt:value ) ; sh:minExclusive 0 ] ;
+          sh:property [ sh:path for:fiberOrientation ; sh:minCount 1 ] ]
+    ) .
+
+# A film has no fibre type; every other tape has one. A tape is one ply of one layup.
+shape:Tape a sh:NodeShape ;
+    sh:targetClass for:Tape ;
+    sh:property [ sh:path for:polymer ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path for:fiberType ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path for:hasFiberMassFraction ; sh:minCount 1 ; sh:maxCount 1 ; sh:class for:FiberMassFraction ] ;
+    sh:or (
+        [ sh:property [ sh:path ( for:hasFiberMassFraction qudt:value ) ; sh:maxInclusive 0 ] ;
+          sh:property [ sh:path for:fiberType ; sh:maxCount 0 ] ]
+        [ sh:property [ sh:path ( for:hasFiberMassFraction qudt:value ) ; sh:minExclusive 0 ] ;
+          sh:property [ sh:path for:fiberType ; sh:minCount 1 ] ]
+    ) ;
+    sh:property [ sh:path [ sh:inversePath rdf:first ] ; sh:maxCount 1 ] ;
+    sh:property [ sh:path [ sh:inversePath prov:entity ] ; sh:maxCount 1 ] .
+
+shape:FiberMassFraction a sh:NodeShape ;
+    sh:targetClass for:FiberMassFraction ;
+    sh:property [ sh:path qudt:hasQuantityKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue quantitykind:MassFraction ] ;
+    sh:property [ sh:path qudt:hasUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:PERCENT ] ;
+    sh:property [ sh:path qudt:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ; sh:minInclusive 0 ; sh:maxInclusive 100 ] .
+
+shape:FiberOrientation a sh:NodeShape ;
+    sh:targetClass for:FiberOrientation ;
+    sh:property [ sh:path qudt:hasQuantityKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue quantitykind:PlaneAngle ] ;
+    sh:property [ sh:path qudt:hasUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:DEG ] ;
+    sh:property [ sh:path qudt:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:integer ] [ sh:datatype xsd:decimal ] ) ] .

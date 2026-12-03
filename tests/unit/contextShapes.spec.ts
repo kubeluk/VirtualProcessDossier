@@ -103,31 +103,39 @@ const readShapes = async (file: string) => parse(await readFile(join(DATA, file)
 
 describe('context shapes', () => {
   let graph: Store
-  let profile: Store
   let vpdAp: Store
   let shapes: Store
   beforeAll(async () => {
     graph = await dataGraph()
-    profile = await readShapes('vpd-ap/vpd-ap-shapes.ttl')
-    vpdAp = merge(profile, await readShapes('vpd-ap/vpd-vocab-shapes.ttl'))
-    shapes = merge(vpdAp, await readShapes('stamp-forming/vpd-for-shapes.ttl'))
+    vpdAp = await readShapes('vpd-ap/vpd-ap-shapes.ttl')
+    shapes = merge(vpdAp, await readShapes('stamp-forming/stamp-forming-shapes.ttl'))
   })
 
-  it('keep our own terms out of the general profile', () => {
-    const own = profile
+  it('keep stamp forming out of VPD-AP', () => {
+    const own = vpdAp
       .getQuads(null, null, null, null)
       .flatMap((q) => [q.subject, q.predicate, q.object])
-      .filter(
-        (t) =>
-          t.termType === 'NamedNode' && (t.value.startsWith(BASE) || t.value.startsWith(NS.vpd)),
-      )
-      .filter((t) => !t.value.startsWith(BASE + 'shape#'))
+      .filter((t) => t.termType === 'NamedNode' && t.value.startsWith(BASE))
     expect(own.map((t) => t.value)).toEqual([])
   })
 
   it('explain every rule with one message', () => {
     const inner = [NS.sh + 'not', NS.sh + 'or', NS.sh + 'xone'].map(n)
-    for (const shape of shapes.getSubjects(n(NS.rdf + 'type'), n(NS.sh + 'NodeShape'), null)) {
+    // The rules for values and for the structure of the laminate have no messages of their own.
+    const context = [
+      'StepUsesSettingOrLaminate',
+      'OneLaminatePerRun',
+      'DatasetInSeriesOfRun',
+      'DatasetOrValueNotedByHand',
+      'QuantityValue',
+    ].map((name) => n(BASE + 'shape#' + name))
+    for (const shape of context)
+      expect(
+        shapes.countQuads(shape, n(NS.rdf + 'type'), n(NS.sh + 'NodeShape'), null),
+        shape.value,
+      ).toBe(1)
+    const general = vpdAp.getSubjects(n(NS.rdf + 'type'), n(NS.sh + 'NodeShape'), null)
+    for (const shape of [...general, ...context]) {
       const rules: Quad['object'][] = shapes.getObjects(shape, n(NS.sh + 'property'), null)
       if (inner.some((p) => shapes.countQuads(shape, p, null, null) > 0)) rules.push(shape)
       for (const rule of rules)
@@ -135,11 +143,7 @@ describe('context shapes', () => {
     }
   })
 
-  it('accept the demo data with the general profile alone', async () => {
-    expect((await validateGraph(graph, profile)).messages).toEqual([])
-  })
-
-  it('accept the demo data with all rules of VPD-AP', async () => {
+  it('accept the demo data with VPD-AP alone', async () => {
     expect((await validateGraph(graph, vpdAp)).messages).toEqual([])
   })
 
@@ -175,7 +179,7 @@ describe('context shapes', () => {
     const old = changed.getQuads(laminate, n(NS.rdf + 'type'), n(NS.for + 'Laminate'), null)
     expect(old.length).toBe(1)
     changed.removeQuads(old)
-    expect((await validateGraph(changed, profile)).conforms).toBe(true)
+    expect((await validateGraph(changed, vpdAp)).conforms).toBe(true)
     const report = await validateGraph(changed, shapes)
     expect(report.messages.some((m) => m.endsWith('neither a setting nor a laminate.'))).toBe(true)
   })
@@ -188,7 +192,7 @@ describe('context shapes', () => {
       const old = changed.getQuads(n(note), n(predicate), null, null)
       expect(old.length).toBe(1)
       changed.removeQuads(old)
-      expect((await validateGraph(changed, profile)).conforms).toBe(true)
+      expect((await validateGraph(changed, vpdAp)).conforms).toBe(true)
       const report = await validateGraph(changed, shapes)
       expect(
         report.messages.some((m) => m.startsWith(note + ' · ') && m.endsWith('noted by hand.')),

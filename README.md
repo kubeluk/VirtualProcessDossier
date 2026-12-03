@@ -155,10 +155,10 @@ The authoritative model is in [data](data):
 | Path in `data/` | Content |
 | --- | --- |
 | `profiles.ttl`, `catalog.ttl` | The application profiles and their files; the profile our catalog follows |
-| `vpd-ap/` | Minimal and for any process: `vpd-ap-shapes.ttl` and `vpd-vocab-shapes.ttl` (rules), `vocabulary.ttl` |
-| `stamp-forming/` | Shared by both plants: `inputs.ttl` and `shapes.ttl` (shared parameters and their rules), `shapes-laminate.ttl` and `vpd-for-shapes.ttl` (rules), `vocabulary-stamp-forming.ttl`, `properties.ttl`, `reference-points.ttl` |
-| `stamp-forming/ict/` | ICT line: `workflow-ict.ttl` (process model), `systems.ttl` (machines and sensors with `vpd:hasRelevanceDuringActivity`), `inputs-ict.ttl` and `shapes-ict.ttl` (its parameters and their rules) |
-| `stamp-forming/fofa/` | FoFa in-frame demonstrator: `workflow.ttl`, `systems-inframe.ttl`, `inputs-inframe.ttl`, `shapes-inframe.ttl`; its runs come from PLC uploads instead of the journal |
+| `vpd-ap/` | Minimal and for any process: `vpd-ap-shapes.ttl` (rules), `vocabulary.ttl` |
+| `stamp-forming/` | Shared by both plants: `inputs.ttl` (shared parameters), `stamp-forming-shapes.ttl` (rules for runs, shared parameters and the laminate), `vocabulary-stamp-forming.ttl`, `properties.ttl`, `reference-points.ttl` |
+| `stamp-forming/ict/` | ICT line: `workflow-ict.ttl` (process model), `systems.ttl` (machines and sensors with `vpd:hasRelevanceDuringActivity`), `inputs-ict.ttl` and `ict-shapes.ttl` (its parameters and their rules) |
+| `stamp-forming/fofa/` | FoFa in-frame demonstrator: `workflow.ttl`, `systems-inframe.ttl`, `inputs-inframe.ttl`, `fofa-shapes.ttl`; its runs come from PLC uploads instead of the journal |
 | `demo-runs/` | One folder per run, plus the demo journal |
 
 The SPARQL queries for the competency questions are in [queries](queries) (`queries/run.sh`).
