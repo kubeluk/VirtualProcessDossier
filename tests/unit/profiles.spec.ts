@@ -5,8 +5,8 @@ import { BASE, NS, Store, n, objects } from '../../src/domain/rdf'
 import { seedFiles } from '../../scripts/seed'
 import { DATA, dataGraph, readStore } from '../helpers'
 
-const vpdAp = BASE + 'application-profile#vpd-ap'
-const stampForming = BASE + 'application-profile#vpd-stamp-forming'
+const vpdAp = 'http://purl.org/vpd/application-profile#it'
+const stampForming = BASE + 'application-profile#it'
 const catalog = NS.dossier + 'it'
 const conformsTo = NS.dct + 'conformsTo'
 

@@ -1,4 +1,5 @@
-@prefix ap: <http://purl.org/for/application-profile#> .
+@prefix vpdAP: <http://purl.org/vpd/application-profile#> .
+@prefix forAP: <http://purl.org/for/application-profile#> .
 @prefix prof: <http://www.w3.org/ns/dx/prof/> .
 @prefix role: <http://www.w3.org/ns/dx/prof/role/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -9,7 +10,7 @@
 # files belong to it. Data that follows the stamp forming profile also follows VPD-AP.
 # Each shape file belongs to exactly one profile. catalog.ttl says which profile our data follows.
 
-ap:vpd-ap a prof:Profile ;
+vpdAP:it a prof:Profile ;
     rdfs:label "Virtual Process Dossier Application Profile (VPD-AP)"@en ;
     rdfs:comment "General rules for process-aware data catalogs: a dataset comes from an observation, the observation belongs to a run, and the run follows a workflow step by step."@en ;
     prof:hasToken "vpd-ap"^^xsd:token ;
@@ -47,11 +48,11 @@ ap:vpd-ap a prof:Profile ;
         prof:hasArtifact <https://raw.githubusercontent.com/kubeluk/VirtualProcessDossier/main/docs/vpd-ap.md>
     ] .
 
-ap:vpd-stamp-forming a prof:Profile ;
+forAP:it a prof:Profile ;
     rdfs:label "VPD stamp forming profile"@en ;
     rdfs:comment "Adds the rules for our stamp forming use case to VPD-AP: laminates, values noted by hand and the values of the parameters."@en ;
     prof:hasToken "vpd-stamp-forming"^^xsd:token ;
-    prof:isProfileOf ap:vpd-ap ,
+    prof:isProfileOf vpdAP:it ,
         <http://qudt.org/schema/qudt/> ,
         <http://www.opengis.net/ont/geosparql#> ;
     prof:hasResource [
